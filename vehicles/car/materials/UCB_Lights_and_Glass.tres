@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Car Assets/fairheaven_lt_80_-_low_poly_model_6.jpg" id="1_0fjlk"]
+
+[resource]
+resource_name = "UCB_Lights_and_Glass"
+cull_mode = 2
+albedo_texture = ExtResource("1_0fjlk")
+metallic = 0.2
+roughness = 0.1
+metadata/_gltf_primary_texture_coord = 0

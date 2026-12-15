@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Car Assets/fairheaven_lt_80_-_low_poly_model_9.png" id="1_shmmo"]
+
+[resource]
+resource_name = "Numberplates_Misk_U"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_shmmo")
+roughness = 0.10702864
+metadata/_gltf_primary_texture_coord = 0
