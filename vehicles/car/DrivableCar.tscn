@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://vehicles/car/car_controller.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://vehicles/car/Car.tscn" id="2_model"]
 [ext_resource type="Script" path="res://vehicles/car/debug_chase_camera.gd" id="3_chase"]
+[ext_resource type="PackedScene" path="res://vehicles/car/dashboard/Fairheaven_Dashboard.glb" id="4_dash"]
+[ext_resource type="Script" path="res://vehicles/car/dashboard/DashboardController.gd" id="5_dashctl"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(1.3, 2.0, 1.8)
@@ -17,6 +19,18 @@ angular_damp = 0.5
 script = ExtResource("1_ctrl")
 
 [node name="Car" parent="." instance=ExtResource("2_model")]
+
+[node name="Dashboard" parent="Car/Interior" instance=ExtResource("4_dash")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.000522, 0.000575, 0.015766)
+
+[node name="ClusterGlow" type="OmniLight3D" parent="Car/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.9, 0.44)
+light_color = Color(0.55, 1, 0.7, 1)
+light_energy = 0.0
+omni_range = 0.45
+light_specular = 0.0
+omni_attenuation = 2.0
+visible = false
 
 [node name="DriverDoorArea" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1, -0.15)
@@ -39,3 +53,9 @@ color = Color(0, 0, 0, 0)
 
 [node name="DebugChaseCamera" type="Camera3D" parent="."]
 script = ExtResource("3_chase")
+
+[node name="DashboardController" type="Node" parent="." node_paths=PackedStringArray("car", "dashboard", "glow_light")]
+script = ExtResource("5_dashctl")
+car = NodePath("..")
+dashboard = NodePath("../Car/Interior/Dashboard")
+glow_light = NodePath("../Car/Interior/ClusterGlow")
