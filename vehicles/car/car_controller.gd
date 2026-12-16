@@ -1,7 +1,8 @@
 extends RigidBody3D
 ## Drivable car: raycast suspension, traction and steering on a RigidBody3D,
 ## plus enter/exit with a fade to black. Wraps the untouched Car.tscn model.
-## Car faces +Z. Controls: E enter/exit, W/S throttle/brake/reverse, A/D steer.
+## Car faces +Z. Controls: E enter/exit, W/S throttle/brake/reverse, A/D steer,
+## G ignition on/off. The car won't drive until the ignition is on; it switches off when you get out.
 
 @export_group("Engine")
 @export var engine_force: float = 6500.0        ## Total drive force at low speed (N).
@@ -33,6 +34,17 @@ extends RigidBody3D
 @export var front_grip: float = 1.15            ## Friction coefficient, front tyres.
 @export var rear_grip: float = 1.05             ## Friction coefficient, rear tyres.
 @export var lateral_stiffness: float = 0.55     ## How hard tyres resist sliding sideways (0-1).
+
+@export_group("Engine sound model")
+## Engine RPM is a read-out only (for the dashboard and later audio):
+## it never feeds back into the driving forces above.
+@export var idle_rpm: float = 850.0
+@export var redline_rpm: float = 6500.0
+@export var rev_limit_rpm: float = 6800.0
+## Road speed (m/s) each forward gear reaches at the redline.
+@export var gear_top_speeds: PackedFloat32Array = PackedFloat32Array([9.0, 16.0, 24.0, 31.0, 38.0])
+@export var reverse_top_speed: float = 9.0
+@export var ignition_key: Key = KEY_G
 
 @export_group("Driver")
 @export var camera_fov: float = 75.0
@@ -66,6 +78,11 @@ var _brake := 1.0      # 0..1
 var _steer := 0.0      # radians, + is left
 var _wheels: Array[Dictionary] = []
 var _rest_length := 0.0
+
+var ignition_on := false
+var engine_rpm := 0.0  ## Read-out only, see "Engine sound model".
+var gear := 1          ## -1 reverse, 0 neutral, 1.. forward.
+var _rear_contact := false
 
 
 func _ready() -> void:
@@ -132,6 +149,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not driving:
 		return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == ignition_key:
+		if not _busy:
+			ignition_on = not ignition_on
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look_yaw -= event.relative.x * _mouse_sens
 		_look_pitch -= event.relative.y * _mouse_sens
@@ -184,6 +206,7 @@ func _exit_car() -> void:
 	_busy = true
 	await _fade(1.0)
 	driving = false
+	ignition_on = false
 	_throttle = 0.0
 	var look := _camera.global_basis * Vector3.FORWARD
 	var yaw := atan2(-look.x, -look.z)
@@ -240,6 +263,7 @@ func forward_speed() -> float:
 
 func _physics_process(delta: float) -> void:
 	_read_controls(delta)
+	_rear_contact = false
 	var state := get_world_3d().direct_space_state
 	var com := global_transform * center_of_mass
 	var up := global_basis.y
@@ -300,6 +324,8 @@ func _physics_process(delta: float) -> void:
 			var force := up * n_load + fwd * tyre.x + side * tyre.y
 			apply_force(force, contact - global_position)
 			w.spin += v_long / wheel_radius * delta
+			if not w.front:
+				_rear_contact = true
 		else:
 			# Free wheel: driven wheels keep spinning a little under throttle.
 			w.spin += (_throttle * 8.0 if not w.front else 0.0) * delta
@@ -309,6 +335,7 @@ func _physics_process(delta: float) -> void:
 	var v := linear_velocity
 	apply_central_force(-v * v.length() * air_drag)
 	_update_steering_wheel()
+	_update_engine(delta)
 
 
 func _read_controls(delta: float) -> void:
@@ -333,6 +360,8 @@ func _read_controls(delta: float) -> void:
 			target_brake = 0.5  # Hold the car still when nothing is pressed.
 		else:
 			target_brake = coast_brake  # Engine braking while coasting.
+		if not ignition_on:
+			target_throttle = 0.0  # Engine off: no drive, the car can still roll and brake.
 		var steer_in := 0.0
 		if Input.is_physical_key_pressed(KEY_A): steer_in += 1.0
 		if Input.is_physical_key_pressed(KEY_D): steer_in -= 1.0
@@ -360,3 +389,41 @@ func _update_wheel_visual(w: Dictionary, delta: float) -> void:
 func _update_steering_wheel() -> void:
 	var amount := _steer / deg_to_rad(max_steer_deg)
 	model.steering_wheel_angle = amount * steering_wheel_turn_deg
+
+
+# ---------------------------------------------------------------- engine read-out
+
+## Simple automatic gearbox driven by road speed. Only sets engine_rpm and gear.
+func _update_engine(delta: float) -> void:
+	if not ignition_on:
+		gear = 1
+		engine_rpm = move_toward(engine_rpm, 0.0, 2500.0 * delta)
+		return
+	var speed := forward_speed()
+	var throttle := absf(_throttle)
+	if _throttle < -0.05 or (speed < -0.5 and _throttle <= 0.0):
+		gear = -1
+	elif gear < 1:
+		gear = 1
+	var top := reverse_top_speed if gear < 0 else gear_top_speeds[gear - 1]
+	var target := maxf(idle_rpm, absf(speed) / top * redline_rpm)
+	if gear == 1 or gear == -1:
+		# Clutch slipping while pulling away: revs rise before the car does.
+		target = maxf(target, idle_rpm + throttle * 1800.0)
+	if not _rear_contact:
+		target = idle_rpm + throttle * (rev_limit_rpm - idle_rpm)  # Wheels in the air: free revving.
+	if target >= rev_limit_rpm:
+		target = rev_limit_rpm - randf() * 250.0  # Bouncing off the limiter.
+	var rate := 9000.0 if target > engine_rpm else 6000.0
+	engine_rpm = move_toward(engine_rpm, target, rate * delta)
+	if gear > 0:
+		var shift_up := lerpf(2600.0, redline_rpm - 300.0, throttle)
+		if engine_rpm > shift_up and throttle > 0.3 and gear < gear_top_speeds.size() and _rear_contact:
+			gear += 1
+			engine_rpm *= top / gear_top_speeds[gear - 1]
+		elif gear > 1 and absf(speed) / gear_top_speeds[gear - 2] * redline_rpm < shift_up * 0.55:
+			gear -= 1
+
+
+func speed_kmh() -> float:
+	return absf(forward_speed()) * 3.6
