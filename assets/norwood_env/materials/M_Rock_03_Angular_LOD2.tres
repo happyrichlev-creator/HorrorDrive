@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_roughness.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_normal.jpg" id="3"]
+
+[resource]
+resource_name = "M_Rock_03_Angular_LOD2"
+albedo_texture = ExtResource("1")
+metallic = 0
+roughness = 1.0
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3")
+texture_filter = 5

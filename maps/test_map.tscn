@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://8unnrnj5w8ch"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://vehicles/car/DrivableCar.tscn" id="2_car"]
-[ext_resource type="Script" path="res://maps/test_terrain.gd" id="3_terrain"]
+[ext_resource type="Script" uid="uid://c8bbsawex5uwa" path="res://maps/test_terrain.gd" id="3_terrain"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
 
@@ -14,19 +14,19 @@ background_mode = 2
 sky = SubResource("Sky_1")
 tonemap_mode = 2
 
-[node name="TestMap" type="Node3D"]
+[node name="TestMap" type="Node3D" unique_id=1443774847]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=49328414]
 environment = SubResource("Env_1")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1244740250]
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 10, 0)
 shadow_enabled = true
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1228525292]
 script = ExtResource("3_terrain")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=148272756 instance=ExtResource("1_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6)
 
-[node name="Car" parent="." instance=ExtResource("2_car")]
+[node name="Car" parent="." unique_id=1860827769 instance=ExtResource("2_car")]

@@ -1,10 +1,30 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=24 format=3]
 
-[ext_resource type="Script" path="res://vehicles/car/car_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://vehicles/car/scripts/car_controller.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://vehicles/car/Car.tscn" id="2_model"]
-[ext_resource type="Script" path="res://vehicles/car/debug_chase_camera.gd" id="3_chase"]
+[ext_resource type="Script" path="res://vehicles/car/scripts/chase_camera.gd" id="3_chase"]
 [ext_resource type="PackedScene" path="res://vehicles/car/dashboard/Fairheaven_Dashboard.glb" id="4_dash"]
 [ext_resource type="Script" path="res://vehicles/car/dashboard/DashboardController.gd" id="5_dashctl"]
+[ext_resource type="Script" path="res://vehicles/car/dashboard/SpeedHUD.gd" id="6_speedhud"]
+[ext_resource type="Script" path="res://vehicles/car/scripts/CarLights.gd" id="7_lights"]
+[ext_resource type="Script" path="res://vehicles/car/radio/RadioController.gd" id="8_radio"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_industrial_techno.wav" id="9_st1"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_yeah.mp3" id="10_st2"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_gamemusic.mp3" id="11_st3"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/sfx/radio_empty_loop.wav" id="12_static"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/sfx/radio_enable.wav" id="13_enable"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_rap_beat.mp3" id="14_st4"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_neon_afterglow.mp3" id="15_st5"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_rnb_instrumental.mp3" id="16_st6"]
+[ext_resource type="AudioStream" path="res://vehicles/car/radio/stations/station_hardbass.mp3" id="17_st7"]
+[ext_resource type="PackedScene" path="res://vehicles/car/radio/RadioHeadUnit.tscn" id="18_headunit"]
+[ext_resource type="Script" path="res://vehicles/car/scripts/CarAudio.gd" id="19_audio"]
+[ext_resource type="Material" path="res://vehicles/car/materials/UCB_Interior_Trim_Dash.tres" id="20_trim"]
+[ext_resource type="Script" path="res://vehicles/car/dashboard/ClusterDetails.gd" id="21_details"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cluster_panel"]
+material = ExtResource("20_trim")
+size = Vector3(0.5, 0.152, 0.008)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(1.3, 2.0, 1.8)
@@ -23,6 +43,16 @@ script = ExtResource("1_ctrl")
 [node name="Dashboard" parent="Car/Interior" instance=ExtResource("4_dash")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.000522, 0.000575, 0.015766)
 
+[node name="ClusterPanel" type="MeshInstance3D" parent="Car/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.326, 0.866, 0.552)
+layers = 524288
+cast_shadow = 0
+mesh = SubResource("BoxMesh_cluster_panel")
+
+[node name="ClusterDetails" type="Node3D" parent="Car/Interior" node_paths=PackedStringArray("car")]
+script = ExtResource("21_details")
+car = NodePath("../../..")
+
 [node name="ClusterGlow" type="OmniLight3D" parent="Car/Interior"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.9, 0.44)
 light_color = Color(0.55, 1, 0.7, 1)
@@ -32,12 +62,32 @@ light_specular = 0.0
 omni_attenuation = 2.0
 visible = false
 
+[node name="Radio" type="Node3D" parent="Car/Interior" node_paths=PackedStringArray("car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, 0.555)
+script = ExtResource("8_radio")
+car = NodePath("../../..")
+stations = Array[AudioStream]([ExtResource("9_st1"), null, ExtResource("10_st2"), ExtResource("14_st4"), ExtResource("11_st3"), ExtResource("15_st5"), null, ExtResource("16_st6"), ExtResource("17_st7")])
+static_loop = ExtResource("12_static")
+enable_sound = ExtResource("13_enable")
+
+[node name="RadioHeadUnit" parent="Car/Interior/Radio" instance=ExtResource("18_headunit")]
+
 [node name="DriverDoorArea" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1, -0.15)
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DriverDoorArea"]
 shape = SubResource("BoxShape3D_door")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 90
+
+[node name="SpeedHUD" type="Control" parent="HUDLayer" node_paths=PackedStringArray("car", "radio")]
+layout_mode = 3
+mouse_filter = 2
+script = ExtResource("6_speedhud")
+car = NodePath("../..")
+radio = NodePath("../../Car/Interior/Radio")
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]
 layer = 100
@@ -59,3 +109,11 @@ script = ExtResource("5_dashctl")
 car = NodePath("..")
 dashboard = NodePath("../Car/Interior/Dashboard")
 glow_light = NodePath("../Car/Interior/ClusterGlow")
+
+[node name="CarLights" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("7_lights")
+car = NodePath("..")
+
+[node name="CarAudio" type="Node3D" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("19_audio")
+car = NodePath("..")

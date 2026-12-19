@@ -1,0 +1,197 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://vehicles/car/radio/RadioHeadUnit.gd" id="1_unit"]
+[ext_resource type="Material" path="res://vehicles/car/materials/UCB_Interior_Trim_Dash.tres" id="2_trim"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+resource_local_to_scene = true
+albedo_color = Color(0.22, 0.02, 0.02, 1)
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.08, 0.04, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_screen"]
+resource_local_to_scene = true
+albedo_color = Color(0.008, 0.008, 0.01, 1)
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.2, 0.26, 0.35, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="BoxMesh" id="Box_trim"]
+material = ExtResource("2_trim")
+size = Vector3(0.205, 0.07, 0.01)
+
+[sub_resource type="BoxMesh" id="Box_body"]
+material = ExtResource("2_trim")
+size = Vector3(0.18, 0.05, 0.14)
+
+[sub_resource type="BoxMesh" id="Box_face"]
+material = ExtResource("2_trim")
+size = Vector3(0.178, 0.048, 0.012)
+
+[sub_resource type="BoxMesh" id="Box_screen"]
+material = SubResource("Mat_screen")
+size = Vector3(0.08, 0.02, 0.002)
+
+[sub_resource type="CylinderMesh" id="Cyl_knob"]
+material = ExtResource("2_trim")
+top_radius = 0.013
+bottom_radius = 0.015
+height = 0.014
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="Torus_ring"]
+material = SubResource("Mat_red")
+inner_radius = 0.0155
+outer_radius = 0.0185
+rings = 32
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="Box_side_button"]
+material = ExtResource("2_trim")
+size = Vector3(0.014, 0.012, 0.004)
+
+[sub_resource type="BoxMesh" id="Box_red_strip"]
+material = SubResource("Mat_red")
+size = Vector3(0.011, 0.0015, 0.001)
+
+[sub_resource type="BoxMesh" id="Box_preset"]
+material = ExtResource("2_trim")
+size = Vector3(0.012, 0.007, 0.004)
+
+[sub_resource type="BoxMesh" id="Box_preset_mark"]
+material = SubResource("Mat_red")
+size = Vector3(0.004, 0.003, 0.001)
+
+[sub_resource type="BoxMesh" id="Box_red_line"]
+material = SubResource("Mat_red")
+size = Vector3(0.095, 0.0008, 0.001)
+
+[sub_resource type="BoxMesh" id="Box_slot"]
+material = ExtResource("2_trim")
+size = Vector3(0.016, 0.03, 0.004)
+
+[sub_resource type="CylinderMesh" id="Cyl_dot"]
+material = SubResource("Mat_red")
+top_radius = 0.0035
+bottom_radius = 0.0035
+height = 0.003
+radial_segments = 16
+rings = 1
+
+[node name="RadioHeadUnit" type="Node3D" node_paths=PackedStringArray("display")]
+script = ExtResource("1_unit")
+display = NodePath("Display")
+backlight_material = SubResource("Mat_red")
+screen_material = SubResource("Mat_screen")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.003)
+mesh = SubResource("Box_trim")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+mesh = SubResource("Box_body")
+
+[node name="Faceplate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.006)
+mesh = SubResource("Box_face")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.005, -0.013)
+mesh = SubResource("Box_screen")
+
+[node name="Display" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.018, 0.005, -0.0145)
+pixel_size = 0.00022
+modulate = Color(0.92, 0.95, 1, 1)
+outline_size = 0
+font_size = 48
+text = ""
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.05, -0.002, -0.019)
+mesh = SubResource("Cyl_knob")
+
+[node name="KnobRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.05, -0.002, -0.0135)
+mesh = SubResource("Torus_ring")
+
+[node name="ButtonTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.011, -0.014)
+mesh = SubResource("Box_side_button")
+
+[node name="ButtonTopLight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.015, -0.0165)
+mesh = SubResource("Box_red_strip")
+
+[node name="ButtonBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.011, -0.014)
+mesh = SubResource("Box_side_button")
+
+[node name="ButtonBottomLight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.015, -0.0165)
+mesh = SubResource("Box_red_strip")
+
+[node name="PresetLine" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, -0.0105, -0.0125)
+mesh = SubResource("Box_red_line")
+
+[node name="Preset1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset1Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Preset2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset2Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Preset3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset3Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Preset4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset4Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Preset5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset5Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Preset6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.0165, -0.014)
+mesh = SubResource("Box_preset")
+
+[node name="Preset6Mark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, -0.0165, -0.0165)
+mesh = SubResource("Box_preset_mark")
+
+[node name="Slot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.002, -0.014)
+mesh = SubResource("Box_slot")
+
+[node name="DispButton" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.026, 0.016, -0.0135)
+mesh = SubResource("Cyl_dot")
