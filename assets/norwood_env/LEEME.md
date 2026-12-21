@@ -35,7 +35,7 @@ En total hay 76 GLB, unos 201 MB.
 ## Convenciones
 
 - **Escala y ejes:** 1 unidad = 1 m. El origen está en la base. Los ejes se exportan con +Y arriba, igual que en el road kit.
-- **LOD:**
+- **LOD:** tienen LOD1 y LOD2 los 8 árboles, las 9 plantas y las rocas 01-04 (21 assets). Rock_05, postes, cable, señales y barreras solo tienen LOD0.
   - Árboles y plantas: LOD1 y LOD2 tienen menos tarjetas y ramas.
   - Rocas: LOD1 y LOD2 están diezmadas y sus texturas horneadas a 512 y 256 px.
 - **Colisión:** solo la llevan los LOD0 de árboles, rocas y mobiliario, como nodos con sufijo `-convcolonly`. Godot los convierte en formas convexas al importar. Las plantas pequeñas no llevan colisión.
@@ -63,8 +63,20 @@ En total hay 76 GLB, unos 201 MB.
 ## Diferencias con la referencia
 
 - Las copas están hechas de tarjetas con alfa, no de geometría por aguja ni por hoja.
-- El óxido del guardarraíl sale a manchas.
-- El cartel de dirección es verde azulado.
-- Los arbustos son oscuros y los tallos de semilla de la hierba son finos.
+- Los tallos de semilla de la hierba son tan finos que a distancia se pierden y las semillas parecen flotar.
+- Con el material estándar de Godot, media copa sale oscura: Godot invierte la normal en la cara trasera de las tarjetas. Se corrige con el shader `godot\foliage.gdshader` (ver Prueba en Godot).
 - Los postes no llevan cables montados: el cable es un asset aparte (`PowerLine_Span_40m`).
-- No se ha probado en Godot.
+
+## Retoques locales de color
+
+Hechos con `scripts\fix_textures.py`, sin créditos: óxido del guardarraíl, verde del cartel de dirección y color, brillo y bordes de los arbustos 01, 03 y 04. Los originales están en `_superseded_textures\_before_colour_fix`.
+
+## Prueba en Godot
+
+Godot 4.8 importa los 76 GLB con texturas, recorte alfa y colisiones. En el proyecto HorrorDriveClaude el pack está en `res://assets/norwood_env` y la escena de muestra en `res://scenes/NorwoodEnvShowcase.tscn`.
+
+En ese proyecto, los 11 materiales `M_Fol_*` usan `res://shaders/foliage.gdshader`. Si se vuelve a ejecutar `stage_assets.py`, puede regenerarlos como StandardMaterial3D y se perdería el cambio.
+
+## Versión 2 de la vegetación
+
+`scripts\vegetation2.py` genera hojas, tallos y briznas con polígonos reales; `scripts\grade_palette.py` ajusta los colores a la lámina de referencia sin usar Marso. Los recuentos de triángulos de la tabla de arriba son de la versión 1: ahora los árboles LOD0 tienen decenas de miles. Originales: `_superseded_textures\_v1_foliage` y `NorwoodEnvPack_v1.blend`. Escena de ejemplo en Godot: `scenes/NorwoodRoad.tscn`.

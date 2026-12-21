@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/norwood_road.gd" id="1"]
+[ext_resource type="Texture2D" path="res://textures/terrain/ForestGround_albedo_height.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/terrain/ForestGround_normal_rough.png" id="3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.2, 0.22, 0.26, 1)
+sky_horizon_color = Color(0.5, 0.46, 0.42, 1)
+ground_bottom_color = Color(0.1, 0.1, 0.1, 1)
+ground_horizon_color = Color(0.5, 0.46, 0.42, 1)
+sun_angle_max = 8.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+background_energy_multiplier = 0.7
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.62, 0.66, 1)
+ambient_light_sky_contribution = 0.3
+ambient_light_energy = 0.75
+tonemap_mode = 3
+tonemap_white = 4.0
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 2.5
+fog_enabled = true
+fog_light_color = Color(0.4, 0.38, 0.36, 1)
+fog_density = 0.011
+fog_sky_affect = 0.4
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ground_mat"]
+albedo_color = Color(0.95, 0.86, 0.74, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("3")
+uv1_scale = Vector3(90, 90, 90)
+texture_filter = 5
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_mat")
+size = Vector2(300, 300)
+
+[sub_resource type="WorldBoundaryShape3D" id="ground_shape"]
+
+[node name="NorwoodRoad" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-24, 140, 0)
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 1.6
+light_angular_distance = 1.5
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 55.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(1.7, 1.45, 4)
+rotation_degrees = Vector3(1, 0, 0)
+current = true
+fov = 68.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.06, -100)
+mesh = SubResource("ground_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.06, 0)
+shape = SubResource("ground_shape")
+
+[node name="Headlight_L" type="SpotLight3D" parent="Camera3D"]
+position = Vector3(-0.65, -0.75, -1.5)
+rotation_degrees = Vector3(-3, 0, 0)
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 7.0
+spot_range = 48.0
+spot_attenuation = 0.9
+spot_angle = 30.0
+spot_angle_attenuation = 1.6
+shadow_enabled = true
+
+[node name="Headlight_R" type="SpotLight3D" parent="Camera3D"]
+position = Vector3(0.65, -0.75, -1.5)
+rotation_degrees = Vector3(-3, 0, 0)
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 7.0
+spot_range = 48.0
+spot_attenuation = 0.9
+spot_angle = 30.0
+spot_angle_attenuation = 1.6
+shadow_enabled = false

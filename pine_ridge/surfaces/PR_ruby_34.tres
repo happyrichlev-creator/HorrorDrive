@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_ruby"
+cull_mode = 2
+albedo_color = Color(0.52100426, 0.1428257, 0.1931151, 1)
+metallic = 0.09
+roughness = 0.19
+texture_filter = 5

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CarModel" format=3]
+
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Engine_Loop.ogg" id="1_i7ylk"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Hood_Close.ogg" id="2_ki5jr"]
+[ext_resource type="PackedScene" path="res://vehicles/traffic/models/fairheaven_sw_84.glb" id="3_y300b"]
+[ext_resource type="AudioStream" path="res://vehicles/traffic/sfx/road_noise_loop.wav" id="4_1wbuf"]
+[ext_resource type="Script" path="res://vehicles/traffic/car_model.gd" id="5_xsm7y"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Tire_Skid_01.wav" id="6_maity"]
+
+[resource]
+script = ExtResource("5_xsm7y")
+display_name = "Fairheaven SW 84"
+spawn_weight = 4.0
+model_scene = ExtResource("3_y300b")
+model_rotation_deg = Vector3(0, -90, 0)
+model_offset = Vector3(-23.998413, -0.015023887, -0.09208262)
+detail_mesh_filters = PackedStringArray("Interior", "Steering", "Badge", "Numberplate", "Plate_Badges", "doorcard", "Trunk_door_inner", "_inner")
+mass = 1250.0
+dimensions = Vector3(1.6332864, 1.0902855, 4.876959)
+collision_center = Vector3(0.0010439754, 0.80282265, -0.11598611)
+center_of_mass = Vector3(0, 0.46669564, -0.034795832)
+wheel_radius = 0.3031528
+wheel_positions = PackedVector3Array(0.7318573, 0.30361333, 1.3258128, -0.7318611, 0.30269226, 1.3258128, 0.7318573, 0.30361333, -1.3258128, -0.7318611, 0.30269226, -1.3258128)
+gear_top_speeds = PackedFloat32Array(9, 16, 24, 31, 38)
+engine_stream = ExtResource("1_i7ylk")
+tire_stream = ExtResource("6_maity")
+road_stream = ExtResource("4_1wbuf")
+impact_stream = ExtResource("2_ki5jr")

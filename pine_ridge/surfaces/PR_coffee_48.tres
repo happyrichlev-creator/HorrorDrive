@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_coffee"
+cull_mode = 2
+albedo_color = Color(0.2974853, 0.17558163, 0.086104214, 1)
+roughness = 0.58
+texture_filter = 5

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree_impostor.gdshader" id="1_54b4k"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/impostors/Pine_01_ScotsTall_tex.res" id="2_l76un"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_54b4k")
+shader_parameter/albedo_texture = ExtResource("2_l76un")
+shader_parameter/size = Vector2(10.49587, 20.99174)
+shader_parameter/tint = Color(1, 1, 1, 1)

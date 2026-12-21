@@ -57,10 +57,14 @@ extends Node3D
 ## Volume of all car sounds heard from outside / the third-person camera.
 @export var outside_volume_db: float = 3.0
 ## Muffling from inside the cabin (low-pass cutoff). 20000 = off.
-@export var inside_cutoff_hz: float = 4500.0
+@export var inside_cutoff_hz: float = 3000.0
+## The engine alone: bodywork and the firewall let only its low rumble into the cabin.
+@export var inside_engine_cutoff_hz: float = 520.0
+@export var inside_engine_volume_db: float = -3.0
 @export var outside_cutoff_hz: float = 20000.0
 @export var view_fade_time: float = 0.25
 @export var bus_name: String = "CarSFX"
+@export var engine_bus_name: String = "CarEngine"      ## Sends into bus_name.
 
 @export_group("Engine")
 @export var moving_pitch: Vector2 = Vector2(0.85, 1.9)   ## Loop 1 pitch at idle RPM / redline.
@@ -121,6 +125,8 @@ var _p_horn: AudioStreamPlayer3D
 
 var _bus := -1
 var _lowpass: AudioEffectLowPassFilter
+var _engine_bus := -1
+var _engine_lowpass: AudioEffectLowPassFilter
 var _inside := 0.0        # 0 = outside, 1 = driver's seat (smoothed)
 
 var _was_on := false
@@ -173,6 +179,8 @@ func _ready() -> void:
 	_p_shift = _player("GearShift", engine_position + Vector3(0, -0.1, -1.0))
 	_p_skid = _player("Skid", tyre_position)
 	_p_impact = _player("Impact", Vector3(0, 0.5, 0))
+	for p: AudioStreamPlayer3D in [_p_oneshot, _p_moving, _p_stopped, _p_accel, _p_shift]:
+		p.bus = engine_bus_name
 	_p_horn = _player("Horn", engine_position + Vector3(0, 0, 0.6), _horn)
 	_p_door = _player("Door", door_position)
 	_was_on = car.ignition_on
@@ -198,6 +206,20 @@ func _setup_bus() -> void:
 		_lowpass = AudioEffectLowPassFilter.new()
 		_lowpass.cutoff_hz = outside_cutoff_hz
 		AudioServer.add_bus_effect(_bus, _lowpass)
+	_engine_bus = AudioServer.get_bus_index(engine_bus_name)
+	if _engine_bus == -1:
+		AudioServer.add_bus()
+		_engine_bus = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(_engine_bus, engine_bus_name)
+		AudioServer.set_bus_send(_engine_bus, bus_name)
+	for i in AudioServer.get_bus_effect_count(_engine_bus):
+		if AudioServer.get_bus_effect(_engine_bus, i) is AudioEffectLowPassFilter:
+			_engine_lowpass = AudioServer.get_bus_effect(_engine_bus, i)
+	if _engine_lowpass == null:
+		_engine_lowpass = AudioEffectLowPassFilter.new()
+		_engine_lowpass.db = AudioEffectFilter.FILTER_12DB
+		_engine_lowpass.resonance = 0.4
+		AudioServer.add_bus_effect(_engine_bus, _engine_lowpass)
 
 
 ## Loads an audio file if it exists; otherwise returns null quietly.
@@ -274,6 +296,9 @@ func _update_view(delta: float) -> void:
 	if _lowpass:
 		# Interpolate the cutoff on a log scale so the muffling fades evenly.
 		_lowpass.cutoff_hz = exp(lerpf(log(outside_cutoff_hz), log(inside_cutoff_hz), _inside))
+	if _engine_lowpass:
+		_engine_lowpass.cutoff_hz = exp(lerpf(log(outside_cutoff_hz), log(inside_engine_cutoff_hz), _inside))
+		AudioServer.set_bus_volume_db(_engine_bus, inside_engine_volume_db * _inside)
 
 
 func _update_engine(delta: float) -> void:

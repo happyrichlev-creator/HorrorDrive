@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/speed_25.png" id="1_xiipx"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_metallic.jpg" id="2_kokjo"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_normal.jpg" id="3_2kr4b"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_roughness.jpg" id="4_4bijr"]
+
+[resource]
+resource_name = "speed_25"
+albedo_texture = ExtResource("1_xiipx")
+metallic = 1.0
+metallic_texture = ExtResource("2_kokjo")
+roughness_texture = ExtResource("4_4bijr")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_2kr4b")
+texture_filter = 5

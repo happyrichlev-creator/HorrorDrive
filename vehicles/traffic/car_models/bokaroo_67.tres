@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CarModel" format=3]
+
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Engine_Loop.ogg" id="1_fmyxl"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Hood_Close.ogg" id="2_4rknv"]
+[ext_resource type="PackedScene" path="res://vehicles/traffic/models/bokaroo_67.glb" id="3_0srpu"]
+[ext_resource type="AudioStream" path="res://vehicles/traffic/sfx/road_noise_loop.wav" id="4_25usm"]
+[ext_resource type="Script" path="res://vehicles/traffic/car_model.gd" id="5_0mamv"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Tire_Skid_01.wav" id="6_k3ey7"]
+
+[resource]
+script = ExtResource("5_0mamv")
+display_name = "Bokaroo 67"
+model_scene = ExtResource("3_0srpu")
+model_rotation_deg = Vector3(0, -90, 0)
+model_offset = Vector3(0.0024852157, 0.0010647178, -0.11852348)
+detail_mesh_filters = PackedStringArray("Interior", "Steering", "Badge", "Numberplate", "Plate_Badges", "doorcard", "Trunk_door_inner", "_inner")
+mass = 1450.0
+dimensions = Vector3(1.9554265, 1.5388415, 4.450258)
+collision_center = Vector3(-0.005249977, 1.1174555, -0.1185236)
+center_of_mass = Vector3(0, 0.6207856, -0.03555708)
+wheel_radius = 0.38995937
+wheel_positions = PackedVector3Array(0.78213555, 0.39526606, 1.3063188, -0.78213555, 0.38465267, 1.3063185, 0.78213555, 0.39526606, -1.3063185, -0.78213555, 0.38465267, -1.3063188)
+suspension_stiffness = 28.0
+friction_front = 1.1
+friction_rear = 1.0
+engine_force = 8200.0
+brake_force = 12500.0
+max_speed = 40.0
+idle_rpm = 700.0
+redline_rpm = 5400.0
+gear_top_speeds = PackedFloat32Array(9, 16, 24, 31, 38)
+cruise_factor = 1.08
+corner_lateral_accel = 3.4
+engine_stream = ExtResource("1_fmyxl")
+tire_stream = ExtResource("6_k3ey7")
+road_stream = ExtResource("4_25usm")
+impact_stream = ExtResource("2_4rknv")
+engine_pitch = Vector2(0.62, 1.5)
+engine_volume_db = -1.5

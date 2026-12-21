@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_ivory.res" id="1_aei8f"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_rusty_painted_metal_Rough.res" id="2_jjuln"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_rusty_painted_metal_nor_gl.res" id="3_uhba6"]
+
+[resource]
+resource_name = "PR_ivory"
+cull_mode = 2
+albedo_texture = ExtResource("1_aei8f")
+metallic = 0.12
+metallic_texture = ExtResource("2_jjuln")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_jjuln")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("3_uhba6")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

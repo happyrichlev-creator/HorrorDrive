@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_solid.gdshader" id="1_qrabs"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_albedo.jpg" id="2_my818"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_normal.jpg" id="3_56kqp"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_03_Angular_LOD2/M_Rock_03_Angular_LOD2_roughness.jpg" id="4_k7wb1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qrabs")
+shader_parameter/lod_range = Vector4(28, 38, 130, 170)
+shader_parameter/wind_height = null
+shader_parameter/wind_sway = null
+shader_parameter/wind_branch = null
+shader_parameter/wind_reach = null
+shader_parameter/wind_flutter = null
+shader_parameter/wind_speed = null
+shader_parameter/albedo_texture = ExtResource("2_my818")
+shader_parameter/roughness_texture = ExtResource("4_k7wb1")
+shader_parameter/normal_texture = ExtResource("3_56kqp")
+shader_parameter/albedo_tint = Color(0.6, 0.56, 0.48, 1)
+shader_parameter/use_vertex_color = 0.0

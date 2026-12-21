@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CarModel" format=3]
+
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Engine_Loop.ogg" id="1_jbm28"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Hood_Close.ogg" id="2_tmd7g"]
+[ext_resource type="PackedScene" path="res://vehicles/traffic/models/shvan_92.glb" id="3_p5qfp"]
+[ext_resource type="AudioStream" path="res://vehicles/traffic/sfx/road_noise_loop.wav" id="4_i21ev"]
+[ext_resource type="Script" path="res://vehicles/traffic/car_model.gd" id="5_iuacx"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Tire_Skid_02.wav" id="6_5whym"]
+
+[resource]
+script = ExtResource("5_iuacx")
+display_name = "Shvan 92"
+spawn_weight = 3.0
+model_scene = ExtResource("3_p5qfp")
+model_rotation_deg = Vector3(0, -90, 0)
+model_offset = Vector3(0.002524972, 0.0009699613, -0.23642889)
+detail_mesh_filters = PackedStringArray("Interior", "Steering", "Badge", "Numberplate", "Plate_Badges", "doorcard", "Trunk_door_inner", "_inner")
+mass = 1650.0
+dimensions = Vector3(2.0767221, 1.5568669, 4.753455)
+collision_center = Vector3(-0.0040869713, 1.07675, -0.20882297)
+center_of_mass = Vector3(0, 0.5844908, -0.06264689)
+wheel_radius = 0.35096074640750885
+wheel_positions = PackedVector3Array(0.82899857, 0.35698944, 1.5676179, -0.82899857, 0.34493202, 1.5676179, 0.82899857, 0.35698944, -1.5676179, -0.82899857, 0.34493202, -1.5676179)
+suspension_stiffness = 27.0
+friction_front = 1.05
+friction_rear = 1.0
+engine_force = 7600.0
+brake_force = 16000.0
+max_speed = 33.0
+redline_rpm = 5600.0
+gear_top_speeds = PackedFloat32Array(9, 16, 24, 31, 38)
+cruise_factor = 0.95
+corner_lateral_accel = 2.8
+engine_stream = ExtResource("1_jbm28")
+tire_stream = ExtResource("6_5whym")
+road_stream = ExtResource("4_i21ev")
+impact_stream = ExtResource("2_tmd7g")
+engine_pitch = Vector2(0.7, 1.55)

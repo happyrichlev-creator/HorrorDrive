@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/chevron_right.png" id="1_ke4kf"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_metallic.jpg" id="2_8tuw1"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_normal.jpg" id="3_u1lx0"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_roughness.jpg" id="4_b6s10"]
+
+[resource]
+resource_name = "chevron_right"
+albedo_texture = ExtResource("1_ke4kf")
+metallic = 1.0
+metallic_texture = ExtResource("2_8tuw1")
+roughness_texture = ExtResource("4_b6s10")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_u1lx0")
+texture_filter = 5

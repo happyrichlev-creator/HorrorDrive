@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree_impostor.gdshader" id="1_4l7w0"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/impostors/Tree_03_AutumnSmall_tex.res" id="2_covr7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4l7w0")
+shader_parameter/albedo_texture = ExtResource("2_covr7")
+shader_parameter/size = Vector2(5.963215, 11.92643)
+shader_parameter/tint = Color(1, 1, 1, 1)

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_ceramic"
+cull_mode = 2
+albedo_color = Color(0.8209799, 0.79476964, 0.7287319, 1)
+roughness = 0.58
+texture_filter = 5

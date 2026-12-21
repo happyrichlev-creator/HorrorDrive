@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/gas_left.png" id="1_57ebe"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_metallic.jpg" id="2_8ahgx"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_normal.jpg" id="3_hmh2t"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_roughness.jpg" id="4_u6844"]
+
+[resource]
+resource_name = "gas_left"
+albedo_texture = ExtResource("1_57ebe")
+metallic = 1.0
+metallic_texture = ExtResource("2_8ahgx")
+roughness_texture = ExtResource("4_u6844")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_hmh2t")
+texture_filter = 5

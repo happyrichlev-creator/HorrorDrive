@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://ui/components/groove_logo.gd" id="1_logo"]
+[ext_resource type="FontVariation" path="res://ui/fonts/groove_logo.tres" id="2_font"]
+[ext_resource type="Shader" path="res://ui/components/distressed_text.gdshader" id="3_wear"]
+[ext_resource type="Script" path="res://ui/components/logo_rule.gd" id="4_rule"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wear_a"]
+shader = ExtResource("3_wear")
+shader_parameter/wear = 0.3
+shader_parameter/scale = 0.09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wear_b"]
+shader = ExtResource("3_wear")
+shader_parameter/wear = 0.27
+shader_parameter/scale = 0.11
+
+[node name="GrooveLogo" type="VBoxContainer"]
+theme_override_constants/separation = 0
+script = ExtResource("1_logo")
+
+[node name="Word" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Groove" type="Label" parent="Word"]
+material = SubResource("ShaderMaterial_wear_a")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.86, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 118
+text = "GROOVE"
+
+[node name="Num" type="Label" parent="Word"]
+material = SubResource("ShaderMaterial_wear_b")
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.62, 0.25, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 118
+text = "96"
+
+[node name="Rule" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+script = ExtResource("4_rule")

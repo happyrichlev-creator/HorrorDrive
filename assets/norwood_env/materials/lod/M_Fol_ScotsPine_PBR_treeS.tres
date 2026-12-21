@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_far.gdshader" id="1_xmufo"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_ScotsPine_v2/M_Fol_ScotsPine_v2_albedo.png" id="2_tx7am"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xmufo")
+shader_parameter/lod_range = Vector4(-2, -1, 40, 52)
+shader_parameter/wind_height = 19.040741
+shader_parameter/wind_sway = 0.011
+shader_parameter/wind_branch = 0.1
+shader_parameter/wind_reach = 2.6
+shader_parameter/wind_flutter = 0.0
+shader_parameter/wind_speed = 0.85
+shader_parameter/albedo_texture = ExtResource("2_tx7am")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

@@ -17,3 +17,4 @@ metallic_texture_channel = 0
 normal_enabled = true
 normal_texture = ExtResource("4")
 texture_filter = 5
+vertex_color_use_as_albedo = true

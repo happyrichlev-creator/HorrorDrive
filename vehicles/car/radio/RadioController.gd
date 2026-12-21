@@ -2,6 +2,7 @@ extends Node3D
 ## Car radio. Sits on the dashboard, so all of its sound is 3D and comes from there.
 ##   R            - radio on/off (plays the enable sound, then tunes in through static)
 ##   Left / Right - previous / next station (a burst of interference while tuning)
+##   Up / Down    - volume, 0 to 10 (hold to keep turning the knob)
 ## Each entry in `stations` is one station. Leave an entry EMPTY for a station
 ## that is nothing but static. Stations keep "broadcasting" while you're tuned
 ## away, so coming back to one continues the song where it would be by now.
@@ -37,6 +38,13 @@ extends Node3D
 @export var radio_key: Key = KEY_R
 @export var prev_key: Key = KEY_LEFT
 @export var next_key: Key = KEY_RIGHT
+@export var volume_up_key: Key = KEY_UP
+@export var volume_down_key: Key = KEY_DOWN
+
+const VOLUME_MAX := 10
+const VOLUME_START := 6       ## This step plays at the levels set under "Volume".
+const VOLUME_STEP_DB := 3.0
+static var volume := VOLUME_START      ## Keeps its position when the level restarts.
 
 var radio_on := false
 var station := 0
@@ -48,6 +56,7 @@ var _clock := 0.0        # Broadcast time: every station plays "live" from the s
 var _power := 0.0        # 0..1 smoothed output level.
 var _tune_left := 0.0
 var _was_powered := false
+var _knob_db := 0.0      # follows volume_offset_db() smoothly
 
 
 func _ready() -> void:
@@ -92,9 +101,15 @@ func _make_player(player_name: String) -> AudioStreamPlayer3D:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
-	if k == null or not k.pressed or k.echo or not car.driving:
+	if k == null or not k.pressed or not car.driving:
 		return
 	var key: Key = k.physical_keycode
+	if radio_on and (key == volume_up_key or key == volume_down_key):
+		set_volume(volume + (1 if key == volume_up_key else -1))
+		get_viewport().set_input_as_handled()
+		return
+	if k.echo:
+		return
 	if key == radio_key:
 		radio_on = not radio_on
 		_play_sfx(enable_sound if radio_on else disable_sound)
@@ -109,11 +124,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func set_volume(v: int) -> void:
+	volume = clampi(v, 0, VOLUME_MAX)
+
+
+## The knob in decibels; 0 is silent.
+func volume_offset_db() -> float:
+	return -80.0 if volume <= 0 else (volume - VOLUME_START) * VOLUME_STEP_DB
+
+
 func _play_sfx(stream: AudioStream) -> void:
 	if stream == null:
 		return
 	_sfx.stream = stream
-	_sfx.volume_db = sfx_volume_db
+	_sfx.volume_db = sfx_volume_db + minf(volume_offset_db(), 0.0)
 	_sfx.play()
 
 
@@ -146,6 +170,7 @@ func _music_gain_target() -> float:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	_knob_db = lerpf(_knob_db, volume_offset_db(), clampf(delta * 14.0, 0.0, 1.0))
 	var powered := is_playing()
 	if powered and not _was_powered:
 		_tune_left = maxf(_tune_left, tune_time)   # Getting back in: tune in again.
@@ -181,7 +206,7 @@ func _drive_music(stream: AudioStream, gain: float) -> void:
 	if not _music.playing:
 		var length := stream.get_length()
 		_music.play(fmod(_clock, length) if length > 1.0 else 0.0)
-	_music.volume_db = music_volume_db + linear_to_db(gain)
+	_music.volume_db = music_volume_db + _knob_db + linear_to_db(gain)
 
 
 func _drive_static(gain: float) -> void:
@@ -196,4 +221,4 @@ func _drive_static(gain: float) -> void:
 	if not _static.playing:
 		var length := static_loop.get_length()
 		_static.play(randf() * length * 0.9 if length > 0.5 else 0.0)
-	_static.volume_db = static_volume_db + linear_to_db(gain)
+	_static.volume_db = static_volume_db + _knob_db + linear_to_db(gain)

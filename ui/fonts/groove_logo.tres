@@ -1,0 +1,13 @@
+[gd_resource type="FontVariation" format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_pw3ri"]
+font_names = PackedStringArray("Bahnschrift", "DIN Condensed", "Arial Narrow", "sans-serif")
+
+[resource]
+base_font = SubResource("SystemFont_pw3ri")
+variation_opentype = {
+2003072104: 75,
+2003265652: 700
+}
+variation_transform = Transform2D(1, 0, -0.16, 1, 0, 0)
+spacing_glyph = 2

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/gas_right.png" id="1_n7mwb"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_metallic.jpg" id="2_rdvid"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_normal.jpg" id="3_kabrk"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_roughness.jpg" id="4_dlag6"]
+
+[resource]
+resource_name = "gas_right"
+albedo_texture = ExtResource("1_n7mwb")
+metallic = 1.0
+metallic_texture = ExtResource("2_rdvid")
+roughness_texture = ExtResource("4_dlag6")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_kabrk")
+texture_filter = 5

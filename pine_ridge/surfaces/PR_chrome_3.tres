@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_chrome"
+cull_mode = 2
+albedo_color = Color(0.672633, 0.6651851, 0.6342527, 1)
+metallic = 0.79
+roughness = 0.58
+texture_filter = 5

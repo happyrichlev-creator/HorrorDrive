@@ -1,0 +1,14 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://vehicles/traffic/traffic_manager.gd" id="1_mgr"]
+[ext_resource type="PackedScene" path="res://vehicles/traffic/TrafficCar.tscn" id="2_car"]
+[ext_resource type="Resource" path="res://vehicles/traffic/car_models/fairheaven_sw_84.tres" id="3_fh"]
+[ext_resource type="Resource" path="res://vehicles/traffic/car_models/shvan_92.tres" id="4_sh"]
+[ext_resource type="Resource" path="res://vehicles/traffic/car_models/lct_3000_95.tres" id="5_lct"]
+[ext_resource type="Resource" path="res://vehicles/traffic/car_models/bokaroo_67.tres" id="6_bok"]
+
+[node name="TrafficManager" type="Node"]
+script = ExtResource("1_mgr")
+active_traffic_count = 10
+car_scene = ExtResource("2_car")
+car_models = Array[Resource]([ExtResource("3_fh"), ExtResource("4_sh"), ExtResource("5_lct"), ExtResource("6_bok")])

@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/side_road_left.png" id="1_2gduh"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_metallic.jpg" id="2_0hbmc"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_normal.jpg" id="3_5wp84"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_roughness.jpg" id="4_0vtml"]
+
+[resource]
+resource_name = "side_road_left"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+cull_mode = 2
+albedo_texture = ExtResource("1_2gduh")
+metallic = 1.0
+metallic_texture = ExtResource("2_0hbmc")
+roughness_texture = ExtResource("4_0vtml")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_5wp84")
+texture_filter = 5

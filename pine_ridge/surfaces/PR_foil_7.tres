@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_Goods.res" id="1_xt8h6"]
+
+[resource]
+resource_name = "PR_foil"
+cull_mode = 2
+albedo_texture = ExtResource("1_xt8h6")
+metallic = 0.34
+roughness = 0.28
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

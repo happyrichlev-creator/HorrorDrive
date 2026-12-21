@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_near.gdshader" id="1_roawk"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_BroadleafSpray/M_Fol_BroadleafSpray_albedo.png" id="2_6hos8"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_BroadleafSpray/M_Fol_BroadleafSpray_normal.jpg" id="3_ijpv3"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_BroadleafSpray/M_Fol_BroadleafSpray_roughness.jpg" id="4_mlh7m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_roawk")
+shader_parameter/lod_range = Vector4(17, 24, 28, 36)
+shader_parameter/wind_height = 15.502913
+shader_parameter/wind_sway = 0.016
+shader_parameter/wind_branch = 0.16
+shader_parameter/wind_reach = 2.4
+shader_parameter/wind_flutter = 0.035
+shader_parameter/wind_speed = 1.0
+shader_parameter/albedo_texture = ExtResource("2_6hos8")
+shader_parameter/roughness_texture = ExtResource("4_mlh7m")
+shader_parameter/normal_texture = ExtResource("3_ijpv3")
+shader_parameter/normal_strength = 1.0
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/reduced_speed.png" id="1_082id"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_metallic.jpg" id="2_r5tcc"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_normal.jpg" id="3_hv647"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_roughness.jpg" id="4_757p0"]
+
+[resource]
+resource_name = "reduced_speed"
+albedo_texture = ExtResource("1_082id")
+metallic = 1.0
+metallic_texture = ExtResource("2_r5tcc")
+roughness_texture = ExtResource("4_757p0")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_hv647")
+texture_filter = 5

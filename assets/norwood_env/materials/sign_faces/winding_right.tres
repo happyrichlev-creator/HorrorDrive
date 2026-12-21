@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/winding_right.png" id="1_p4cqu"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_metallic.jpg" id="2_a1p5y"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_normal.jpg" id="3_oin5s"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_roughness.jpg" id="4_7gebe"]
+
+[resource]
+resource_name = "winding_right"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+cull_mode = 2
+albedo_texture = ExtResource("1_p4cqu")
+metallic = 1.0
+metallic_texture = ExtResource("2_a1p5y")
+roughness_texture = ExtResource("4_7gebe")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_oin5s")
+texture_filter = 5

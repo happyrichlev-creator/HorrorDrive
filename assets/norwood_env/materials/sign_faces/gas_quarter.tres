@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/gas_quarter.png" id="1_3bhjm"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_metallic.jpg" id="2_r51r5"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_normal.jpg" id="3_hmr0x"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_roughness.jpg" id="4_fu7xf"]
+
+[resource]
+resource_name = "gas_quarter"
+albedo_texture = ExtResource("1_3bhjm")
+metallic = 1.0
+metallic_texture = ExtResource("2_r51r5")
+roughness_texture = ExtResource("4_fu7xf")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_hmr0x")
+texture_filter = 5

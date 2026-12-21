@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_peg.res" id="1_p4hib"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_peg_normal.res" id="2_untiu"]
+
+[resource]
+resource_name = "PR_peg"
+cull_mode = 2
+albedo_texture = ExtResource("1_p4hib")
+roughness = 0.58
+normal_enabled = true
+normal_scale = 0.96
+normal_texture = ExtResource("2_untiu")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_far.gdshader" id="1_2v3yd"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Birch/M_Fol_Birch_albedo.png" id="2_xvnq5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2v3yd")
+shader_parameter/lod_range = Vector4(40, 54, 130, 170)
+shader_parameter/albedo_texture = ExtResource("2_xvnq5")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_solid.gdshader" id="1_2gb3m"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_02_BoulderFlat_LOD1/M_Rock_02_BoulderFlat_LOD1_albedo.jpg" id="2_q36ub"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_02_BoulderFlat_LOD1/M_Rock_02_BoulderFlat_LOD1_normal.jpg" id="3_lgn13"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Rock_02_BoulderFlat_LOD1/M_Rock_02_BoulderFlat_LOD1_roughness.jpg" id="4_erhgi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2gb3m")
+shader_parameter/lod_range = Vector4(18, 26, 60, 80)
+shader_parameter/albedo_texture = ExtResource("2_q36ub")
+shader_parameter/roughness_texture = ExtResource("4_erhgi")
+shader_parameter/normal_texture = ExtResource("3_lgn13")
+shader_parameter/albedo_tint = Color(0.6, 0.56, 0.48, 1)
+shader_parameter/use_vertex_color = 0.0

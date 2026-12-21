@@ -81,6 +81,7 @@ const LEFT := Vector3(1, 0, 0)
 @onready var fade_rect: ColorRect = $FadeLayer/Fade
 
 var driving := false
+var crashed := false      ## Fatal crash: controls are dead (see crash/crash_sensor.gd).
 var _busy := false
 var _player: CharacterBody3D
 var _player_shapes: Array[CollisionShape3D] = []
@@ -157,7 +158,9 @@ func _gravity() -> float:
 # ---------------------------------------------------------------- input
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
+	if crashed:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.is_action(&"interact"):
 		if _busy:
 			return
 		if driving:
@@ -187,6 +190,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Fatal crash: engine off, no input, wheels locked. "driving" stays true so the HUD
+## does not take this for getting out of the car (that would save a checkpoint).
+func crash() -> void:
+	crashed = true
+	ignition_on = false
+	$HUDLayer.visible = false
+	$DebugChaseCamera.active = false
+	var radio := get_node_or_null("Car/Interior/Radio")
+	if radio:
+		radio.set("radio_on", false)
+	var audio := get_node_or_null("CarAudio")
+	if audio:
+		audio.set("horn_key", KEY_NONE)
 
 
 func _player_at_door() -> CharacterBody3D:
@@ -372,9 +390,9 @@ func _read_controls(delta: float) -> void:
 	var target_throttle := 0.0
 	var target_brake := 0.0
 	var target_steer := 0.0
-	if driving:
-		var fwd_key := Input.is_physical_key_pressed(KEY_W)
-		var back_key := Input.is_physical_key_pressed(KEY_S)
+	if driving and not crashed:
+		var fwd_key := Input.is_action_pressed(&"car_accelerate")
+		var back_key := Input.is_action_pressed(&"car_brake")
 		var speed := forward_speed()
 		if fwd_key and not back_key:
 			if speed < -1.0:
@@ -393,8 +411,8 @@ func _read_controls(delta: float) -> void:
 		if not ignition_on:
 			target_throttle = 0.0  # Engine off: no drive, the car can still roll and brake.
 		var steer_in := 0.0
-		if Input.is_physical_key_pressed(KEY_A): steer_in += 1.0
-		if Input.is_physical_key_pressed(KEY_D): steer_in -= 1.0
+		if Input.is_action_pressed(&"car_steer_left"): steer_in += 1.0
+		if Input.is_action_pressed(&"car_steer_right"): steer_in -= 1.0
 		var speed_factor := lerpf(1.0, high_speed_steer, clampf(absf(speed) / max_speed, 0.0, 1.0))
 		target_steer = steer_in * deg_to_rad(max_steer_deg) * speed_factor
 	else:

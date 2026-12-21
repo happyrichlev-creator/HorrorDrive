@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_far.gdshader" id="1_6plid"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_BroadleafSpray/M_Fol_BroadleafSpray_albedo.png" id="2_13hvf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6plid")
+shader_parameter/lod_range = Vector4(28, 36, 100, 125)
+shader_parameter/wind_height = 15.142054
+shader_parameter/wind_sway = 0.016
+shader_parameter/wind_branch = 0.16
+shader_parameter/wind_reach = 2.4
+shader_parameter/wind_flutter = 0.0
+shader_parameter/wind_speed = 1.0
+shader_parameter/albedo_texture = ExtResource("2_13hvf")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

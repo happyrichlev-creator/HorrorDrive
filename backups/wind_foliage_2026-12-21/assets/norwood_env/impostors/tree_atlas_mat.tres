@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/tree_impostor.gdshader" id="1_ggenf"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/impostors/tree_atlas.res" id="2_6l74f"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ggenf")
+shader_parameter/lod_range = Vector4(130, 170, 1000000, 1000001)
+shader_parameter/atlas = ExtResource("2_6l74f")
+shader_parameter/sizes = PackedVector2Array(9.615574, 19.231148, 8.25675, 16.5135, 8.76175, 17.5235, 7.2682204, 14.536441, 8.00425, 16.0085, 7.532658, 15.065316, 12.212789, 24.425577, 6.3292265, 12.658453)
+shader_parameter/tint = Color(1, 1, 1, 1)

@@ -1,0 +1,187 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://ui/settings/settings_menu.gd" id="1_set"]
+[ext_resource type="Theme" path="res://ui/themes/groove_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://ui/components/GrooveLogo.tscn" id="3_logo"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/ConfirmDialog.tscn" id="4_dlg"]
+
+[node name="SettingsMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_set")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.018, 0.016, 0.82)
+
+[node name="Logo" parent="." instance=ExtResource("3_logo")]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 22.0
+offset_right = 260.0
+offset_bottom = 84.0
+mouse_filter = 2
+font_size = 44
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 34.0
+offset_right = -40.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_type_variation = &"SerifTitleLabel"
+text = "SETTINGS"
+horizontal_alignment = 2
+
+[node name="Tabs" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 40.0
+offset_top = 130.0
+offset_right = 250.0
+offset_bottom = 330.0
+theme_override_constants/separation = 6
+
+[node name="Divider" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 290.0
+offset_top = 104.0
+offset_right = 291.0
+offset_bottom = -110.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.87, 0.83, 0.74, 0.22)
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 326.0
+offset_top = 100.0
+offset_right = -56.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="BottomRule" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -86.0
+offset_right = -30.0
+offset_bottom = -85.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.87, 0.83, 0.74, 0.22)
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -60.0
+offset_right = 520.0
+offset_bottom = -40.0
+grow_vertical = 0
+theme_type_variation = &"AccentLabel"
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = -66.0
+offset_right = -40.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="Apply" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"BoxButton"
+text = "APPLY"
+
+[node name="Reset" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_type_variation = &"BoxButton"
+text = "RESET DEFAULTS"
+
+[node name="Back" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BoxButton"
+text = "ESC  BACK"
+
+[node name="Capture" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_type_variation = &"TitleLabel"
+text = "PRESS A KEY FOR ...
+
+ESC TO CANCEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CaptureBg" type="ColorRect" parent="Capture"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.78)
+
+[node name="ConfirmDialog" parent="." instance=ExtResource("4_dlg")]
+unique_name_in_owner = true
+layout_mode = 1

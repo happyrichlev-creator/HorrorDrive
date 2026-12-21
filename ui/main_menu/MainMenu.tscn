@@ -1,0 +1,243 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://ui/main_menu/menu_background.gd" id="2_bg"]
+[ext_resource type="Theme" path="res://ui/themes/groove_theme.tres" id="3_theme"]
+[ext_resource type="Shader" path="res://ui/main_menu/menu_shade.gdshader" id="4_shade"]
+[ext_resource type="Script" path="res://ui/components/groove_menu_button.gd" id="5_btn"]
+[ext_resource type="PackedScene" path="res://ui/components/GrooveLogo.tscn" id="6_logo"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/ConfirmDialog.tscn" id="7_dlg"]
+[ext_resource type="PackedScene" path="res://ui/components/FilmGrain.tscn" id="8_grain"]
+[ext_resource type="PackedScene" path="res://ui/settings/SettingsMenu.tscn" id="9_set"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shade"]
+shader = ExtResource("4_shade")
+shader_parameter/strength = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cr"]
+
+[node name="MainMenu" type="Node"]
+script = ExtResource("1_menu")
+
+[node name="Background" type="Node3D" parent="."]
+script = ExtResource("2_bg")
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="Shade" type="ColorRect" parent="UI/Root"]
+material = SubResource("ShaderMaterial_shade")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Menu" type="VBoxContainer" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -268.0
+offset_top = 34.0
+offset_right = -36.0
+offset_bottom = 230.0
+grow_horizontal = 0
+theme_override_constants/separation = 4
+
+[node name="Continue" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "CONTINUE"
+alignment = 0
+script = ExtResource("5_btn")
+
+[node name="NewGame" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "NEW GAME"
+alignment = 0
+script = ExtResource("5_btn")
+
+[node name="Settings" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "SETTINGS"
+alignment = 0
+script = ExtResource("5_btn")
+
+[node name="Credits" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "CREDITS"
+alignment = 0
+script = ExtResource("5_btn")
+
+[node name="Exit" type="Button" parent="UI/Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"MainMenuButton"
+text = "EXIT"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+
+[node name="CreditsPanel" type="PanelContainer" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = 34.0
+offset_right = -36.0
+offset_bottom = -60.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"ClearPanel"
+
+[node name="VBox" type="VBoxContainer" parent="UI/Root/CreditsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="UI/Root/CreditsPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "CREDITS"
+
+[node name="Rule" type="HSeparator" parent="UI/Root/CreditsPanel/VBox"]
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="UI/Root/CreditsPanel/VBox"]
+layout_mode = 2
+focus_mode = 0
+bbcode_enabled = true
+fit_content = true
+text = "[b]GROOVE 96[/b]
+A psychological horror drive.
+
+[b]BUILT WITH[/b]
+Godot Engine (MIT)
+Jolt Physics (MIT)
+Terrain3D: Cory Petkovsek, Roope Palmroos and contributors (MIT)
+Road Generator: Moo-Ack! Productions (MIT)
+
+[b]SOUND[/b]
+Horror Ambience by robster881 (Freesound 333220)
+Monologue Wind by dlgebert (Freesound 527281)
+
+[b]TYPE[/b]
+Bahnschrift and Georgia (system fonts)
+
+[b]THANK YOU FOR PLAYING[/b]
+Drive carefully. Don't stop for strangers."
+scroll_active = false
+
+[node name="CreditsBack" type="Button" parent="UI/Root/CreditsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"BoxButton"
+text = "BACK"
+
+[node name="Logo" parent="UI/Root" instance=ExtResource("6_logo")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -250.0
+offset_right = 420.0
+offset_bottom = -96.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Build" type="Label" parent="UI/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -40.0
+offset_right = -36.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"HintLabel"
+text = "BUILD 0.1.0"
+horizontal_alignment = 2
+
+[node name="Hint" type="HBoxContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = -40.0
+offset_right = 400.0
+offset_bottom = -22.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="KeyOk" type="Label" parent="UI/Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "ENTER"
+
+[node name="Ok" type="Label" parent="UI/Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "CONFIRM"
+
+[node name="Gap2" type="Control" parent="UI/Root/Hint"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="KeyEsc" type="Label" parent="UI/Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "ESC"
+
+[node name="Back" type="Label" parent="UI/Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "BACK"
+
+[node name="ConfirmDialog" parent="UI/Root" instance=ExtResource("7_dlg")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="FilmGrain" parent="UI/Root" instance=ExtResource("8_grain")]
+layout_mode = 1
+
+[node name="SettingsMenu" parent="UI/Root" instance=ExtResource("9_set")]
+unique_name_in_owner = true
+layout_mode = 1
