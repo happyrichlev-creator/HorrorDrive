@@ -150,8 +150,6 @@ STEPS = {
 for surface, recipe in STEPS.items():
     for i in range(12):
         x = lay(recipe())
-        if surface == "asphalt":
-            continue                            # made by make_asphalt_steps.py
         save("player/footsteps/%s/pack_%02d.wav" % (surface, i + 1), soft(fade(x, 0.002, 0.03) * db(-14) / loudest(x)))
 
 # the lake recording: the clearest splashes become steps

@@ -275,6 +275,10 @@ func _rail_end(o: float, side: float, first: bool) -> void:
 	_own(_signs, mi)
 	var b := Basis(x, Vector3.UP, x.cross(Vector3.UP))
 	_box(Vector3(2.0, 0.9, 0.35), Transform3D(b, p + away * 1.0 + Vector3.UP * 0.3))
+	# object marker in front of the end that faces the nearer lane's traffic
+	if first == (side < 0.0):
+		var q := o - 2.6 if first else o + 2.6
+		_sign("marker", _hw, q, side * 5.2, -1.0 if side < 0.0 else 1.0)
 
 
 # ------------------------------------------------------------------------ signs
@@ -348,29 +352,37 @@ func _post(face: String, o: float, along: bool, size := 1.0) -> void:
 	_sign(face, _hw, o, side * (SIGN_LAT + (size - 1.0) * 0.9), side, size)
 
 
-## Few signs, each with a reason and none twice in a row: a dozen over the whole route, both directions together.
 func _place_signs() -> void:
 	var j := _junction
-	# towards the settlement
-	_post("distances", 170.0, true, 1.25)
-	_post("speed_60", 790.0, true)
-	_post("gas_1_mile", j - 1609.0, true, 1.15)
-	_post("speed_50", 2040.0, true)          # before the bends
+	# settlement, distances, gas station: 1 mile = 1609 m before the intersection
 	_post("lake_pine_ridge", 3130.0, true, 1.5)
-	_post("speed_35", 3330.0, true)
+	_post("distances", 170.0, true, 1.25)
+	_post("gas_1_mile", j - 1609.0, true, 1.15)
+	_post("gas_quarter", j - 402.0, true, 1.15)
+	_post("side_road_left", j - 160.0, true)
 	_post("gas_left", j - 82.0, true, 1.15)
-	# the way back
-	_post("speed_60", 2575.0, false)
-	_post("speed_50", 1700.0, false)
+	_post("lake_left", j - 46.0, true)
+	_post("side_road_right", j + 175.0, false)
+	_post("gas_right", j + 125.0, false)
+	_post("pavement_ends", 3705.0, true)
+	# speed limits: 60 mph on the open stretches, 50 through the bends, 40 and 35 into the settlement
+	for z in [[70.0, 50], [790.0, 60], [1335.0, 50], [2040.0, 50], [2370.0, 60], [2540.0, 50], [3065.0, 40], [3330.0, 35]]:
+		_post("speed_%d" % z[1], z[0], true)
+	for z in [[3775.0, 35], [3345.0, 50], [2575.0, 60], [2385.0, 50], [1700.0, 50], [1350.0, 60], [800.0, 50]]:
+		_post("speed_%d" % z[1], z[0], false)
+	_post("reduced_speed", 2990.0, true)
+	_post("do_not_pass", 330.0, true)
+	_post("do_not_pass", 1500.0, false)
 	_bends()
-	# the gravel road meets the highway
+	# the gravel road: stop at the highway, 25 mph beyond the station
 	_sign("stop", _gr, 13.0, 6.6, 1.0)
-	print("signs: ", _signs.find_children("*", "StaticBody3D", false, false).size())
+	_sign("speed_25", _gr, 135.0, -4.2, -1.0)
+	print("signs: ", _signs.get_child_count())
 
 
-## One warning for each direction, before the sharpest bend of the route.
+## Warning signs before sharp bends (both directions), chevrons round the outside of the tightest ones.
 func _bends() -> void:
-	var worst: Array = []                # [start, end, smallest radius, +1 right / -1 left]
+	var bends: Array = []                # [start, end, smallest radius, +1 right / -1 left]
 	var o := 40.0
 	while o < _len - 40.0:
 		var r := _radius(o)
@@ -380,15 +392,47 @@ func _bends() -> void:
 			while o < _len - 40.0 and _radius(o)[0] < 165.0 and _radius(o)[1] == r[1]:
 				least = minf(least, _radius(o)[0])
 				o += 4.0
-			if o - a > 14.0 and absf(a - _junction) > 200.0 and (worst.is_empty() or least < worst[2]):
-				worst = [a, o, least, r[1]]
+			if o - a > 14.0:
+				bends.append([a, o, least, r[1]])
 		o += 4.0
-	if worst.is_empty():
-		return
 	for along: bool in [true, false]:
-		var right: bool = (worst[3] > 0.0) == along
-		var at: float = worst[0] - 80.0 if along else worst[1] + 80.0
-		_post("turn_right" if right else "turn_left", at, along)
+		var skip := false
+		for i in bends.size():
+			var b: Array = bends[i if along else bends.size() - 1 - i]
+			var next: Array = []
+			if i + 1 < bends.size():
+				next = bends[i + 1 if along else bends.size() - 2 - i]
+			if skip:
+				skip = false
+				continue
+			var start: float = b[0] if along else b[1]
+			var right: bool = (b[3] > 0.0) == along
+			var face := "turn_right" if right else "turn_left"
+			if not next.is_empty() and next[3] != b[3]:
+				var gap: float = next[0] - b[1] if along else b[0] - next[1]
+				if gap < 130.0:
+					face = "winding_right" if right else "winding_left"
+					skip = true
+			var at := start - 80.0 if along else start + 80.0
+			if at > 40.0 and at < _len - 60.0 and absf(at - _junction) > 60.0:
+				_post(face, at, along)
+	for b in bends:
+		print("bend %d-%d R%d %s" % [b[0], b[1], b[2], "right" if b[3] > 0.0 else "left"])
+		if b[2] > 118.0:
+			continue
+		var out: float = b[3]             # outside: left (+) of a right-hand bend
+		var k := 0
+		var q: float = b[0] + 6.0
+		while q < b[1]:
+			var p := _side_point(_hw, q, out * 6.2)
+			var g := _gr.get_closest_point(p)
+			if not _gap(q, 60.0) and g.distance_to(p) > 9.0 and not _in_station(p) and not _obstructed(p, 0.4):
+				var along := k % 2 == 0
+				var right: bool = (b[3] > 0.0) == along
+				_sign("chevron_right" if right else "chevron_left", _hw, q, out * 6.2, -1.0 if along else 1.0)
+				k += 1
+			q += 13.0
+
 
 func _in_station(p: Vector3) -> bool:
 	return p.x > 388.0 and p.x < 440.0 and p.z > -1020.0 and p.z < -968.0
