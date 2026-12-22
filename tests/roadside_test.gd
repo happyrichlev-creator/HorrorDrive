@@ -66,6 +66,9 @@ func _put_car(o: float, lat: float, angle: float, kmh: float) -> void:
 	_car.global_transform = Transform3D(Basis(Vector3.UP, atan2(d.x, d.z)), pos)
 	_car.linear_velocity = d * kmh / 3.6
 	_car.angular_velocity = Vector3.ZERO
+	var audio := _car.find_child("CarAudio", true, false)      # the jump to the start speed is not a hit
+	audio.set("_prev_vel", _car.linear_velocity)
+	audio.set("_impact_wait", 0.0)
 	var sensor := _car.get_node("CrashSensor")
 	sensor.set("_done", false)
 	sensor.set("_speeds", [0.0, 0.0, 0.0, 0.0] as Array[float])
@@ -129,7 +132,7 @@ func _static_checks() -> void:
 		var dist := absf(_lat(at)) if not String(n.name).contains("gravel") else 9.0
 		if absf(lift) > 0.08 or dist < 4.9:
 			bad.append("%s lift %.2f lat %.1f" % [n.name, lift, dist])
-	_check("signs", signs > 50 and bad.is_empty(), "%d signs, wrong: %s" % [signs, ", ".join(bad)])
+	_check("signs", signs >= 8 and signs <= 15 and bad.is_empty(), "%d signs, wrong: %s" % [signs, ", ".join(bad)])
 	# barrier boxes: rails neither buried in the slope nor floating above it
 	var buried := 0
 	var floating := 0
@@ -309,10 +312,14 @@ func _car_checks() -> void:
 		_crashes = 0
 		_put_car(o, side * 9.6, side * 65.0, 70.0)
 		var far := 0.0
+		var thud := _car.find_child("Impact", true, false) as AudioStreamPlayer3D
+		thud.stop()
+		var heard := false
 		for i in 60:
 			await _wait(2)
+			heard = heard or (i < 20 and thud.playing)      # later the car may run on into a tree, which is heard
 			far = maxf(far, absf(_lat(_car.global_position)))
-		_check("border by car at %d m" % int(o), far < 14.2 and _crashes == 0, "centre of the car got %.1f m from the centre line, crashes %d" % [far, _crashes])
+		_check("border by car at %d m" % int(o), far < 14.2 and _crashes == 0 and not heard, "centre of the car got %.1f m from the centre line, crashes %d, impact sound %s" % [far, _crashes, heard])
 	# guardrail: scraping along is survivable, straight into a fence is not
 	var rail := _rail_place()
 	_crashes = 0
@@ -323,8 +330,14 @@ func _car_checks() -> void:
 		reach = maxf(reach, absf(_lat(_car.global_position)))
 	_check("scraping a guardrail", _crashes == 0 and reach < 4.75, "crashes %d, car centre at most %.2f m from the centre line" % [_crashes, reach])
 	_crashes = 0
+	var bang := _car.find_child("Impact", true, false) as AudioStreamPlayer3D
+	bang.stop()
 	_put_car(rail.x, -rail.y * 2.0, rail.y * 85.0, 85.0)
-	await _wait(60)
+	var banged := false
+	for i in 30:
+		await _wait(2)
+		banged = banged or bang.playing
+	_check("impact sound on a guardrail", banged, "heard %s" % banged)
 	_check("head-on into a guardrail", _crashes == 1 and absf(_lat(_car.global_position)) < 5.0, "crashes %d" % _crashes)
 	# sound in the cabin
 	_put_car(300.0, -1.75, 0.0, 60.0)

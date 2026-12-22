@@ -13,6 +13,7 @@ extends Node3D
 ##   Gears      one-shot on every gear change, with a short engine-volume dip.
 ##   Tyres      skid (Tire_Skid_01 / 02, picked at random) while braking.
 ##   Impacts    one-shot on sudden velocity changes, louder for harder hits.
+##              Silent against the invisible borders: there is nothing to be heard.
 ##   Horn       H, while held, only from the driver's seat.
 ##   Camera     all car sounds go through the "CarSFX" bus: quieter and a bit
 ##              muffled from the driver's seat, louder from outside.
@@ -60,7 +61,7 @@ extends Node3D
 @export var inside_cutoff_hz: float = 3000.0
 ## The engine alone: bodywork and the firewall let only its low rumble into the cabin.
 @export var inside_engine_cutoff_hz: float = 520.0
-@export var inside_engine_volume_db: float = -13.0   ## -10 dB is heard as half as loud.
+@export var inside_engine_volume_db: float = -10.0   ## -10 dB is heard as half as loud.
 @export var outside_cutoff_hz: float = 20000.0
 @export var view_fade_time: float = 0.25
 @export var bus_name: String = "CarSFX"
@@ -423,7 +424,17 @@ func _physics_process(delta: float) -> void:
 	var change := dv.length() / maxf(delta, 0.0001)
 	_prev_vel = v
 	_impact_wait = maxf(_impact_wait - delta, 0.0)
-	if change > impact_threshold and _impact_wait <= 0.0 and _impact:
+	if change > impact_threshold and _impact_wait <= 0.0 and _impact and not _at_invisible_wall():
 		var strength := clampf((change - impact_threshold) / maxf(impact_full - impact_threshold, 1.0), 0.0, 1.0)
 		_play_once(_p_impact, _impact, impact_volume_db + linear_to_db(lerpf(0.25, 1.0, strength)), randf_range(0.9, 1.1))
 		_impact_wait = impact_cooldown
+
+## The car is up against an invisible border (physics layer 8, used by nothing else).
+func _at_invisible_wall() -> bool:
+	var box := BoxShape3D.new()
+	box.size = Vector3(3.6, 1.2, 6.6)          # the body (1.8 x 5.0) and the distance it bounces in a tick or two
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = box
+	q.transform = car.global_transform.translated_local(Vector3(0, 0.9, 0))
+	q.collision_mask = 1 << 7
+	return not get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty()

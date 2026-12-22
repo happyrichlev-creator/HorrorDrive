@@ -175,7 +175,7 @@ func _cabin() -> void:
 	_car.set("ignition_on", true)
 	await _wait(4.0)
 	var gain := AudioServer.get_bus_volume_db(AudioServer.get_bus_index("CarEngine"))
-	_check("engine in the cabin", absf(gain + 13.0) < 0.1 and _bed("WindBed") < -70.0 and _bed("ForestBed") < -70.0, "engine bus %.1f dB" % gain)
+	_check("engine in the cabin", absf(gain + 10.0) < 0.1 and _bed("WindBed") < -70.0 and _bed("ForestBed") < -70.0, "engine bus %.1f dB" % gain)
 	await _record("cabin_idle", 5.0)
 	Input.action_press(&"car_accelerate")
 	await _wait(4.0)
