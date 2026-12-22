@@ -1,22 +1,27 @@
 extends Node3D
 ## Footsteps of the player: one sound per foot plant, chosen by what is under the foot and played there in 3D.
-## Sounds come from res://player/footsteps/<surface>/. Your own recordings go into the same folders; as soon as a
-## folder has a file whose name does not start with "step_", only those files are used (see README.md there).
+## Sounds come from res://player/footsteps/<surface>/. Files under your own names win over "pack_*" (mixed by
+## scripts/tools/make_outdoor_sounds.py), and those over the synthesised "step_*" (see README.md there).
+## Every sound of a folder is heard once, in random order, before any comes back.
 
 const DIR := "res://player/footsteps/"
-const SURFACES := ["asphalt", "gravel", "dirt", "grass", "leaves", "floor", "sand", "water"]
+const SURFACES := ["asphalt", "gravel", "dirt", "grass", "leaves", "floor", "sand", "water", "wade"]
 ## Terrain3D texture id -> surface
 const TERRAIN := {0: "grass", 1: "leaves", 2: "dirt", 3: "gravel", 4: "asphalt", 5: "sand", 6: "gravel", 7: "grass"}
-const VOLUME := {"asphalt": -9.0, "gravel": -7.0, "dirt": -9.0, "grass": -9.0, "leaves": -7.5, "floor": -8.0, "sand": -9.0, "water": -5.0}
+const VOLUME := {"asphalt": -6.0, "gravel": -5.0, "dirt": -6.5, "grass": -6.5, "leaves": -5.5, "floor": -6.0, "sand": -6.5, "water": -5.0, "wade": -4.0}
+const BUS := &"Steps"             # sends into SFX, with a touch of room
 const ASPHALT_HALF := 3.8         # highway: asphalt this far from the centre line, gravel beyond
 const WATER_LEVEL := 17.8
 const WATER_DEPTH := 0.04         # ankle-deep and more sounds like water
+const WADE_DEPTH := 0.25          # from here on every step is a splash
 
 var surface := ""                 ## The surface of the last step.
 var steps := 0
 
 var _sounds := {}                 # surface -> Array[AudioStream]
+var _bag := {}                    # surface -> indices still to be played
 var _last := {}                   # surface -> index played last
+var _reverb: AudioEffectReverb
 var _voices: Array[AudioStreamPlayer3D] = []
 var _voice := 0
 var _left := false
@@ -31,26 +36,43 @@ func _ready() -> void:
 	_player.connect(&"stepped", _on_stepped)
 	for s: String in SURFACES:
 		_sounds[s] = _load_folder(DIR + s + "/")
-	for i in 4:
+	_setup_bus()
+	for i in 6:
 		var p := AudioStreamPlayer3D.new()
 		p.name = "Step%d" % i
-		p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		p.bus = BUS
 		p.unit_size = 2.2
+		p.panning_strength = 1.6
 		p.max_distance = 30.0
 		p.top_level = true
 		add_child(p)
 		_voices.append(p)
 
 
+func _setup_bus() -> void:
+	var b := AudioServer.get_bus_index(BUS)
+	if b == -1:
+		AudioServer.add_bus()
+		b = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(b, BUS)
+		AudioServer.set_bus_send(b, &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master")
+		AudioServer.add_bus_effect(b, AudioEffectReverb.new())
+	_reverb = AudioServer.get_bus_effect(b, 0)
+	_reverb.hipass = 0.25
+	_reverb.damping = 0.7
+	_reverb.spread = 1.0
+
+
 static func _load_folder(path: String) -> Array[AudioStream]:
 	var own: Array[AudioStream] = []
+	var pack: Array[AudioStream] = []
 	var made: Array[AudioStream] = []
 	for f in ResourceLoader.list_directory(path):
 		if f.get_extension().to_lower() in ["wav", "ogg", "mp3"]:
 			var a := load(path + f) as AudioStream
 			if a:
-				(made if f.begins_with("step_") else own).append(a)
-	return made if own.is_empty() else own
+				(made if f.begins_with("step_") else pack if f.begins_with("pack_") else own).append(a)
+	return own if not own.is_empty() else pack if not pack.is_empty() else made
 
 
 func _physics_process(delta: float) -> void:
@@ -72,23 +94,43 @@ func _on_stepped(running: bool) -> void:
 func _play(what: String, gain: float, pitch: float) -> void:
 	surface = what
 	steps += 1
+	if what == "water" and _depth() > WADE_DEPTH:
+		what = "wade"
 	var list: Array = _sounds.get(what, [])
 	if list.is_empty():
 		list = _sounds["dirt"]
 	if list.is_empty():
 		return
-	var i := randi() % list.size()
-	if list.size() > 1 and i == int(_last.get(what, -1)):
-		i = (i + 1) % list.size()
-	_last[what] = i
+	var i := _draw_sound(what, list.size())
+	var indoors := what == "floor"
+	_reverb.room_size = 0.4 if indoors else 0.2
+	_reverb.wet = 0.16 if indoors else 0.04
 	var p := _voices[_voice]
 	_voice = (_voice + 1) % _voices.size()
 	p.stream = list[i]
-	p.volume_db = float(VOLUME.get(what, -8.0)) + gain + randf_range(-1.8, 0.8)
+	p.volume_db = float(VOLUME.get(what, -8.0)) + gain + randf_range(-3.0, 0.8)
 	p.pitch_scale = pitch * randf_range(0.93, 1.07)
 	var b := _player.global_basis
-	p.global_position = _player.global_position + b.x * (-0.16 if _left else 0.16) - b.z * 0.2 + Vector3.UP * 0.05
+	p.global_position = _player.global_position + b.x * (-0.3 if _left else 0.3) - b.z * randf_range(0.1, 0.35) + Vector3.UP * 0.05
 	p.play()
+
+
+## A random sound that has not been heard since the folder was last gone through.
+func _draw_sound(what: String, count: int) -> int:
+	var bag: Array = _bag.get(what, [])
+	if bag.is_empty():
+		bag = range(count)
+		bag.shuffle()
+		if count > 1 and bag.back() == int(_last.get(what, -1)):
+			bag.push_front(bag.pop_back())
+		_bag[what] = bag
+	var i: int = bag.pop_back()
+	_last[what] = i
+	return i
+
+
+func _depth() -> float:
+	return WATER_LEVEL - _player.global_position.y
 
 
 ## What the player stands on.

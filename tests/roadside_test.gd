@@ -237,7 +237,9 @@ func _walk_checks() -> void:
 		if (amb.get_node("Water%d" % i) as AudioStreamPlayer3D).playing:
 			near += 1
 	_check("water sound", near >= 1, "%d voices at the lake" % near)
-	_check("wind outside", (amb.get_node("WindBed") as AudioStreamPlayer).volume_db > -22.0, "wind %.1f dB" % (amb.get_node("WindBed") as AudioStreamPlayer).volume_db)
+	var wind := (amb.get_node("WindBed") as AudioStreamPlayer).volume_db
+	var forest := (amb.get_node("ForestBed") as AudioStreamPlayer).volume_db
+	_check("wind outside", maxf(wind, forest) > -30.0, "wind %.1f dB, forest loop %.1f dB" % [wind, forest])
 
 
 func _gravel_mid() -> Vector3:

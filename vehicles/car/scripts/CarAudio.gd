@@ -60,7 +60,7 @@ extends Node3D
 @export var inside_cutoff_hz: float = 3000.0
 ## The engine alone: bodywork and the firewall let only its low rumble into the cabin.
 @export var inside_engine_cutoff_hz: float = 520.0
-@export var inside_engine_volume_db: float = -3.0
+@export var inside_engine_volume_db: float = -13.0   ## -10 dB is heard as half as loud.
 @export var outside_cutoff_hz: float = 20000.0
 @export var view_fade_time: float = 0.25
 @export var bus_name: String = "CarSFX"
