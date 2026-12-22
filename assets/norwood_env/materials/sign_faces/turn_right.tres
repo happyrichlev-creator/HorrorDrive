@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/turn_right.png" id="1_txpy2"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_metallic.jpg" id="2_exgyl"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_normal.jpg" id="3_lxokd"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_roughness.jpg" id="4_eothf"]
+
+[resource]
+resource_name = "turn_right"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+cull_mode = 2
+albedo_texture = ExtResource("1_txpy2")
+metallic = 1.0
+metallic_texture = ExtResource("2_exgyl")
+roughness_texture = ExtResource("4_eothf")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_lxokd")
+texture_filter = 5

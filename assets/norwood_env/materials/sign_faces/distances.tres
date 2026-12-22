@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/distances.png" id="1_8lqly"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_metallic.jpg" id="2_4fvs4"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_normal.jpg" id="3_la5y8"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Guide/M_Sign_Guide_roughness.jpg" id="4_4bn5l"]
+
+[resource]
+resource_name = "distances"
+albedo_texture = ExtResource("1_8lqly")
+metallic = 1.0
+metallic_texture = ExtResource("2_4fvs4")
+roughness_texture = ExtResource("4_4bn5l")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_la5y8")
+texture_filter = 5

@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_Gravel_BaseColor.png" id="1"]
+
+[resource]
+resource_name = "M_Dirt"
+albedo_color = Color(0.41999998688697815, 0.33000001311302185, 0.25, 1)
+albedo_texture = ExtResource("1")
+metallic = 0
+roughness = 0.949999988079071
+cull_mode = 2
+texture_filter = 5

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Spruce/M_Fol_Spruce_albedo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Spruce/M_Fol_Spruce_roughness.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Spruce/M_Fol_Spruce_normal.jpg" id="4"]
+
+[resource]
+resource_name = "M_Fol_Spruce_PBR"
+shader = ExtResource("1")
+shader_parameter/albedo_texture = ExtResource("2")
+shader_parameter/roughness_texture = ExtResource("3")
+shader_parameter/normal_texture = ExtResource("4")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/normal_strength = 1.0
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

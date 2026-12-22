@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_solid.gdshader" id="1_yrndf"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_ScotsPine/M_Bark_ScotsPine_albedo.jpg" id="2_gm0y7"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_ScotsPine/M_Bark_ScotsPine_normal.jpg" id="3_k5lr2"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_ScotsPine/M_Bark_ScotsPine_roughness.jpg" id="4_egoq0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yrndf")
+shader_parameter/lod_range = Vector4(-2, -1, 17, 24)
+shader_parameter/wind_height = 18.979557
+shader_parameter/wind_sway = 0.011
+shader_parameter/wind_branch = 0.1
+shader_parameter/wind_reach = 2.6
+shader_parameter/wind_flutter = 0.0
+shader_parameter/wind_speed = 0.85
+shader_parameter/albedo_texture = ExtResource("2_gm0y7")
+shader_parameter/roughness_texture = ExtResource("4_egoq0")
+shader_parameter/normal_texture = ExtResource("3_k5lr2")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = 1.0

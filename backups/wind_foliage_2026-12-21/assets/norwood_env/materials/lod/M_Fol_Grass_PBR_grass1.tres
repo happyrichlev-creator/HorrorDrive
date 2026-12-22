@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_near.gdshader" id="1_7ftym"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Grass/M_Fol_Grass_albedo.png" id="2_2q843"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Grass/M_Fol_Grass_normal.jpg" id="3_jdol1"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_Grass/M_Fol_Grass_roughness.jpg" id="4_p4ifs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7ftym")
+shader_parameter/lod_range = Vector4(-2, -1, 18, 27)
+shader_parameter/albedo_texture = ExtResource("2_2q843")
+shader_parameter/roughness_texture = ExtResource("4_p4ifs")
+shader_parameter/normal_texture = ExtResource("3_jdol1")
+shader_parameter/normal_strength = 1.0
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

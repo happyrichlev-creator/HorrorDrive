@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_pine.res" id="1_p8te2"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_distressed_painted_planks_Rough.res" id="2_olykw"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_distressed_painted_planks_nor_gl.res" id="3_tq2cs"]
+
+[resource]
+resource_name = "PR_pine"
+cull_mode = 2
+albedo_texture = ExtResource("1_p8te2")
+metallic_texture = ExtResource("2_olykw")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_olykw")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("3_tq2cs")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

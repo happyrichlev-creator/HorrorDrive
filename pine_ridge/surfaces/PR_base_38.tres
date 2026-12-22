@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_base.res" id="1_cjx2t"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_concrete_block_wall_Rough.res" id="2_1lq8a"]
+[ext_resource type="Texture2D" path="res://pine_ridge/textures/PineRidge_concrete_block_wall_nor_gl.res" id="3_w2p3o"]
+
+[resource]
+resource_name = "PR_base"
+cull_mode = 2
+albedo_texture = ExtResource("1_cjx2t")
+metallic_texture = ExtResource("2_1lq8a")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_1lq8a")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("3_w2p3o")
+texture_filter = 5
+metadata/_gltf_primary_texture_coord = 0

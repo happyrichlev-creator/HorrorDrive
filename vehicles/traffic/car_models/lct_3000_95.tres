@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CarModel" format=3]
+
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Engine_Loop_2.ogg" id="1_8dp7o"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Car_Door_Close.ogg" id="2_y165l"]
+[ext_resource type="PackedScene" path="res://vehicles/traffic/models/lct_3000_95.glb" id="3_ayn78"]
+[ext_resource type="AudioStream" path="res://vehicles/traffic/sfx/road_noise_loop.wav" id="4_xk333"]
+[ext_resource type="Script" path="res://vehicles/traffic/car_model.gd" id="5_ktats"]
+[ext_resource type="AudioStream" path="res://vehicles/CarSFX/Tire_Skid_02.wav" id="6_3ye3v"]
+
+[resource]
+script = ExtResource("5_ktats")
+display_name = "LCT 3000 95"
+spawn_weight = 1.5
+model_scene = ExtResource("3_ayn78")
+model_rotation_deg = Vector3(0, -89.99915, 0)
+model_offset = Vector3(0.0024710894, 0.0012732968, -0.11752623)
+detail_mesh_filters = PackedStringArray("Interior", "Steering", "Badge", "Numberplate", "Plate_Badges", "doorcard", "Trunk_door_inner", "_inner")
+mass = 3300.0
+dimensions = Vector3(2.3154883, 2.438686, 5.843746)
+collision_center = Vector3(-0.009013057, 1.5232466, -0.11660695)
+center_of_mass = Vector3(0, 0.72333664, -0.034982085)
+wheel_radius = 0.3575337752699852
+wheel_positions = PackedVector3Array(0.9444663, 0.36455405, 1.6724346, -0.9444663, 0.35051572, 1.6724634, 0.8811751, 0.36408144, -1.6724625, -0.8811751, 0.3509839, -1.6724358)
+suspension_stiffness = 24.0
+friction_front = 1.0
+friction_rear = 0.95
+engine_force = 15000.0
+brake_force = 33000.0
+max_speed = 26.0
+max_steer_deg = 34.0
+steer_speed = 1.6
+idle_rpm = 650.0
+redline_rpm = 4200.0
+gear_top_speeds = PackedFloat32Array(6, 11, 17, 23, 28)
+cruise_factor = 0.82
+corner_lateral_accel = 2.2
+engine_stream = ExtResource("1_8dp7o")
+tire_stream = ExtResource("6_3ye3v")
+road_stream = ExtResource("4_xk333")
+impact_stream = ExtResource("2_y165l")
+engine_pitch = Vector2(0.55, 1.2)
+engine_volume_db = -1.0
+road_volume_db = -3.0
+impact_volume_db = 5.0

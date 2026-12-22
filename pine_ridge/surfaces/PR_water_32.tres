@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_water"
+cull_mode = 2
+albedo_color = Color(0.26006746, 0.45533064, 0.52406985, 1)
+metallic = 0.11
+roughness = 0.16
+texture_filter = 5

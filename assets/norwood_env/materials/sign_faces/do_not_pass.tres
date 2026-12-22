@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/do_not_pass.png" id="1_f3ief"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_metallic.jpg" id="2_i57pt"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_normal.jpg" id="3_37kvl"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_White/M_Sign_White_roughness.jpg" id="4_qvsk8"]
+
+[resource]
+resource_name = "do_not_pass"
+albedo_texture = ExtResource("1_f3ief")
+metallic = 1.0
+metallic_texture = ExtResource("2_i57pt")
+roughness_texture = ExtResource("4_qvsk8")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_37kvl")
+texture_filter = 5

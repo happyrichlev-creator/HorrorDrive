@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_glass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.43662706, 0.5220287, 0.50638646, 0.16)
+metallic = 0.24
+roughness = 0.15
+texture_filter = 5

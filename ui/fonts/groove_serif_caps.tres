@@ -1,0 +1,12 @@
+[gd_resource type="FontVariation" format=3]
+
+[sub_resource type="SystemFont" id="SystemFont_plsgc"]
+font_names = PackedStringArray("Georgia", "Cambria", "serif")
+
+[resource]
+base_font = SubResource("SystemFont_plsgc")
+variation_opentype = {
+2003072104: 100,
+2003265652: 400
+}
+spacing_glyph = 5

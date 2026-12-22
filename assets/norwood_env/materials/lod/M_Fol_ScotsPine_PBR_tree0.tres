@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_card_near.gdshader" id="1_v8j6y"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_ScotsPine_v2/M_Fol_ScotsPine_v2_albedo.png" id="2_vxc01"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_ScotsPine_v2/M_Fol_ScotsPine_v2_normal.jpg" id="3_jye3l"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Fol_ScotsPine_v2/M_Fol_ScotsPine_v2_roughness.jpg" id="4_nma3o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v8j6y")
+shader_parameter/lod_range = Vector4(-2, -1, 17, 24)
+shader_parameter/wind_height = 18.979557
+shader_parameter/wind_sway = 0.011
+shader_parameter/wind_branch = 0.1
+shader_parameter/wind_reach = 2.6
+shader_parameter/wind_flutter = 0.012
+shader_parameter/wind_speed = 0.85
+shader_parameter/albedo_texture = ExtResource("2_vxc01")
+shader_parameter/roughness_texture = ExtResource("4_nma3o")
+shader_parameter/normal_texture = ExtResource("3_jye3l")
+shader_parameter/normal_strength = 1.0
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/specular = 0.1
+shader_parameter/translucency = 0.25
+shader_parameter/alpha_scissor = 0.5

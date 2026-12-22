@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/sign_faces/winding_left.png" id="1_cn4tw"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_metallic.jpg" id="2_m70do"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_normal.jpg" id="3_xua3j"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Sign_Warning/M_Sign_Warning_roughness.jpg" id="4_uvn3v"]
+
+[resource]
+resource_name = "winding_left"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+alpha_antialiasing_edge = 0.3
+cull_mode = 2
+albedo_texture = ExtResource("1_cn4tw")
+metallic = 1.0
+metallic_texture = ExtResource("2_m70do")
+roughness_texture = ExtResource("4_uvn3v")
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_xua3j")
+texture_filter = 5

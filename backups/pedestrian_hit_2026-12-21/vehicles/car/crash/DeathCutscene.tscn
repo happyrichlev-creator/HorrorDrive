@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="lvl"]
+[ext_resource type="Shader" path="res://shaders/red_vignette.gdshader" id="sh_vig"]
+[ext_resource type="Shader" path="res://shaders/blood_glass.gdshader" id="sh_glass"]
+[ext_resource type="Shader" path="res://shaders/blood_pool.gdshader" id="sh_pool"]
+[ext_resource type="Texture2D" path="res://vehicles/car/crash/textures/blood_splatter_edge.png" id="t_edge"]
+[ext_resource type="Texture2D" path="res://vehicles/car/crash/textures/blood_drip_flipbook.png" id="t_flip"]
+[ext_resource type="Theme" path="res://ui/themes/groove_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/components/groove_menu_button.gd" id="btn"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/crash_glass.wav" id="s_crash_glass"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/crash_metal.wav" id="s_crash_metal"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/collision_second.wav" id="s_collision_second"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/metal_scrape.wav" id="s_metal_scrape"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/windshield_exit.wav" id="s_windshield_exit"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/body_thud.wav" id="s_body_thud"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/body_splat.wav" id="s_body_splat"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/blood_squirt.wav" id="s_blood_squirt"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/blood_pour.wav" id="s_blood_pour"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/scream_1_impact.wav" id="s_scream_1"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/scream_2_flight.wav" id="s_scream_2"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/scream_3_pain.wav" id="s_scream_3"]
+[ext_resource type="AudioStream" path="res://vehicles/car/crash/audio/breath_wheeze.wav" id="s_breath"]
+
+[sub_resource type="ShaderMaterial" id="m_vig"]
+shader = ExtResource("sh_vig")
+shader_parameter/amount = 0.0
+shader_parameter/splatter = ExtResource("t_edge")
+
+[sub_resource type="ShaderMaterial" id="m_glassblood"]
+shader = ExtResource("sh_glass")
+shader_parameter/amount = 0.0
+shader_parameter/frames = ExtResource("t_flip")
+
+[sub_resource type="ShaderMaterial" id="m_pool"]
+resource_local_to_scene = true
+shader = ExtResource("sh_pool")
+shader_parameter/grow = 0.0
+
+[sub_resource type="PlaneMesh" id="pool_mesh"]
+size = Vector2(4.4, 4.4)
+
+[sub_resource type="BoxShape3D" id="block_shape"]
+size = Vector3(1.2, 1.4, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="m_drop"]
+albedo_color = Color(0.2, 0.002, 0.005, 1)
+roughness = 0.12
+
+[sub_resource type="SphereMesh" id="drop_mesh"]
+material = SubResource("m_drop")
+radius = 0.007
+height = 0.02
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="p_blood"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 78.0
+initial_velocity_min = 0.8
+initial_velocity_max = 4.2
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.4
+scale_max = 1.7
+collision_mode = 1
+collision_friction = 1.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="m_shard"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.72, 0.86, 0.84, 0.55)
+metallic = 0.35
+roughness = 0.05
+
+[sub_resource type="PrismMesh" id="shard_mesh"]
+material = SubResource("m_shard")
+size = Vector3(0.028, 0.034, 0.004)
+
+[sub_resource type="ParticleProcessMaterial" id="p_glass"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(0.66, 0.16, 0.22)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 0.25, 1)
+spread = 38.0
+initial_velocity_min = 2.0
+initial_velocity_max = 8.5
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.35
+scale_max = 1.5
+collision_mode = 1
+collision_friction = 0.7
+collision_bounce = 0.25
+
+[node name="DeathCutscene" type="Node"]
+script = ExtResource("lvl")
+
+[node name="CrashCamera" type="Camera3D" parent="."]
+fov = 75.0
+near = 0.03
+far = 4000.0
+
+[node name="Landing" type="Node3D" parent="."]
+
+[node name="BloodPool" type="MeshInstance3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+visible = false
+cast_shadow = 0
+material_override = SubResource("m_pool")
+mesh = SubResource("pool_mesh")
+
+[node name="BloodBurst" type="GPUParticles3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+emitting = false
+amount = 420
+lifetime = 2.4
+one_shot = true
+explosiveness = 0.985
+visibility_aabb = AABB(-6, -2, -6, 12, 6, 12)
+process_material = SubResource("p_blood")
+draw_pass_1 = SubResource("drop_mesh")
+
+[node name="GroundCollision" type="GPUParticlesCollisionBox3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.495, 0)
+size = Vector3(30, 1, 30)
+
+[node name="BodyBlocker" type="CharacterBody3D" parent="Landing"]
+
+[node name="Shape" type="CollisionShape3D" parent="Landing/BodyBlocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("block_shape")
+disabled = true
+
+[node name="GlassBurst" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 380
+lifetime = 22.0
+one_shot = true
+explosiveness = 0.995
+visibility_aabb = AABB(-15, -4, -15, 30, 10, 30)
+process_material = SubResource("p_glass")
+draw_pass_1 = SubResource("shard_mesh")
+
+[node name="Debris" type="Node3D" parent="."]
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Impact" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_crash_glass")
+bus = &"SFX"
+
+[node name="ImpactMetal" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_crash_metal")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="SecondHit" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_collision_second")
+volume_db = -7.0
+bus = &"SFX"
+
+[node name="Scrape" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_metal_scrape")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="WindshieldExit" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_windshield_exit")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="BodyThud" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_body_thud")
+bus = &"SFX"
+
+[node name="BodySplat" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_body_splat")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="BloodSquirt" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_blood_squirt")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="BloodOnScreen" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_blood_squirt")
+volume_db = -10.0
+pitch_scale = 0.85
+bus = &"SFX"
+
+[node name="BloodPour" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_blood_pour")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Scream1" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_scream_1")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="Scream2" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_scream_2")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Scream3" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_scream_3")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Breath" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_breath")
+volume_db = -6.0
+bus = &"SFX"
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 105
+
+[node name="BloodOnGlass" type="ColorRect" parent="Overlay"]
+material = SubResource("m_glassblood")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RedVignette" type="ColorRect" parent="Overlay"]
+material = SubResource("m_vig")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="Overlay"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DeathScreen" type="Control" parent="Overlay"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Box" type="VBoxContainer" parent="Overlay/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Overlay/DeathScreen/Box"]
+layout_mode = 2
+theme_type_variation = &"SerifTitleLabel"
+theme_override_font_sizes/font_size = 52
+text = "Вы погибли"
+horizontal_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Overlay/DeathScreen/Box"]
+custom_minimum_size = Vector2(320, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.87, 0.83, 0.74, 0.55)
+
+[node name="Restart" type="Button" parent="Overlay/DeathScreen/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PauseButton"
+theme_override_font_sizes/font_size = 20
+text = "Начать заново"
+script = ExtResource("btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true

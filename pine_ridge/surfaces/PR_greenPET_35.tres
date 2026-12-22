@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_greenPET"
+cull_mode = 2
+albedo_color = Color(0.15594886, 0.43917835, 0.26006746, 1)
+metallic = 0.19
+roughness = 0.16
+texture_filter = 5

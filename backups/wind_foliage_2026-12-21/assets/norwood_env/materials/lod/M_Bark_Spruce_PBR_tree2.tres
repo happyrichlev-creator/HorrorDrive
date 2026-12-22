@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/veg_solid.gdshader" id="1_ime7b"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_Spruce/M_Bark_Spruce_albedo.jpg" id="2_exxlc"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_Spruce/M_Bark_Spruce_normal.jpg" id="3_relg3"]
+[ext_resource type="Texture2D" path="res://assets/norwood_env/textures/M_Bark_Spruce/M_Bark_Spruce_roughness.jpg" id="4_3521i"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ime7b")
+shader_parameter/lod_range = Vector4(40, 54, 130, 170)
+shader_parameter/albedo_texture = ExtResource("2_exxlc")
+shader_parameter/roughness_texture = ExtResource("4_3521i")
+shader_parameter/normal_texture = ExtResource("3_relg3")
+shader_parameter/albedo_tint = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = 1.0

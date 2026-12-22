@@ -1,0 +1,169 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://ui/pause_menu/pause_menu.gd" id="1_pause"]
+[ext_resource type="Shader" path="res://ui/pause_menu/pause_backdrop.gdshader" id="2_bd"]
+[ext_resource type="Theme" path="res://ui/themes/groove_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://ui/components/GrooveLogo.tscn" id="4_logo"]
+[ext_resource type="Script" path="res://ui/components/groove_menu_button.gd" id="5_btn"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/ConfirmDialog.tscn" id="6_dlg"]
+[ext_resource type="PackedScene" path="res://ui/components/FilmGrain.tscn" id="7_grain"]
+[ext_resource type="PackedScene" path="res://ui/settings/SettingsMenu.tscn" id="8_set"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bd"]
+shader = ExtResource("2_bd")
+shader_parameter/amount = 0.0
+shader_parameter/blur_lod = 2.2
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+script = ExtResource("1_pause")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_bd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Root" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="Logo" parent="Root" instance=ExtResource("4_logo")]
+layout_mode = 1
+offset_left = 72.0
+offset_top = 46.0
+offset_right = 330.0
+offset_bottom = 120.0
+mouse_filter = 2
+font_size = 54
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 1
+offset_left = 74.0
+offset_top = 150.0
+offset_right = 344.0
+offset_bottom = 176.0
+theme_type_variation = &"SerifTitleLabel"
+text = "PAUSED"
+
+[node name="TitleRule" type="ColorRect" parent="Root"]
+layout_mode = 1
+offset_left = 74.0
+offset_top = 182.0
+offset_right = 330.0
+offset_bottom = 183.0
+mouse_filter = 2
+color = Color(0.87, 0.83, 0.74, 0.55)
+
+[node name="Menu" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 74.0
+offset_top = 206.0
+offset_right = 380.0
+offset_bottom = 420.0
+theme_override_constants/separation = 6
+
+[node name="Resume" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"PauseButton"
+text = "RESUME"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true
+
+[node name="Restart" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"PauseButton"
+text = "RESTART CHECKPOINT"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true
+
+[node name="Settings" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"PauseButton"
+text = "SETTINGS"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true
+
+[node name="MainMenu" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"PauseButton"
+text = "MAIN MENU"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true
+
+[node name="ExitGame" type="Button" parent="Root/Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_type_variation = &"PauseButton"
+text = "EXIT GAME"
+alignment = 0
+script = ExtResource("5_btn")
+show_rule = false
+slide = 3.0
+triangle_marker = true
+
+[node name="Hint" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 74.0
+offset_top = -58.0
+offset_right = 300.0
+offset_bottom = -38.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="KeyEsc" type="Label" parent="Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "ESC"
+
+[node name="Back" type="Label" parent="Root/Hint"]
+layout_mode = 2
+theme_type_variation = &"HintLabel"
+text = "RESUME"
+
+[node name="FilmGrain" parent="Root" instance=ExtResource("7_grain")]
+layout_mode = 1
+
+[node name="SettingsMenu" parent="Root" instance=ExtResource("8_set")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="ConfirmDialog" parent="Root" instance=ExtResource("6_dlg")]
+unique_name_in_owner = true
+layout_mode = 1

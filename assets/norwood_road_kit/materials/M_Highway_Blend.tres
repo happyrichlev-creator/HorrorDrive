@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/norwood_road_kit/materials/highway_blend.gdshader" id="1_0o05h"]
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_BaseColor.png" id="2_vmudn"]
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_Normal.png" id="3_cb72k"]
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_ORM.png" id="4_nynkk"]
+[ext_resource type="Texture2D" path="res://textures/terrain/DryGrass_albedo_height.png" id="5_h065y"]
+[ext_resource type="Texture2D" path="res://textures/terrain/DryGrass_normal_rough.png" id="6_qdx7g"]
+[ext_resource type="Texture2D" path="res://textures/terrain/Gravel_albedo_height.png" id="7_cd5ul"]
+[ext_resource type="Texture2D" path="res://textures/terrain/Gravel_normal_rough.png" id="8_mes1w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0o05h")
+shader_parameter/atlas_albedo = ExtResource("2_vmudn")
+shader_parameter/atlas_orm = ExtResource("4_nynkk")
+shader_parameter/atlas_normal = ExtResource("3_cb72k")
+shader_parameter/gravel_albedo = ExtResource("7_cd5ul")
+shader_parameter/gravel_normal_rough = ExtResource("8_mes1w")
+shader_parameter/grass_albedo = ExtResource("5_h065y")
+shader_parameter/grass_normal_rough = ExtResource("6_qdx7g")
+shader_parameter/gravel_scale = null
+shader_parameter/grass_scale = null
+shader_parameter/gravel_tint = null
+shader_parameter/grass_tint = null
+shader_parameter/dust = null
+shader_parameter/verge_u = null
+shader_parameter/line_u = null
+shader_parameter/mouth = Vector3(424.7117, 20.538652, -934.1261)
+shader_parameter/mouth_radius = null

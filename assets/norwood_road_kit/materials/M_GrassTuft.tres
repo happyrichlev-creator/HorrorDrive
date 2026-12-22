@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_GrassTuft.png" id="1"]
+
+[resource]
+resource_name = "M_GrassTuft"
+albedo_texture = ExtResource("1")
+metallic = 0
+metallic_specular = 0.100
+roughness = 0.949999988079071
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 1
+texture_filter = 5

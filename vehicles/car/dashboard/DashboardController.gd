@@ -24,12 +24,33 @@ extends Node
 @export var green := Color(0.15, 1.0, 0.35)
 @export var red := Color(1.0, 0.13, 0.0)
 @export var blue := Color(0.15, 0.5, 1.0)
-@export var lit_energy: float = 1.4
 @export_range(0.0, 1.0) var ghost_level: float = 0.03   ## Unlit segments with the ignition on.
 @export var fade_in_time: float = 0.35
 @export var fade_out_time: float = 0.8
 @export var self_test_time: float = 1.6
-@export var glow_energy: float = 0.08
+@export var lamp_fade_time: float = 0.25      ## How fast the panel follows the headlight switch (L).
+
+@export_group("Day / night (headlights L)")
+## Brightness of lit digits/LEDs with the headlights OFF (day).
+@export var day_segment_energy: float = 1.4
+## Brightness of lit digits/LEDs with the headlights ON (night).
+@export var night_segment_energy: float = 1.4
+## Glow light on the driver's hands, headlights off / on (needs the ignition).
+@export var day_glow_energy: float = 0.08
+@export var night_glow_energy: float = 0.08
+## Backlight of the display panel behind the digits. Works with the headlights
+## even when the ignition is off, like real parking-light illumination.
+@export var day_panel_emission: float = 0.0
+@export var night_panel_emission: float = 0.0
+@export var panel_color := Color(0.1, 0.55, 0.35)
+
+@export_group("Look")
+## Hide the model's oval cluster bezel and glass (a flat rectangular panel is used instead).
+@export var hide_oval_housing := true
+## Material for the cluster housing and the panel behind the digits (the car's interior trim).
+@export var trim_material: Material = preload("res://vehicles/car/materials/UCB_Interior_Trim_Dash.tres")
+## Cover glass over the gauges: neutral dark, slightly see-through.
+@export var glass_color := Color(0.02, 0.02, 0.02, 0.12)
 
 ## Which segments of a 7-segment digit are on for 0-9 (segments a..g).
 const DIGITS := ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"]
@@ -37,6 +58,7 @@ const SEGS := "abcdefg"
 const TACH_COUNT := 24
 const TACH_RED_FROM := 18
 const BAR_COUNT := 8
+const CLUSTER_LAYER := 1 << 19   ## Render layer 20: cluster housing, skipped by the glow light.
 
 var _mats := {}          # node name -> StandardMaterial3D
 var _state := {}         # node name -> Vector4(color.r, g, b, level) last written
@@ -46,21 +68,84 @@ var _was_on := false
 var _odometer_km := 0.0
 var _temp := 0.0         # 0..1
 var _dark := true        # All segments written as fully off.
+var _lamp := 0.0         # 0 = day (headlights off) .. 1 = night (headlights on), smoothed
+var _lit_energy := 1.4   # Current lit-segment brightness (day..night).
+var _panel_mats: Array[StandardMaterial3D] = []
 
 
 func _ready() -> void:
 	if car == null:
 		car = get_parent() as RigidBody3D
+	if not ("ignition_on" in car):
+		push_error("%s: '%s' has no car_controller.gd script (check the Car node's Script in the map scene)." % [name, car.name if car else "null"])
+		set_process(false)
+		set_physics_process(false)
+		set_process_unhandled_input(false)
+		return
 	_odometer_km = odometer_start_km
 	for mi in dashboard.find_children("*", "MeshInstance3D", true, false):
 		var n := String(mi.name)
 		if n.begins_with("Cluster_"):
+			# The model's oval bezel and curved glass are replaced by the flat
+			# rectangular ClusterPanel (DrivableCar.tscn) that fits the dash opening.
+			if hide_oval_housing:
+				mi.visible = false
+			_setup_panel(mi as MeshInstance3D)
+			# The hand-glow light must not tint the black cluster housing.
+			(mi as MeshInstance3D).layers = CLUSTER_LAYER
 			continue
 		var mat := (mi as MeshInstance3D).mesh.surface_get_material(0).duplicate() as StandardMaterial3D
 		mat.emission_enabled = true
 		(mi as MeshInstance3D).set_surface_override_material(0, mat)
 		_mats[n] = mat
+	if glow_light:
+		glow_light.light_cull_mask &= ~CLUSTER_LAYER
 	_apply_all_dark()
+
+
+## Cluster housing and the panel behind the digits wear the car's own interior
+## trim (black dash plastic) so the cluster blends into the dashboard; the glass
+## gets a neutral dark tint instead of the green one. Without trim_material the
+## panel falls back to its own emissive copy for the backlight.
+func _setup_panel(mi: MeshInstance3D) -> void:
+	for i in mi.mesh.get_surface_count():
+		var src := mi.get_active_material(i)
+		if not (src is StandardMaterial3D):
+			continue
+		var rn := src.resource_name
+		if rn.contains("Glass"):
+			var g := src.duplicate() as StandardMaterial3D
+			g.albedo_color = glass_color
+			mi.set_surface_override_material(i, g)
+			continue
+		if trim_material and (rn.contains("Plastic") or rn.contains("Panel")):
+			mi.set_surface_override_material(i, trim_material)
+			continue
+		if not rn.contains("Panel"):
+			continue
+		var mat := src.duplicate() as StandardMaterial3D
+		mat.emission_enabled = true
+		mat.emission = panel_color
+		mat.emission_energy_multiplier = 0.0
+		mi.set_surface_override_material(i, mat)
+		_panel_mats.append(mat)
+
+
+func _update_night(delta: float) -> void:
+	var model = car.get_node_or_null("Car")
+	var lamps: bool = model != null and model.headlights_on
+	_lamp = move_toward(_lamp, 1.0 if lamps else 0.0, delta / lamp_fade_time)
+	_lit_energy = lerpf(day_segment_energy, night_segment_energy, _lamp)
+	var panel := lerpf(day_panel_emission, night_panel_emission, _lamp)
+	for mat in _panel_mats:
+		if mat.emission_energy_multiplier != panel:
+			mat.emission = panel_color
+			mat.emission_energy_multiplier = panel
+	if glow_light:
+		# Driver-hand glow: cluster light (ignition) plus the night backlight (headlights).
+		var e := lerpf(day_glow_energy, night_glow_energy, _lamp)
+		glow_light.light_energy = e * _illum
+		glow_light.visible = glow_light.light_energy > 0.001
 
 
 func _process(delta: float) -> void:
@@ -82,9 +167,7 @@ func _process(delta: float) -> void:
 	else:
 		_temp = move_toward(_temp, 0.0, delta / (warm_up_time * 6.0))
 
-	if glow_light:
-		glow_light.light_energy = glow_energy * _illum
-		glow_light.visible = _illum > 0.001
+	_update_night(delta)
 	if _illum <= 0.0 and not on:
 		if not _dark:
 			_apply_all_dark()
@@ -170,12 +253,12 @@ func _set_seg(seg_name: String, color: Color, level: float) -> void:
 	var mat: StandardMaterial3D = _mats.get(seg_name)
 	if mat == null:
 		return
-	var key := Vector4(color.r, color.g, color.b, level * _illum)
+	var key := Vector4(color.r, color.g, color.b, level * _illum * _lit_energy)
 	if _state.get(seg_name) == key:
 		return
 	_state[seg_name] = key
 	mat.emission = color
-	mat.emission_energy_multiplier = lit_energy * key.w
+	mat.emission_energy_multiplier = key.w
 
 
 func _apply_all_dark() -> void:

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_amber"
+cull_mode = 2
+albedo_color = Color(0.5978129, 0.30943933, 0.086104214, 1)
+metallic = 0.18
+roughness = 0.19
+texture_filter = 5

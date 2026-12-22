@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "PR_milk"
+cull_mode = 2
+albedo_color = Color(0.89114326, 0.8756056, 0.8238249, 1)
+roughness = 0.25
+texture_filter = 5
