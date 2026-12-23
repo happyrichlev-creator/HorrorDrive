@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="HorrorDriveClaude"
-run/main_scene="res://ui/main_menu/MainMenu.tscn"
 config/version="0.1.0"
+run/main_scene="res://ui/main_menu/MainMenu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

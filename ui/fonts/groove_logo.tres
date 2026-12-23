@@ -1,4 +1,4 @@
-[gd_resource type="FontVariation" format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://wbypmm4t8g1o"]
 
 [sub_resource type="SystemFont" id="SystemFont_pw3ri"]
 font_names = PackedStringArray("Bahnschrift", "DIN Condensed", "Arial Narrow", "sans-serif")

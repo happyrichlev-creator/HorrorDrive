@@ -6,8 +6,6 @@
 [ext_resource type="Material" path="res://pine_ridge/surfaces/PR_paving_0.tres" id="2_757uj"]
 [ext_resource type="Texture2D" uid="uid://0i5qw7kyrg6s" path="res://textures/sky/kloofendal_48d_partly_cloudy_puresky_4k.hdr" id="2_eao7g"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/001_Aerial.res" id="2_vsi8p"]
-[ext_resource type="PackedScene" path="res://terrain/forest_highway_roadside.scn" id="roadside_1"]
-[ext_resource type="Script" path="res://scripts/world_ambience.gd" id="world_ambience_1"]
 [ext_resource type="Terrain3DMaterial" uid="uid://cykic1f8067je" path="res://terrain/forest_highway_material.tres" id="3_ip3ne"]
 [ext_resource type="Material" path="res://pine_ridge/surfaces/PR_ivory_4.tres" id="3_oel7s"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/002_Basin.res" id="3_vh2tf"]
@@ -45,8 +43,6 @@
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/055_Receipt_002.res" id="17_nh0u4"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/056_Register.res" id="18_mu4jc"]
 [ext_resource type="PackedScene" path="res://terrain/forest_highway_environment.scn" id="19_1r20f"]
-[ext_resource type="Script" path="res://scripts/falling_leaves.gd" id="wind_leaves_1"]
-[ext_resource type="PackedScene" path="res://vehicles/car/crash/DeathCutscene.tscn" id="death_cutscene_1"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/057_Scanner.res" id="19_awwd8"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/058_Terminal.res" id="20_i37xf"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/059_Vents.res" id="21_utani"]
@@ -384,9 +380,13 @@
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/162_Carton_Harvest_36.res" id="353_yu5x8"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/163_Carton_Peaks_43.res" id="354_4x6at"]
 [ext_resource type="ArrayMesh" path="res://pine_ridge/meshes/166_Can_Cinder_10.res" id="355_cwv3y"]
+[ext_resource type="PackedScene" path="res://vehicles/car/crash/DeathCutscene.tscn" id="death_cutscene_1"]
 [ext_resource type="Texture2D" uid="uid://bcm2al3wbb03s" path="res://textures/terrain/Gravel_albedo_height.png" id="PR_grit"]
 [ext_resource type="Script" uid="uid://coss2j6ces5do" path="res://pine_ridge/footprint.gd" id="PR_mask"]
 [ext_resource type="Script" uid="uid://dnjcbm1jyrgfc" path="res://pine_ridge/junction.gd" id="PR_site"]
+[ext_resource type="PackedScene" path="res://terrain/forest_highway_roadside.scn" id="roadside_1"]
+[ext_resource type="Script" uid="uid://74mvctl7yipd" path="res://scripts/falling_leaves.gd" id="wind_leaves_1"]
+[ext_resource type="Script" uid="uid://c1d4fupp34g4g" path="res://scripts/world_ambience.gd" id="world_ambience_1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_307l6"]
 shader = ExtResource("1_8knxm")
@@ -10163,11 +10163,11 @@ occluder = SubResource("Block_Floor")
 [node name="WindAndLeaves" type="Node3D" parent="." unique_id=1846021337]
 script = ExtResource("wind_leaves_1")
 
-[node name="DeathCutscene" parent="." node_paths=PackedStringArray("car", "player") instance=ExtResource("death_cutscene_1")]
+[node name="DeathCutscene" parent="." unique_id=965288331 node_paths=PackedStringArray("car", "player") instance=ExtResource("death_cutscene_1")]
 car = NodePath("../Car")
 player = NodePath("../Player")
 
-[node name="Roadside" parent="." instance=ExtResource("roadside_1")]
+[node name="Roadside" parent="." unique_id=1536660703 instance=ExtResource("roadside_1")]
 
-[node name="WorldAmbience" type="Node3D" parent="."]
+[node name="WorldAmbience" type="Node3D" parent="." unique_id=333399989]
 script = ExtResource("world_ambience_1")

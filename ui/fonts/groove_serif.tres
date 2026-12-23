@@ -1,4 +1,4 @@
-[gd_resource type="FontVariation" format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://cf5j3ks8c10vf"]
 
 [sub_resource type="SystemFont" id="SystemFont_plsgc"]
 font_names = PackedStringArray("Georgia", "Cambria", "serif")
