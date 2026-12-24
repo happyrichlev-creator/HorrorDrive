@@ -3,6 +3,8 @@ extends Control
 ## player sits in the car. Styled like the Fairheaven dashboard cluster: a dark
 ## glass panel, glowing green 7-segment digits with faint "ghost" segments,
 ## "km/h" label and an LED-dot tachometer curve that turns red near the limit.
+## Near a fuel station an amber pump symbol blinks in a small panel beside it,
+## until the car pulls up at a pump. It stays away while the tank is full.
 ## Drawn entirely in code, no textures.
 
 @export var car: RigidBody3D
@@ -12,10 +14,13 @@ extends Control
 @export var hud_size: Vector2 = Vector2(180, 110)
 @export var margin: Vector2 = Vector2(24, 20)
 @export var fade_time: float = 0.35
+@export var station_range: float = 50.0       ## Metres to the nearest pump where the fuel symbol appears.
+@export var blink_time: float = 1.0           ## Seconds for one on-off blink.
 
 @export_group("Colours")
 @export var green := Color(0.15, 1.0, 0.35)
 @export var red := Color(1.0, 0.13, 0.0)
+@export var amber := Color(1.0, 0.75, 0.05)
 @export var rim := Color(0.35, 0.6, 0.85, 0.45)
 @export var panel := Color(0.01, 0.025, 0.02, 0.78)
 @export_range(0.0, 1.0) var ghost_level: float = 0.07
@@ -25,11 +30,17 @@ const SEGS := "abcdefg"
 const TACH_COUNT := 24
 const TACH_RED_FROM := 18
 const SLANT := 0.12
+const BADGE := Rect2(-62.0, 58.0, 52.0, 52.0)   ## The fuel symbol's panel, left of the speedometer.
 
 var _alpha := 0.0
 var _shown_rpm := 0.0
 var _font: Font
 var _box: StyleBoxFlat
+var _badge_box: StyleBoxFlat
+var near_station := false
+var _served := false     # Has been at a pump since coming near.
+var _badge := 0.0        # Fade of the fuel symbol, 0..1.
+var _blink := 0.0
 
 
 func _ready() -> void:
@@ -52,6 +63,9 @@ func _ready() -> void:
 	_box.corner_radius_top_left = 40
 	_box.corner_radius_top_right = 40
 	_box.anti_aliasing = true
+	_badge_box = _box.duplicate()
+	_badge_box.border_width_top = 1
+	_badge_box.set_corner_radius_all(12)
 	modulate.a = 0.0
 	visible = false
 
@@ -67,7 +81,26 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_shown_rpm = lerpf(_shown_rpm, car.engine_rpm, clampf(delta * 12.0, 0.0, 1.0))
+	_update_station(delta)
 	queue_redraw()
+
+
+## The fuel door knows every pump of the level.
+func _update_station(delta: float) -> void:
+	var nearest := INF
+	var full := false
+	var door := car.get_node_or_null("FuelDoor") as FuelDoor
+	if door:
+		for p in door.pumps:
+			if is_instance_valid(p):
+				nearest = minf(nearest, p.distance_to_car())
+				full = p.tank_level() > FuelBay.FULL
+	# A few metres of slack, so it does not flicker right on the line.
+	near_station = nearest <= station_range + (4.0 if near_station else 0.0)
+	_served = near_station and (_served or bool(car.get("fuel_locked")))
+	var want := near_station and not _served and not full
+	_badge = move_toward(_badge, 1.0 if want else 0.0, delta / fade_time)
+	_blink = fmod(_blink + delta / blink_time, 1.0) if _badge > 0.0 else 0.0
 
 
 func _draw() -> void:
@@ -76,6 +109,8 @@ func _draw() -> void:
 	var on: bool = car.ignition_on
 	var lit := 1.0 if on else 0.3   # Dimmed backlight while the ignition is off.
 	draw_style_box(_box, Rect2(Vector2.ZERO, hud_size))
+	if _badge > 0.0:
+		_draw_fuel_symbol()
 
 	# LED-dot tachometer curve over the digits.
 	var lit_dots := roundi(clampf(_shown_rpm / tach_max_rpm, 0.0, 1.0) * TACH_COUNT)
@@ -113,6 +148,23 @@ func _draw() -> void:
 		var fm := "FM %.1f" % radio.frequency()
 		var w := _font.get_string_size(fm, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		_draw_label(fm, Vector2(hud_size.x - 14.0 - w, 100.0), 11, Color(green, 0.85))
+
+
+## The pump symbol of a dashboard's fuel light: cabinet with a window, hose and nozzle.
+func _draw_fuel_symbol() -> void:
+	_badge_box.bg_color = Color(panel, panel.a * _badge)
+	_badge_box.border_color = Color(rim, rim.a * _badge)
+	draw_style_box(_badge_box, BADGE)
+	var bright := smoothstep(-0.25, 0.25, sin(TAU * _blink))
+	var col := Color(amber, lerpf(ghost_level * 1.5, 1.0, bright) * _badge)
+	var o := BADGE.position + Vector2(11.0, 10.0)
+	# Cabinet around its window, in pieces that do not overlap, then the foot.
+	for r: Rect2 in [Rect2(3, 0, 17, 3), Rect2(3, 3, 3, 9), Rect2(17, 3, 3, 9), Rect2(3, 12, 17, 16), Rect2(0, 28, 23, 4)]:
+		draw_rect(Rect2(o + r.position, r.size), col)
+	var hose := PackedVector2Array()
+	for p: Vector2 in [Vector2(20, 13), Vector2(22.5, 13.5), Vector2(23.5, 15.5), Vector2(23.5, 24), Vector2(24.5, 27), Vector2(27, 28), Vector2(29.5, 27), Vector2(30.3, 24), Vector2(28.5, 13), Vector2(30, 9.5), Vector2(28.5, 7), Vector2(23, 2.5)]:
+		hose.append(o + p)
+	draw_polyline(hose, col, 2.2, true)
 
 
 ## One 7-segment digit with its top-left at `o`. Unlit segments stay as faint ghosts.

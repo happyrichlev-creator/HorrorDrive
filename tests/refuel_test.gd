@@ -1,11 +1,12 @@
 extends SceneTree
 ## Plays the Pine Ridge station through: parks at a pump, fills up from the fuel door, tries the
 ## locked staff doors and the ordinary ones. Prints PASS / FAIL lines.
-##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick]
+##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick] [--part=fill|rest|icon]
 ## Getting out of the car writes a checkpoint: run it with APPDATA pointing somewhere else.
 
 var _out := ""
 var _quick := false
+var _part := ""            ## "fill": one whole refuel; "rest": other lanes and the doors; "icon": the fuel symbol; empty: all.
 var _fails := 0
 var _scene: Node
 var _site: Node3D
@@ -21,6 +22,8 @@ func _initialize() -> void:
 		if a.begins_with("--out="):
 			_out = a.get_slice("=", 1)
 			DirAccess.make_dir_recursive_absolute(_out)
+		elif a.begins_with("--part="):
+			_part = a.get_slice("=", 1)
 		elif a == "--quick":
 			_quick = true
 	_run.call_deferred()
@@ -172,6 +175,51 @@ func _run() -> void:
 		for p in _door.pumps:
 			p.fill_time = 4.0
 
+	if _part in ["", "icon"]:
+		await _icon()
+	if _part in ["", "fill"]:
+		await _fill()
+	if _part in ["", "rest"]:
+		await _rest()
+	print("RESULT: ", "PASS" if _fails == 0 else "%d FAILED" % _fails)
+	quit()
+
+
+## The fuel symbol beside the speedometer: off at 60 m, blinking at 45 m, gone again further out.
+func _icon() -> void:
+	var hud := _car.get_node("HUDLayer/SpeedHUD")
+	_car.call("_enter_car", _player)
+	await _secs(1.6)
+	_car.freeze = true
+	var pump: Node3D = _door.pumps[0].dispenser
+	for k in [[60.0, false], [45.0, true], [60.0, false]]:
+		_car.global_position = pump.global_position + Vector3(-k[0], 0.5, 0.0)
+		await _secs(0.6)
+		_check(bool(hud.near_station) == k[1] and (float(hud._badge) > 0.99) == k[1], "fuel symbol %s at %d m" % ["on" if k[1] else "off", k[0]])
+		if k[1]:
+			var low := 1.0
+			var high := -1.0
+			for i in 90:
+				await physics_frame
+				var b := sin(TAU * float(hud._blink))
+				if b > 0.95 and high < 0.95:
+					await _shot("19_fuel_symbol_lit")
+				low = minf(low, b)
+				high = maxf(high, b)
+			_check(low < -0.9 and high > 0.9, "fuel symbol blinks")
+	# Pulling up at a pump puts it out until the car has left the station; so does a full tank.
+	for k in [["on again on coming back", 45.0, false, 0.6, true], ["out at the pump", 45.0, true, 0.6, false],
+			["still out after filling up", 45.0, false, 0.6, false], ["out at 60 m", 60.0, false, 0.6, false],
+			["on for the next visit", 45.0, false, 0.6, true], ["out with a full tank", 45.0, false, 1.0, false]]:
+		_car.global_position = pump.global_position + Vector3(-k[1], 0.5, 0.0)
+		_car.set("fuel_locked", k[2])
+		_dash.set("fuel_level", k[3])
+		await _secs(0.6)
+		_check((float(hud._badge) > 0.99) == k[4] and (k[4] or float(hud._badge) < 0.01), "fuel symbol " + k[0])
+	_car.freeze = false
+
+
+func _fill() -> void:
 	# --- the main run: lane south of the first pump, coming in crooked
 	await _park_case("south lane", Vector3(-6.5, 0.05, 8.9), PI * 0.5 + 0.12, 6.0, Vector3(6.32, 0.0, 7.95))
 	await _shot("01_out_of_the_car")
@@ -207,6 +255,10 @@ func _run() -> void:
 		await physics_frame
 	_check(_prompt() == "REFUELING", "prompt while filling: %s" % _prompt())
 	var before: float = _dash.get("fuel_level")
+	var display: Node3D = _door.pumps[0].get("_display")
+	var early: String = display.total_text()
+	var at := _door.pumps[0].dispenser.global_transform
+	await _shot_from("17_display_running", at * Vector3(0.1, 1.25, 1.1), at * Vector3(0.08, 0.8, 0.25))
 	await _stand(_site.global_position + Vector3(1.0, 0.15, -1.9), _site.global_position + Vector3(1.0, 1.4, -6.0))
 	await _secs(1.0)
 	await _shot("10_in_the_shop")
@@ -215,6 +267,15 @@ func _run() -> void:
 	while bool(_door.pumps[0].get("_filling")) and t < 90.0:
 		await physics_frame
 		t += 1.0 / 60.0
+	var due := (1.0 - float(_door.pumps[0].get("_start_level"))) * FuelPump.TANK_GALLONS
+	_check(display.total_text() != early and absf(float(display.gallons_text()) - due) < 0.06 and absf(float(display.total_text()) - due * FuelPump.PRICE) < 0.006,
+		"display: %s then $%s for %s gallons" % [early, display.total_text(), display.gallons_text()])
+	await _secs(0.5)
+	var rang := false
+	for a in _door.pumps[0].dispenser.get_children():
+		rang = rang or (a is AudioStreamPlayer3D and a.playing and a.stream == FuelPump.REGISTER_SOUND)
+	_check(rang, "the cash register rings")
+	await _shot_from("18_display_done", at * Vector3(0.1, 1.5, 2.6), at * Vector3(0.0, 0.8, 0.25))
 	_check(is_equal_approx(float(_dash.get("fuel_level")), 1.0), "tank full after %.1f s" % ((Time.get_ticks_msec() - began) / 1000.0))
 	await _secs(3.0)
 	var flap: Node3D = _door.get_node("Hinge")
@@ -232,6 +293,10 @@ func _run() -> void:
 	Input.action_release(&"car_accelerate")
 	_check(not bool(_car.get("_parking")) and _car.global_position.distance_to(c.origin) > 1.0, "drives off, not caught again with a full tank")
 
+
+func _rest() -> void:
+	var c: Transform3D
+	var t := 0.0
 	# --- the other lanes and directions
 	for p in _door.pumps:
 		p.fill_time = 3.0
@@ -299,5 +364,3 @@ func _run() -> void:
 	await _secs(0.8)
 	await _shot_from("16_chiller", _site.global_position + Vector3(3.4, 1.6, -4.4), _site.global_position + Vector3(2.2, 1.2, -7.2))
 	_check(chiller.is_open, "chiller opens")
-	print("RESULT: ", "PASS" if _fails == 0 else "%d FAILED" % _fails)
-	quit()

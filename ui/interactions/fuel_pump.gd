@@ -7,6 +7,10 @@ extends Node
 
 const PUMP_SOUND := preload("res://ui/audio/sfx_fuel_pump.wav")
 const DONE_SOUND := preload("res://ui/audio/sfx_fuel_done.wav")
+const REGISTER_SOUND := preload("res://ui/audio/sfx_cash_register.wav")
+const PumpDisplay := preload("res://ui/interactions/pump_display.gd")
+const TANK_GALLONS := 20.0                  ## 76 litres, about right for a full-size V8 sedan.
+const PRICE := 1.249                        ## Dollars a gallon, as on the price pylon.
 
 signal filled                               ## The pump stopped: the tank is full.
 
@@ -20,6 +24,8 @@ var _car: Node3D
 var _dash: Node
 var _filling := false
 var _rate := 0.0
+var _start_level := 0.0
+var _display: PumpDisplay
 var _taken: Array[Node3D] = []
 
 
@@ -48,6 +54,10 @@ func setup(p_dispenser: Node3D, bounds: AABB, car: Node3D) -> void:
 	_sound.volume_db = -10.0
 	_sound.position = bounds.get_center()
 	dispenser.add_child(_sound)
+
+	_display = PumpDisplay.new()
+	_display.name = "Display"
+	dispenser.add_child(_display)
 
 
 func tank_level() -> float:
@@ -97,6 +107,9 @@ func return_nozzle() -> void:
 
 func start() -> void:
 	_filling = true
+	_start_level = tank_level()
+	_display.show_figures(0.0, 0.0)
+	_display.glow(true, 0.6)
 	_rate = (1.0 - tank_level()) / maxf(fill_time, 0.1)
 	_area.busy_text = "REFUELING"
 	_sound.play()
@@ -107,6 +120,8 @@ func _process(delta: float) -> void:
 		return
 	var level := minf(tank_level() + _rate * delta, 1.0)
 	_dash.set("fuel_level", level)
+	var gallons := (level - _start_level) * TANK_GALLONS
+	_display.show_figures(gallons * PRICE, gallons)
 	if level >= 0.9999:
 		_dash.set("fuel_level", 1.0)
 		_stop()
@@ -116,12 +131,23 @@ func _stop() -> void:
 	_filling = false
 	_area.busy_text = ""
 	_sound.stop()
-	var done := AudioStreamPlayer3D.new()
-	done.stream = DONE_SOUND
-	done.bus = &"SFX"
-	done.volume_db = -8.0
-	done.position = _sound.position
-	dispenser.add_child(done)
-	done.play()
-	done.finished.connect(done.queue_free)
+	_play(DONE_SOUND, -8.0, 10.0)
 	filled.emit()
+	# What there is to pay stays on the display, lit for a while longer.
+	await get_tree().create_timer(0.35, false).timeout
+	_play(REGISTER_SOUND, -4.0, 14.0)
+	await get_tree().create_timer(25.0, false).timeout
+	if not _filling:
+		_display.glow(false, 3.0)
+
+
+func _play(stream: AudioStream, db: float, carry: float) -> void:
+	var p := AudioStreamPlayer3D.new()
+	p.stream = stream
+	p.bus = &"SFX"
+	p.volume_db = db
+	p.unit_size = carry
+	p.position = _sound.position
+	dispenser.add_child(p)
+	p.play()
+	p.finished.connect(p.queue_free)

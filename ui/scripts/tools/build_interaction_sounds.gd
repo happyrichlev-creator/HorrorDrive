@@ -1,7 +1,7 @@
 extends SceneTree
 ## Generates the interaction sound effects (no external assets):
 ##   ui/audio/sfx_door_open.wav, sfx_door_close.wav, sfx_fuel_pump.wav (loop),
-##   sfx_fuel_done.wav, sfx_door_locked.wav
+##   sfx_fuel_done.wav, sfx_door_locked.wav, sfx_cash_register.wav
 ## Run: godot --headless -s res://ui/scripts/tools/build_interaction_sounds.gd
 
 const RATE := 44100
@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_wav("sfx_fuel_pump", _pump(2.0), true)
 	_wav("sfx_fuel_done", _clunk(), false)
 	_wav("sfx_door_locked", _locked(), false)
+	_wav("sfx_cash_register", _register(), false)
 	print("interaction sounds written")
 	quit()
 
@@ -112,6 +113,29 @@ func _clunk() -> PackedFloat32Array:
 	for i in n:
 		var t := float(i) / RATE
 		out[i] = (sin(TAU * 140.0 * t) * exp(-t * 25.0) * 0.6 + _latch(t, 0.7) * 0.5) * 0.8
+	return out
+
+
+# "Ka-ching": keys and drawer clack, then the bell.
+func _register() -> PackedFloat32Array:
+	var n := int(1.7 * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 59
+	var partials := [[1.0, 1.0, 3.2], [1.004, 0.5, 3.4], [2.76, 0.45, 6.0], [5.4, 0.22, 11.0]]
+	for i in n:
+		var t := float(i) / RATE
+		var s := 0.0
+		for h in [[0.0, 0.6], [0.09, 0.9]]:
+			var ht: float = t - h[0]
+			if ht >= 0.0:
+				s += h[1] * (_latch(ht, 0.6) * 0.45 + sin(TAU * 170.0 * ht) * exp(-ht * 45.0) * 0.4 + rng.randf_range(-1, 1) * exp(-ht * 90.0) * 0.3)
+		var bt := t - 0.13
+		if bt >= 0.0:
+			for p in partials:
+				s += sin(TAU * 1860.0 * p[0] * bt) * exp(-bt * p[2]) * p[1] * 0.36 * minf(bt * 900.0, 1.0)
+		out[i] = s * 0.75 * minf((n - i) / (0.1 * RATE), 1.0)
 	return out
 
 
