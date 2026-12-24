@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_oxide.res" id="1_lf5e7"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_n.res" id="2_cuvhd"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_r47_20.res" id="3_2fvp0"]
+
+[resource]
+resource_name = "oxide"
+albedo_texture = ExtResource("1_lf5e7")
+metallic = 0.21
+roughness_texture = ExtResource("3_2fvp0")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_cuvhd")
+texture_filter = 5

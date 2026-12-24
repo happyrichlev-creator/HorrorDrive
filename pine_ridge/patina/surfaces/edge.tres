@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "edge"
+albedo_color = Color(0.2374612, 0.3623615, 0.34237343, 1)
+metallic = 0.34
+roughness = 0.235
+texture_filter = 5

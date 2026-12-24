@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "brass"
+albedo_color = Color(0.64995646, 0.48000664, 0.2694199, 1)
+metallic = 0.79
+roughness = 0.335
+texture_filter = 5

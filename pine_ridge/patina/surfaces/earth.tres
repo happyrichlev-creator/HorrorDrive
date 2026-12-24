@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_earth.res" id="1_su7ot"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_02_n.res" id="2_g80eo"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_02_r47_50.res" id="3_lqtk2"]
+
+[resource]
+resource_name = "earth"
+albedo_texture = ExtResource("1_su7ot")
+roughness_texture = ExtResource("3_lqtk2")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_g80eo")
+texture_filter = 5

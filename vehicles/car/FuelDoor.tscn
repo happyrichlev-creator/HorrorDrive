@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vehicles/car/fuel_door.gd" id="1_3uj7u"]
+[ext_resource type="ArrayMesh" path="res://vehicles/car/meshes/fuel_door.res" id="2_ttgwe"]
+[ext_resource type="ArrayMesh" path="res://vehicles/car/meshes/fuel_pocket.res" id="3_j4577"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l008n"]
+albedo_color = Color(0.5, 0.49, 0.47, 1)
+metallic = 0.85
+roughness = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_ciwfs"]
+material = SubResource("StandardMaterial3D_l008n")
+inner_radius = 0.027
+outer_radius = 0.033
+rings = 24
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bpur"]
+albedo_color = Color(0.03, 0.03, 0.03, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a7vol"]
+material = SubResource("StandardMaterial3D_2bpur")
+top_radius = 0.0245
+bottom_radius = 0.026
+height = 0.006
+radial_segments = 20
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ump4g"]
+material = SubResource("StandardMaterial3D_2bpur")
+size = Vector3(0.004, 0.036, 0.008)
+
+[node name="FuelDoor" type="Node3D" unique_id=1526752456]
+script = ExtResource("1_3uj7u")
+
+[node name="Hinge" type="MeshInstance3D" parent="." unique_id=716849087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8189813, 0.688, -1.84)
+mesh = ExtResource("2_ttgwe")
+
+[node name="Pocket" type="MeshInstance3D" parent="." unique_id=202298719]
+cast_shadow = 0
+visibility_range_end = 25.0
+mesh = ExtResource("3_j4577")
+
+[node name="Neck" type="MeshInstance3D" parent="." unique_id=1510403664]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.82098126, 0.688, -1.92)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ciwfs")
+
+[node name="Cap" type="Node3D" parent="." unique_id=613884715]
+
+[node name="Disc" type="MeshInstance3D" parent="Cap" unique_id=1793424489]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.8214813, 0.688, -1.92)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_a7vol")
+
+[node name="Grip" type="MeshInstance3D" parent="Cap" unique_id=1152234363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8254813, 0.688, -1.92)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_ump4g")

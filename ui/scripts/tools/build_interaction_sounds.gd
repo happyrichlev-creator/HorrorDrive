@@ -1,7 +1,7 @@
 extends SceneTree
 ## Generates the interaction sound effects (no external assets):
 ##   ui/audio/sfx_door_open.wav, sfx_door_close.wav, sfx_fuel_pump.wav (loop),
-##   sfx_fuel_done.wav
+##   sfx_fuel_done.wav, sfx_door_locked.wav
 ## Run: godot --headless -s res://ui/scripts/tools/build_interaction_sounds.gd
 
 const RATE := 44100
@@ -12,6 +12,7 @@ func _initialize() -> void:
 	_wav("sfx_door_close", _door(false), false)
 	_wav("sfx_fuel_pump", _pump(2.0), true)
 	_wav("sfx_fuel_done", _clunk(), false)
+	_wav("sfx_door_locked", _locked(), false)
 	print("interaction sounds written")
 	quit()
 
@@ -111,4 +112,30 @@ func _clunk() -> PackedFloat32Array:
 	for i in n:
 		var t := float(i) / RATE
 		out[i] = (sin(TAU * 140.0 * t) * exp(-t * 25.0) * 0.6 + _latch(t, 0.7) * 0.5) * 0.8
+	return out
+
+
+# Handle pulled twice against a dead bolt: latch clicks, the slab knocking in its
+# frame and a loose rattle of the lever.
+func _locked() -> PackedFloat32Array:
+	var n := int(0.85 * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 47
+	var hits := [[0.0, 0.25, 1.0], [0.07, 0.8, 0.95], [0.155, 0.45, 1.08], [0.30, 0.65, 0.9], [0.385, 0.35, 1.04], [0.47, 0.16, 1.15]]
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / RATE
+		var s := 0.0
+		lp = lerpf(lp, rng.randf_range(-1, 1), 0.35)
+		for h in hits:
+			var ht: float = t - h[0]
+			if ht < 0.0:
+				continue
+			var amp: float = h[1]
+			var pitch: float = h[2]
+			var body := sin(TAU * 96.0 * pitch * ht) * exp(-ht * 34.0) + sin(TAU * 171.0 * pitch * ht) * exp(-ht * 48.0) * 0.5
+			s += amp * (body * 0.6 + _latch(ht, 0.62 * pitch) * 0.5 + _latch(ht - 0.012, 0.95 * pitch) * 0.28 + lp * exp(-ht * 70.0) * 0.5)
+		out[i] = s * 0.75
 	return out

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_d006u"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_x7fcm"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_yellowsteel.res" id="3_k8cih"]
+
+[resource]
+resource_name = "ochre_paint"
+render_priority = 0
+shader = ExtResource("1_d006u")
+shader_parameter/noise_volume = ExtResource("2_x7fcm")
+shader_parameter/swatch_texture = ExtResource("3_k8cih")
+shader_parameter/dark_color = Vector3(0.48514998, 0.2422812, 0.034339808)
+shader_parameter/light_color = Vector3(0.7379105, 0.42869058, 0.07421357)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.07
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.39, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

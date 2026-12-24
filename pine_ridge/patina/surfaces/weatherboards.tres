@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_wood.gdshader" id="1_sj561"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_ovdg3"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_ivorywood.res" id="3_dxut8"]
+
+[resource]
+resource_name = "weatherboards"
+render_priority = 0
+shader = ExtResource("1_sj561")
+shader_parameter/noise_volume = ExtResource("2_ovdg3")
+shader_parameter/swatch_texture = ExtResource("3_dxut8")
+shader_parameter/horizontal = 0.0
+shader_parameter/white = 1.0

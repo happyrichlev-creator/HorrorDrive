@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_enamel.gdshader" id="1_4ylve"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_7xyl8"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_creamsteel.res" id="3_yrcbm"]
+
+[resource]
+resource_name = "interior_painted_steel"
+render_priority = 0
+shader = ExtResource("1_4ylve")
+shader_parameter/noise_volume = ExtResource("2_7xyl8")
+shader_parameter/swatch_texture = ExtResource("3_yrcbm")
+shader_parameter/base_color = Vector3(0.8148467, 0.7379105, 0.5840785)
+shader_parameter/shade_color = Vector3(0.64447975, 0.5711249, 0.42869058)
+shader_parameter/win_lo = Vector3(0.17, 0.23, 0.26)
+shader_parameter/win_hi = Vector3(0.76, 0.64, 0.65)
+shader_parameter/swatch_mix = 0.115
+shader_parameter/wear = 0.039
+shader_parameter/edge_width = 0.006
+shader_parameter/foot = 0.009
+shader_parameter/streak = 0.0
+shader_parameter/stone = 0.0
+shader_parameter/bolts = 0.0

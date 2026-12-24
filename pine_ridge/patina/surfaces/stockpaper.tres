@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "stockpaper"
+albedo_color = Color(0.89420825, 0.8389701, 0.70975083, 1)
+roughness = 0.7
+texture_filter = 5

@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_enamel.gdshader" id="1_rbd1h"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_e4nvf"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_greensteel.res" id="3_11l32"]
+
+[resource]
+resource_name = "forecourt_pine_enamel"
+render_priority = 0
+shader = ExtResource("1_rbd1h")
+shader_parameter/noise_volume = ExtResource("2_e4nvf")
+shader_parameter/swatch_texture = ExtResource("3_11l32")
+shader_parameter/base_color = Vector3(0.054480284, 0.086500466, 0.056128494)
+shader_parameter/shade_color = Vector3(0.017641952, 0.0409152, 0.028426038)
+shader_parameter/win_lo = Vector3(0.19, 0.19, 0.19)
+shader_parameter/win_hi = Vector3(0.81, 0.81, 0.81)
+shader_parameter/swatch_mix = 0.17
+shader_parameter/wear = 0.149
+shader_parameter/edge_width = 0.013
+shader_parameter/foot = 0.081
+shader_parameter/streak = 0.21
+shader_parameter/stone = 0.0
+shader_parameter/bolts = 0.0

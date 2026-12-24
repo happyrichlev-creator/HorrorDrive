@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_felt.res" id="1_7nsmc"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_02_n.res" id="2_mfurv"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_02_r47_60.res" id="3_x7kqw"]
+
+[resource]
+resource_name = "felt"
+albedo_texture = ExtResource("1_7nsmc")
+roughness_texture = ExtResource("3_x7kqw")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_mfurv")
+texture_filter = 5

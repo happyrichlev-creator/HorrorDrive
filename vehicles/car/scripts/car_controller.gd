@@ -82,6 +82,10 @@ const LEFT := Vector3(1, 0, 0)
 
 var driving := false
 var crashed := false      ## Fatal crash: controls are dead (see crash/crash_sensor.gd).
+var fuel_locked := false  ## At the pump: nobody gets in until the tank is full (see fuel_door.gd).
+var _parking := false     ## The car is parking itself at a pump.
+var _park_brake := 0.0
+var _park_steer := 0.0
 var _busy := false
 var _player: CharacterBody3D
 var _player_shapes: Array[CollisionShape3D] = []
@@ -161,7 +165,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if crashed:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.is_action(&"interact"):
-		if _busy:
+		if _busy or _parking:
 			return
 		if driving:
 			if absf(forward_speed()) < exit_speed_limit:
@@ -169,14 +173,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		else:
 			var p := _player_at_door()
-			if p:
+			if p and not fuel_locked:
 				_enter_car(p)
 				get_viewport().set_input_as_handled()
 		return
 	if not driving:
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == ignition_key:
-		if not _busy:
+		if not _busy and not _parking:
 			ignition_on = not ignition_on
 			get_viewport().set_input_as_handled()
 		return
@@ -223,6 +227,8 @@ func _fade(to_alpha: float) -> void:
 
 
 func _enter_car(player: CharacterBody3D) -> void:
+	if fuel_locked:
+		return
 	_busy = true
 	await _fade(1.0)
 	_player = player
@@ -266,6 +272,80 @@ func _exit_car() -> void:
 	await get_tree().create_timer(fade_hold).timeout
 	await _fade(0.0)
 	_busy = false
+
+
+# ---------------------------------------------------------------- parking at a pump
+
+## Takes the car over: brakes, steers it onto `marks` (car's origin on the ground,
+## facing +Z), switches off and lets the driver out. The car stays locked
+## (fuel_locked) until the fuel door releases it with a full tank.
+func park_for_refuel(marks: Transform3D) -> void:
+	if _parking or _busy or crashed or not driving:
+		return
+	_parking = true
+	fuel_locked = true
+	_park_steer = 0.0
+	# Brake just hard enough to stop around the marks.
+	var ahead := maxf((marks.origin - global_position).dot(global_basis * FORWARD), 1.0)
+	var decel := linear_velocity.length_squared() / (2.0 * ahead)
+	_park_brake = clampf(decel / (brake_force / mass), 0.3, 1.0)
+	var t := 0.0
+	while linear_velocity.length() > 0.2 and t < 5.0 and not crashed:
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	if not crashed:
+		await _glide_to(marks)
+	if crashed:
+		_parking = false
+		fuel_locked = false
+		return
+	_park_brake = 1.0
+	await get_tree().create_timer(0.35, false).timeout
+	ignition_on = false
+	await get_tree().create_timer(0.8, false).timeout
+	await _exit_car()
+	_parking = false
+	if driving:
+		fuel_locked = false   # No room to get out: give the car back.
+
+
+## The last few metres at walking pace, in one smooth curve onto the marks.
+func _glide_to(marks: Transform3D) -> void:
+	var from := global_transform.orthonormalized()
+	var to := marks
+	var q := PhysicsRayQueryParameters3D.create(marks.origin + Vector3.UP * 1.0, marks.origin + Vector3.DOWN * 1.5)
+	q.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		to.origin.y = hit.position.y      # The car's origin rests on the ground.
+	var gap := to.origin - from.origin
+	var turn := from.basis.get_rotation_quaternion().angle_to(to.basis.get_rotation_quaternion())
+	var way := 1.0 if gap.dot(from.basis.z + to.basis.z) >= 0.0 else -1.0   # Forwards or backing up.
+	var reach := gap.length() * 0.4 * way
+	var c1 := from.origin + from.basis.z * reach
+	var c2 := to.origin - to.basis.z * reach
+	var seconds := clampf(maxf(gap.length() / 1.7, turn / 0.55), 0.8, 6.0)
+	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	freeze = true
+	var k := 0.0
+	var last := from
+	while k < 1.0 and not crashed:
+		await get_tree().physics_frame
+		var delta := get_physics_process_delta_time()
+		k = minf(k + delta / seconds, 1.0)
+		var e := smoothstep(0.0, 1.0, k)
+		var now := Transform3D(from.basis.slerp(to.basis, e), from.origin.bezier_interpolate(c1, c2, to.origin, e))
+		global_transform = now
+		var step := (now.origin - last.origin).dot(now.basis.z)
+		var yaw := last.basis.z.signed_angle_to(now.basis.z, Vector3.UP)
+		var wheelbase := 2.65
+		_park_steer = clampf(atan2(yaw * wheelbase, maxf(absf(step), 0.004)) * way, -0.5, 0.5) if absf(yaw) > 0.00005 else 0.0
+		last = now
+	_park_steer = 0.0
+	freeze = false
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	_prev_velocity = Vector3.ZERO
 
 
 ## Driver's side first, then the passenger side. Null if both are blocked.
@@ -390,7 +470,10 @@ func _read_controls(delta: float) -> void:
 	var target_throttle := 0.0
 	var target_brake := 0.0
 	var target_steer := 0.0
-	if driving and not crashed:
+	if _parking:
+		target_brake = _park_brake
+		target_steer = _park_steer
+	elif driving and not crashed:
 		var fwd_key := Input.is_action_pressed(&"car_accelerate")
 		var back_key := Input.is_action_pressed(&"car_brake")
 		var speed := forward_speed()

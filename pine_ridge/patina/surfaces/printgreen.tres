@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "printgreen"
+albedo_color = Color(0.11774104, 0.25030932, 0.20598418, 1)
+roughness = 0.7
+texture_filter = 5

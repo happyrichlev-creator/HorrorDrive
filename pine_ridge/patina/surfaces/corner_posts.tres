@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_wood.gdshader" id="1_vd2sn"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_suv0u"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_greenwood.res" id="3_kphpg"]
+
+[resource]
+resource_name = "corner_posts"
+render_priority = 0
+shader = ExtResource("1_vd2sn")
+shader_parameter/noise_volume = ExtResource("2_suv0u")
+shader_parameter/swatch_texture = ExtResource("3_kphpg")
+shader_parameter/horizontal = 0.0
+shader_parameter/white = 0.0

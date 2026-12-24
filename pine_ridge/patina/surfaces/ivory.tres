@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "ivory"
+albedo_color = Color(0.91132057, 0.8849714, 0.816975, 1)
+roughness = 0.7
+texture_filter = 5

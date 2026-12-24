@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cola"
+albedo_color = Color(0.26711738, 0.086104214, 0.012920001, 1)
+metallic = 0.1
+roughness = 0.19
+texture_filter = 5

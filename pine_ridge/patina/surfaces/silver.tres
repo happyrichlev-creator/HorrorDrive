@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "silver"
+albedo_color = Color(0.73864055, 0.7735731, 0.7661283, 1)
+metallic = 0.93
+roughness = 0.19
+texture_filter = 5

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_nhov7"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_8n8xg"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_chrome.res" id="3_wkgu6"]
+
+[resource]
+resource_name = "satin_storefront_aluminum"
+render_priority = 0
+shader = ExtResource("1_nhov7")
+shader_parameter/noise_volume = ExtResource("2_8n8xg")
+shader_parameter/swatch_texture = ExtResource("3_wkgu6")
+shader_parameter/dark_color = Vector3(0.2874409, 0.27467737, 0.2422812)
+shader_parameter/light_color = Vector3(0.53947955, 0.5149178, 0.4341537)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.18
+shader_parameter/metal = 0.79
+shader_parameter/rough = Vector2(0.27, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

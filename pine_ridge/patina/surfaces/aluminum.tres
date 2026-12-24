@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "aluminum"
+albedo_color = Color(0.75478065, 0.7579551, 0.7483791, 1)
+metallic = 0.83
+roughness = 0.26
+texture_filter = 5

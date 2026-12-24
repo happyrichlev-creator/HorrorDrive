@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_3wyho"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_u7kr2"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_porcelain.res" id="3_ytg61"]
+
+[resource]
+resource_name = "crazed_ivory_glaze"
+render_priority = 0
+shader = ExtResource("1_3wyho")
+shader_parameter/noise_volume = ExtResource("2_u7kr2")
+shader_parameter/swatch_texture = ExtResource("3_ytg61")
+shader_parameter/dark_color = Vector3(0.84687334, 0.7835379, 0.6583749)
+shader_parameter/light_color = Vector3(0.70837593, 0.62396044, 0.496933)
+shader_parameter/tone = Vector4(1, 0, 0, 1)
+shader_parameter/win_lo = Vector3(0.59, 0.2, 0.2)
+shader_parameter/win_hi = Vector3(0.76, 0.325, 0.325)
+shader_parameter/swatch_scale = Vector3(0.8, 0.8, 0.8)
+shader_parameter/swatch_mix = 0.4
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.16, 0.18)
+shader_parameter/relief = Vector3(1, 0, 1.53e-05)

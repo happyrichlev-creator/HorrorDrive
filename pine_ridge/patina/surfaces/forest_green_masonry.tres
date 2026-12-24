@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_masonry.gdshader" id="1_ecmpg"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_s48pf"]
+
+[resource]
+resource_name = "forest_green_masonry"
+render_priority = 0
+shader = ExtResource("1_ecmpg")
+shader_parameter/noise_volume = ExtResource("2_s48pf")

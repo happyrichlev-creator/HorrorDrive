@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_uri2l"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_q6nb3"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_chrome.res" id="3_6m80y"]
+
+[resource]
+resource_name = "brushed_nickel"
+render_priority = 0
+shader = ExtResource("1_uri2l")
+shader_parameter/noise_volume = ExtResource("2_q6nb3")
+shader_parameter/swatch_texture = ExtResource("3_6m80y")
+shader_parameter/dark_color = Vector3(0.40197787, 0.37123778, 0.3185468)
+shader_parameter/light_color = Vector3(0.6938719, 0.6583749, 0.5840785)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.25
+shader_parameter/metal = 0.88
+shader_parameter/rough = Vector2(0.18, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

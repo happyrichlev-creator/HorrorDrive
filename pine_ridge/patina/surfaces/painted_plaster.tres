@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_b10qh"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_eg1ck"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_plaster.res" id="3_3myhu"]
+
+[resource]
+resource_name = "painted_plaster"
+render_priority = 0
+shader = ExtResource("1_b10qh")
+shader_parameter/noise_volume = ExtResource("2_eg1ck")
+shader_parameter/swatch_texture = ExtResource("3_3myhu")
+shader_parameter/dark_color = Vector3(0.63075715, 0.5271152, 0.3662527)
+shader_parameter/light_color = Vector3(0.7835379, 0.701102, 0.5520115)
+shader_parameter/tone = Vector4(1, 0.3, 0.36, 0.91)
+shader_parameter/win_lo = Vector3(0.1, 0.1, 0.1)
+shader_parameter/win_hi = Vector3(0.89, 0.89, 0.89)
+shader_parameter/swatch_scale = Vector3(0.22, 0.22, 0.22)
+shader_parameter/swatch_mix = 0.49
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.53, 0.38)
+shader_parameter/relief = Vector3(0.8, 1, 0.000527)

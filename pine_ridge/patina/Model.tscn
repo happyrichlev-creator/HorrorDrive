@@ -1,0 +1,1757 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/000_PR_Back_Head.res" id="1_tworb"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/001_PR_Back_Pier.res" id="2_te6k3"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/002_PR_Back_Pier_001.res" id="3_dqoj6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/003_PR_East_Head.res" id="4_giw5q"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/004_PR_East_Head_001.res" id="5_uant6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/005_PR_East_Pier.res" id="6_4q4qq"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/006_PR_East_Pier_001.res" id="7_d3rkr"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/007_PR_East_Pier_002.res" id="8_v44mv"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/008_PR_East_Sill.res" id="9_8d5hx"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/009_PR_Shop_Head.res" id="10_qc3qn"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/010_PR_Shop_Head_001.res" id="11_n1t71"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/011_PR_Shop_Pier.res" id="12_vsltm"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/012_PR_Shop_Pier_001.res" id="13_n2vwx"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/013_PR_Shop_Pier_003.res" id="14_4ydvy"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/014_PR_Shop_Sill.res" id="15_4k4u6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/015_PR_Shop_Sill_001.res" id="16_6o14t"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/016_PR_West_Head.res" id="17_pkcxl"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/017_PR_West_Head_001.res" id="18_3gjc4"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/018_PR_West_Pier.res" id="19_i4n82"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/019_PR_West_Pier_001.res" id="20_gvr3k"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/020_PR_West_Pier_002.res" id="21_f2shs"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/021_PR_West_Sill.res" id="22_epmgs"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/022_EntrySurround.res" id="23_a82i0"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/023_EntryHinge_R.res" id="24_ybgur"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/024_EntryHinge_L.res" id="25_rm8qg"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/025_PR_Floor.res" id="26_fcnru"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/026_PR_FloorTiles.res" id="27_d3vh5"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/027_PineRidge.res" id="28_tf2mr"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/028_PorchBeam.res" id="29_j5wnb"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/029_Pediment.res" id="30_jedet"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/030_Pediment_001.res" id="31_6lac6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/031_PorchRake.res" id="32_w4tqf"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/032_PorchRake_001.res" id="33_rgdxm"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/033_PorchFlashing.res" id="34_vj0j0"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/034_PR_Column.res" id="35_ke6mh"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/035_PR_Fascia.res" id="36_spl52"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/036_RoofHatch.res" id="37_mv3hm"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/037_TwinFluorescent.res" id="38_i3g6h"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/038_PR_Apron.res" id="39_b3f1v"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/039_AccessRamp.res" id="40_uvxuu"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/040_WheelStop.res" id="41_dvpes"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/041_ParkingStripe.res" id="42_h82pw"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/042_FillCover.res" id="43_nseer"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/043_PR_Island.res" id="44_rnr2b"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/044_PR_Step.res" id="45_0th7j"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/045_Mast.res" id="46_6bk8a"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/046_RoofVent.res" id="47_8ixif"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/047_HVAC.res" id="48_77vw3"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/048_PR_Slope.res" id="49_hei0e"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/049_PR_Slope_001.res" id="50_xeh4f"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/050_Ridge.res" id="51_1btse"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/051_PR_Partition.res" id="52_ph82d"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/052_PR_Staff_Head.res" id="53_4y27o"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/053_PR_Staff_Pier.res" id="54_hqo03"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/054_PR_Staff_Pier_001.res" id="55_v3xr8"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/055_PR_Staff_Pier_002.res" id="56_jflp6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/056_PR_Staff_Pier_003.res" id="57_ucvoy"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/057_PrivacyBlind.res" id="58_tn440"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/058_WC_Wainscot.res" id="59_s73we"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/059_WC_Wainscot_001.res" id="60_nsadd"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/060_WC_Wainscot_002.res" id="61_5by51"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/061_Acoustic_ceiling.res" id="62_vf5oi"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/062_Bollard.res" id="63_nhhif"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/063_BennettBody.res" id="64_alvpw"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/142_FuelHose_W.res" id="65_7o2f2"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/143_Nozzle_W.res" id="66_d1q3a"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/144_FuelHose_E.res" id="67_dl26c"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/145_Nozzle_E.res" id="68_jg81l"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/146_FuelHose_E_001.res" id="69_h3j3n"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/064_StoreGuard.res" id="70_c7pih"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/065_PricePylon.res" id="71_vo82k"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/066_WashStation.res" id="72_87h8m"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/067_Refuse.res" id="73_6pdrc"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/068_TireAir.res" id="74_qcbi5"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/069_Dumpster.res" id="75_08der"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/070_IceLocker.res" id="76_1q57s"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/071_Louver.res" id="77_aerwb"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/072_Louver_001.res" id="78_pylia"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/073_Louver_002.res" id="79_6ewun"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/074_MeterPair.res" id="80_8atml"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/075_MeterPair_001.res" id="81_a6mhj"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/076_MeterPair_002.res" id="82_vx5oc"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/077_PorchLight.res" id="83_7kh6h"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/078_PorchLight_001.res" id="84_b1mrf"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/079_PorchLight_002.res" id="85_oxfuf"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/080_Gondola.res" id="86_rtgw8"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/081_Gondola_006.res" id="87_evh4o"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/082_Gondola_007.res" id="88_a6801"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/083_FloorMat.res" id="89_glfvd"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/084_Clock.res" id="90_u0x8m"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/085_Payphone.res" id="91_ooh0h"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/086_WallBay.res" id="92_dw4ok"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/087_WallBay_001.res" id="93_t26m6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/088_Checkout.res" id="94_wbxrr"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/089_ChillerHinge.res" id="95_jtt2g"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/090_ChillerBody.res" id="96_1kpo3"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/091_ChillerBody_002.res" id="97_mfdt4"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/092_ChillerBody_003.res" id="98_ixypj"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/093_CoolerMarquee.res" id="99_nkejo"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/094_OfficeDesk.res" id="100_xunmu"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/095_Desk_chair.res" id="101_lk04q"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/096_Files.res" id="102_jvdkm"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/097_Toilet.res" id="103_6ah64"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/098_Basin.res" id="104_aug4b"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/099_Mirror.res" id="105_6431t"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/100_Soap.res" id="106_hpwg6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/101_Towels.res" id="107_x680o"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/102_Roll.res" id="108_s04dw"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/103_StockRack.res" id="109_q7xro"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/104_Delivery_dolly.res" id="110_tk15j"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/105_Broom.res" id="111_1laph"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/106_MopBucket.res" id="112_epjo5"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/107_Open.res" id="113_otcx6"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/108_SevenDays.res" id="114_60ero"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/109_PR_Shop_Frame.res" id="115_ryyuu"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/110_PR_Shop_Rail.res" id="116_mjs5s"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/111_PR_Shop_Glass.res" id="117_ypi44"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/112_PR_West_Frame.res" id="118_lw6nt"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/113_PR_West_Rail.res" id="119_obwh1"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/114_PR_West_Glass.res" id="120_7vg5u"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/115_PR_East_Frame.res" id="121_b5x60"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/116_PR_East_Rail.res" id="122_naasd"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/117_PR_East_Glass.res" id="123_c284s"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/118_Corner.res" id="124_baaux"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/119_Downspout.res" id="125_21t0w"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/120_StaffJamb.res" id="126_p5nw1"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/121_ExteriorJamb.res" id="127_sg2ss"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/122_RearJamb.res" id="128_6jj86"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/123_RearLintelSeal.res" id="129_r15vi"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/124_PR_Gable.res" id="130_i6uxw"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/125_PR_SlopeDeck.res" id="131_55pif"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/126_PR_FrontClosure.res" id="132_hsevt"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/127_PR_RearClosure.res" id="133_grxgq"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/128_Cornice.res" id="134_d5px5"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/129_Gutter.res" id="135_jpyvh"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/130_Rake.res" id="136_hfikk"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/131_Foxtail.res" id="137_lypwn"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/132_HingePlates_STAFF_ONLY.res" id="138_5eqmt"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/133_Hinge_STAFF_ONLY.res" id="139_k6ld1"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/134_HingePlates_STAFF_ONLY_001.res" id="140_tput5"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/135_Hinge_STAFF_ONLY_001.res" id="141_02yhp"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/136_Hinge_STAFF_ONLY_002.res" id="142_pafwh"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/137_HingePlates_OFFICE.res" id="143_4a1aa"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/138_Hinge_OFFICE.res" id="144_flhns"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/139_Hinge_STOCK.res" id="145_kwj8m"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/140_Hinge_RESTROOM.res" id="146_dcft1"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/141_Freezer.res" id="147_4fcy7"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/147_CommunityBoard.res" id="148_b5g0v"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/148_Window_notice_0.res" id="149_bbykf"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/149_Window_notice_1.res" id="150_ar6vk"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/150_Window_notice_2.res" id="151_3nuan"]
+[ext_resource type="ArrayMesh" path="res://pine_ridge/patina/meshes/151_Window_notice_3.res" id="152_wh8dx"]
+
+[node name="Model" type="Node3D" unique_id=2111497760]
+
+[node name="PR_Back_Head" type="MeshInstance3D" parent="." unique_id=1870718634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 2.25, -7.9)
+visibility_range_end = 87.78063
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("1_tworb")
+
+[node name="PR_Back_Pier" type="MeshInstance3D" parent="." unique_id=923676060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.15, 0.1, -7.9)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("2_te6k3")
+
+[node name="PR_Back_Pier_001" type="MeshInstance3D" parent="." unique_id=2068711614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.375, 0.1, -7.9)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("3_dqoj6")
+
+[node name="PR_East_Head" type="MeshInstance3D" parent="." unique_id=757732179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 2.2, -1.02)
+visibility_range_end = 87.31679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("4_giw5q")
+
+[node name="PR_East_Head_001" type="MeshInstance3D" parent="." unique_id=133153131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 2.13, -6.66)
+visibility_range_end = 106.602554
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("5_uant6")
+
+[node name="PR_East_Pier" type="MeshInstance3D" parent="." unique_id=884010310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.1, -0.36)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("6_4q4qq")
+
+[node name="PR_East_Pier_001" type="MeshInstance3D" parent="." unique_id=1364398988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.1, -3.71)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("7_d3rkr")
+
+[node name="PR_East_Pier_002" type="MeshInstance3D" parent="." unique_id=1654278394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.1, -7.61)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("8_v44mv")
+
+[node name="PR_East_Sill" type="MeshInstance3D" parent="." unique_id=2057172917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.1, -6.66)
+visibility_range_end = 104.946075
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("9_8d5hx")
+
+[node name="PR_Shop_Head" type="MeshInstance3D" parent="." unique_id=1107896750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 2.52, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("10_qc3qn")
+
+[node name="PR_Shop_Head_001" type="MeshInstance3D" parent="." unique_id=756821504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.795, 2.52, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("11_n1t71")
+
+[node name="PR_Shop_Pier" type="MeshInstance3D" parent="." unique_id=1945522688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.15, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("12_vsltm")
+
+[node name="PR_Shop_Pier_001" type="MeshInstance3D" parent="." unique_id=1773112814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.59825, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("13_n2vwx")
+
+[node name="PR_Shop_Pier_002" type="MeshInstance3D" parent="." unique_id=1205928709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.64175, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("13_n2vwx")
+
+[node name="PR_Shop_Pier_003" type="MeshInstance3D" parent="." unique_id=1914539571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.45, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("14_4ydvy")
+
+[node name="PR_Shop_Sill" type="MeshInstance3D" parent="." unique_id=892942029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.875, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("15_4k4u6")
+
+[node name="PR_Shop_Sill_001" type="MeshInstance3D" parent="." unique_id=1817473953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.795, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("16_6o14t")
+
+[node name="PR_West_Head" type="MeshInstance3D" parent="." unique_id=1540650542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.2, -6.18)
+visibility_range_end = 87.31679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("17_pkcxl")
+
+[node name="PR_West_Head_001" type="MeshInstance3D" parent="." unique_id=970960411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.32, -7.27)
+visibility_range_end = 74.96658
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("18_3gjc4")
+
+[node name="PR_West_Pier" type="MeshInstance3D" parent="." unique_id=996343617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, -2.94)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("19_i4n82")
+
+[node name="PR_West_Pier_001" type="MeshInstance3D" parent="." unique_id=1358722322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, -6.8)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("20_gvr3k")
+
+[node name="PR_West_Pier_002" type="MeshInstance3D" parent="." unique_id=427483412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, -7.71)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("21_f2shs")
+
+[node name="PR_West_Sill" type="MeshInstance3D" parent="." unique_id=309859747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.1, -7.27)
+visibility_range_end = 107.96204
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("22_epmgs")
+
+[node name="EntrySurround" type="MeshInstance3D" parent="." unique_id=982719071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0.1, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("23_a82i0")
+
+[node name="EntryHinge_R" type="MeshInstance3D" parent="." unique_id=1003403105]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.535, 0.102, -0.08)
+visibility_range_end = 128.84314
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("24_ybgur")
+
+[node name="EntryHinge_L" type="MeshInstance3D" parent="." unique_id=648919454]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.705, 0.102, -0.08)
+visibility_range_end = 128.84314
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("25_rm8qg")
+
+[node name="PR_Floor" type="MeshInstance3D" parent="." unique_id=124429247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("26_fcnru")
+
+[node name="PR_FloorTiles" type="MeshInstance3D" parent="." unique_id=446458090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.054, -0.5)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("27_d3vh5")
+
+[node name="PineRidge" type="MeshInstance3D" parent="." unique_id=1734923964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 2.651, 0.569)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("28_tf2mr")
+
+[node name="PorchBeam" type="MeshInstance3D" parent="." unique_id=552246791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 2.526, 0.322)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("29_j5wnb")
+
+[node name="Pediment" type="MeshInstance3D" parent="." unique_id=918410601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.845, 2.61, 0.38)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("30_jedet")
+
+[node name="Pediment_001" type="MeshInstance3D" parent="." unique_id=329530180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.395, 2.61, 0.38)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("31_6lac6")
+
+[node name="PorchRake" type="MeshInstance3D" parent="." unique_id=686495912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.735, 2.568, 0.12)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("32_w4tqf")
+
+[node name="PorchRake_001" type="MeshInstance3D" parent="." unique_id=1449424201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.505, 2.568, 0.12)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("33_rgdxm")
+
+[node name="PorchFlashing" type="MeshInstance3D" parent="." unique_id=866775445]
+visibility_range_end = 84.47826
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("34_vj0j0")
+
+[node name="PR_Column" type="MeshInstance3D" parent="." unique_id=905924023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.12, 5.7)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("35_ke6mh")
+
+[node name="PR_Column_001" type="MeshInstance3D" parent="." unique_id=578007613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.12, 5.7)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("35_ke6mh")
+
+[node name="PR_Fascia" type="MeshInstance3D" parent="." unique_id=713863038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 4.146, 5.7)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("36_spl52")
+
+[node name="RoofHatch" type="MeshInstance3D" parent="." unique_id=2054596758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.116, 4.81, 4.581)
+visibility_range_end = 88.46907
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("37_mv3hm")
+
+[node name="TwinFluorescent" type="MeshInstance3D" parent="." unique_id=1084255055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 4.108, 7.55)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_001" type="MeshInstance3D" parent="." unique_id=950736180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 4.108, 3.85)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_002" type="MeshInstance3D" parent="." unique_id=1434945911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 4.108, 7.55)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_003" type="MeshInstance3D" parent="." unique_id=1179027786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 4.108, 3.85)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_004" type="MeshInstance3D" parent="." unique_id=1837976228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 4.108, 7.55)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_005" type="MeshInstance3D" parent="." unique_id=667177269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 4.108, 3.85)
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="PR_Apron" type="MeshInstance3D" parent="." unique_id=1097667623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("39_b3f1v")
+
+[node name="AccessRamp" type="MeshInstance3D" parent="." unique_id=993672693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0, 1.48)
+visibility_range_end = 123.45049
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("40_uvxuu")
+
+[node name="WheelStop" type="MeshInstance3D" parent="." unique_id=2066104645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 1.23)
+visibility_range_end = 110.530495
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("41_dvpes")
+
+[node name="WheelStop_001" type="MeshInstance3D" parent="." unique_id=1408647259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.64, 0, 1.23)
+visibility_range_end = 110.530495
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("41_dvpes")
+
+[node name="WheelStop_002" type="MeshInstance3D" parent="." unique_id=1318917250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.78, 0, 1.23)
+visibility_range_end = 110.530495
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("41_dvpes")
+
+[node name="ParkingStripe" type="MeshInstance3D" parent="." unique_id=1893151719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.93, 0.0003, 4.21)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("42_h82pw")
+
+[node name="ParkingStripe_001" type="MeshInstance3D" parent="." unique_id=1730044807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.07, 0.0003, 4.21)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("42_h82pw")
+
+[node name="ParkingStripe_002" type="MeshInstance3D" parent="." unique_id=1983844362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.21, 0.0003, 4.21)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("42_h82pw")
+
+[node name="ParkingStripe_003" type="MeshInstance3D" parent="." unique_id=2051802658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.0003, 4.21)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("42_h82pw")
+
+[node name="FillCover" type="MeshInstance3D" parent="." unique_id=850821822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.01, -0.056, -1.75)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("43_nseer")
+
+[node name="PR_Island" type="MeshInstance3D" parent="." unique_id=700028598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 0, 5.7)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("44_rnr2b")
+
+[node name="PR_Island_001" type="MeshInstance3D" parent="." unique_id=681104626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.35, 0, 5.7)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("44_rnr2b")
+
+[node name="PR_Step" type="MeshInstance3D" parent="." unique_id=194278454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0.44)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("45_0th7j")
+
+[node name="Mast" type="MeshInstance3D" parent="." unique_id=1667515986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.62, -4)
+visibility_range_end = 138.91684
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("46_6bk8a")
+
+[node name="RoofVent" type="MeshInstance3D" parent="." unique_id=710263502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.634, 3.376, -5.59)
+visibility_range_end = 56.75524
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("47_8ixif")
+
+[node name="RoofVent_001" type="MeshInstance3D" parent="." unique_id=1956116343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 3.376, -5.59)
+visibility_range_end = 56.75524
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("47_8ixif")
+
+[node name="HVAC" type="MeshInstance3D" parent="." unique_id=276198709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.01, 3.54, -4)
+visibility_range_end = 119.430855
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("48_77vw3")
+
+[node name="PR_Slope" type="MeshInstance3D" parent="." unique_id=1428542415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03333, 3.226, -1.88)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("49_hei0e")
+
+[node name="PR_Slope_001" type="MeshInstance3D" parent="." unique_id=930824006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.03333, 3.226, -6.12)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("50_xeh4f")
+
+[node name="Ridge" type="MeshInstance3D" parent="." unique_id=1827665140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.08333, 3.571, -4)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("51_1btse")
+
+[node name="PR_Partition" type="MeshInstance3D" parent="." unique_id=69153151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.1, -2.54)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("52_ph82d")
+
+[node name="PR_Partition_001" type="MeshInstance3D" parent="." unique_id=1845042578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.1, -5.24)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("52_ph82d")
+
+[node name="PR_Staff_Head" type="MeshInstance3D" parent="." unique_id=1768689389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 2.2, -1.3)
+cast_shadow = 0
+visibility_range_end = 80.87788
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("53_4y27o")
+
+[node name="PR_Staff_Head_001" type="MeshInstance3D" parent="." unique_id=861819102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 2.2, -3.62)
+cast_shadow = 0
+visibility_range_end = 80.87788
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("53_4y27o")
+
+[node name="PR_Staff_Head_002" type="MeshInstance3D" parent="." unique_id=1851383020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 2.2, -6.18)
+cast_shadow = 0
+visibility_range_end = 80.87788
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("53_4y27o")
+
+[node name="PR_Staff_Pier" type="MeshInstance3D" parent="." unique_id=1545306948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -0.525)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("54_hqo03")
+
+[node name="PR_Staff_Pier_001" type="MeshInstance3D" parent="." unique_id=1796858005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -2.46)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("55_v3xr8")
+
+[node name="PR_Staff_Pier_002" type="MeshInstance3D" parent="." unique_id=1427944017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -4.9)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("56_jflp6")
+
+[node name="PR_Staff_Pier_003" type="MeshInstance3D" parent="." unique_id=1481777506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -7.215)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("57_ucvoy")
+
+[node name="PrivacyBlind" type="MeshInstance3D" parent="." unique_id=960517011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0.724, -0.252)
+visibility_range_end = 130.35901
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("58_tn440")
+
+[node name="WC_Wainscot" type="MeshInstance3D" parent="." unique_id=154347756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.786, 0.1, -1.34)
+cast_shadow = 0
+visibility_range_end = 136.05373
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("59_s73we")
+
+[node name="WC_Wainscot_001" type="MeshInstance3D" parent="." unique_id=1022707857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.299, 0.1, -2.469)
+cast_shadow = 0
+visibility_range_end = 136.05373
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("60_nsadd")
+
+[node name="WC_Wainscot_002" type="MeshInstance3D" parent="." unique_id=1303834631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.292, 0.1, -0.209)
+visibility_range_end = 136.05373
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("61_5by51")
+
+[node name="TwinFluorescent_006" type="MeshInstance3D" parent="." unique_id=646811225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.34, 2.691, -1.32)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_007" type="MeshInstance3D" parent="." unique_id=2026773693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.34, 2.691, -3.98)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_008" type="MeshInstance3D" parent="." unique_id=1502480262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.34, 2.691, -6.42)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_009" type="MeshInstance3D" parent="." unique_id=1083577465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.691, -1.32)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_010" type="MeshInstance3D" parent="." unique_id=628100407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.691, -3.98)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_011" type="MeshInstance3D" parent="." unique_id=419060084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.691, -6.42)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_012" type="MeshInstance3D" parent="." unique_id=1191634953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.77, 2.691, -1.32)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_013" type="MeshInstance3D" parent="." unique_id=632395923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.77, 2.691, -3.98)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_014" type="MeshInstance3D" parent="." unique_id=1320329284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.77, 2.691, -6.42)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_015" type="MeshInstance3D" parent="." unique_id=1642686989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.57, 2.691, -1.32)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_016" type="MeshInstance3D" parent="." unique_id=1428296075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.57, 2.691, -3.98)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_017" type="MeshInstance3D" parent="." unique_id=925397528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.57, 2.691, -6.42)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_018" type="MeshInstance3D" parent="." unique_id=226024291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.89, 2.691, -1.32)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_019" type="MeshInstance3D" parent="." unique_id=1736268375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.89, 2.691, -3.98)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="TwinFluorescent_020" type="MeshInstance3D" parent="." unique_id=317342994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.89, 2.691, -6.42)
+cast_shadow = 0
+visibility_range_end = 91.774445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("38_i3g6h")
+
+[node name="Acoustic_ceiling" type="MeshInstance3D" parent="." unique_id=1137738908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.778, -4)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("62_vf5oi")
+
+[node name="Bollard" type="MeshInstance3D" parent="." unique_id=236345077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.49, 0.12, 5.7)
+visibility_range_end = 74.76319
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("63_nhhif")
+
+[node name="Bollard_001" type="MeshInstance3D" parent="." unique_id=79674858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.21, 0.12, 5.7)
+visibility_range_end = 74.76319
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("63_nhhif")
+
+[node name="Bollard_002" type="MeshInstance3D" parent="." unique_id=246310536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 0.12, 5.7)
+visibility_range_end = 74.76319
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("63_nhhif")
+
+[node name="Bollard_003" type="MeshInstance3D" parent="." unique_id=1906115907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.71, 0.12, 5.7)
+visibility_range_end = 74.76319
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("63_nhhif")
+
+[node name="Dispenser" type="Node3D" parent="." unique_id=2065677800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.12, 0.12, 5.7)
+
+[node name="BennettBody" type="MeshInstance3D" parent="Dispenser" unique_id=737185024]
+visibility_range_end = 109.192055
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("64_alvpw")
+
+[node name="FuelHose_W" type="MeshInstance3D" parent="Dispenser" unique_id=1992871125]
+visibility_range_end = 68.71515
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("65_7o2f2")
+
+[node name="Nozzle_W" type="MeshInstance3D" parent="Dispenser" unique_id=915150702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.715, 0.593, 0)
+cast_shadow = 0
+visibility_range_end = 54.56442
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("66_d1q3a")
+
+[node name="FuelHose_E" type="MeshInstance3D" parent="Dispenser" unique_id=475122217]
+visibility_range_end = 68.71515
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("67_dl26c")
+
+[node name="Nozzle_E" type="MeshInstance3D" parent="Dispenser" unique_id=1962772884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.715, 0.593, 0)
+cast_shadow = 0
+visibility_range_end = 54.56442
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("68_jg81l")
+
+[node name="Dispenser_001" type="Node3D" parent="." unique_id=2096710842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.62, 0.12, 5.7)
+
+[node name="BennettBody_001" type="MeshInstance3D" parent="Dispenser_001" unique_id=990479558]
+visibility_range_end = 109.192055
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("64_alvpw")
+
+[node name="FuelHose_W_001" type="MeshInstance3D" parent="Dispenser_001" unique_id=1818393696]
+visibility_range_end = 68.71515
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("65_7o2f2")
+
+[node name="Nozzle_W_001" type="MeshInstance3D" parent="Dispenser_001" unique_id=1425214320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.715, 0.593, 0)
+cast_shadow = 0
+visibility_range_end = 54.56442
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("66_d1q3a")
+
+[node name="FuelHose_E_001" type="MeshInstance3D" parent="Dispenser_001" unique_id=123576804]
+visibility_range_end = 68.71439
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("69_h3j3n")
+
+[node name="Nozzle_E_001" type="MeshInstance3D" parent="Dispenser_001" unique_id=1256582163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.715, 0.593, 0)
+cast_shadow = 0
+visibility_range_end = 54.56442
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("68_jg81l")
+
+[node name="StoreGuard" type="MeshInstance3D" parent="." unique_id=1867594831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.23, 0.1, 0.706)
+visibility_range_end = 74.21628
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("70_c7pih")
+
+[node name="StoreGuard_001" type="MeshInstance3D" parent="." unique_id=1354743582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.356, 0.1, 0.706)
+visibility_range_end = 74.21628
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("70_c7pih")
+
+[node name="StoreGuard_002" type="MeshInstance3D" parent="." unique_id=541577801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.899, 0.1, 0.706)
+visibility_range_end = 74.21628
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("70_c7pih")
+
+[node name="StoreGuard_003" type="MeshInstance3D" parent="." unique_id=966228064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.32, 0.1, 0.706)
+visibility_range_end = 74.21628
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("70_c7pih")
+
+[node name="PricePylon" type="MeshInstance3D" parent="." unique_id=2062651724]
+transform = Transform3D(0.9855848, 0, 0.16918233, 0, 1, 0, -0.16918233, 0, 0.9855848, 5.7, 0, 14)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("71_vo82k")
+
+[node name="WashStation" type="MeshInstance3D" parent="." unique_id=1703843361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.532, 0.1, 0.45)
+visibility_range_end = 95.23061
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("72_87h8m")
+
+[node name="Refuse" type="MeshInstance3D" parent="." unique_id=1549513245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92, 0.1, 0.42)
+visibility_range_end = 85.506226
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("73_6pdrc")
+
+[node name="TireAir" type="MeshInstance3D" parent="." unique_id=1599311012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 0, -2.2)
+visibility_range_end = 95.467316
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("74_qcbi5")
+
+[node name="Dumpster" type="MeshInstance3D" parent="." unique_id=1705493371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.71, 0, -3.45)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("75_08der")
+
+[node name="IceLocker" type="MeshInstance3D" parent="." unique_id=1578184684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.1, 0.468)
+visibility_range_end = 124.02112
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("76_1q57s")
+
+[node name="Louver" type="MeshInstance3D" parent="." unique_id=583354880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.09, 2.1, -4.44)
+visibility_range_end = 73.24516
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("77_aerwb")
+
+[node name="Louver_001" type="MeshInstance3D" parent="." unique_id=465562002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.09, 2.12, -2.65)
+visibility_range_end = 73.24516
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("78_pylia")
+
+[node name="Louver_002" type="MeshInstance3D" parent="." unique_id=1233037248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.12, -8.09)
+visibility_range_end = 73.24516
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("79_6ewun")
+
+[node name="MeterPair" type="MeshInstance3D" parent="." unique_id=421959854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.121, 0, -1.8)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("80_8atml")
+
+[node name="MeterPair_001" type="MeshInstance3D" parent="." unique_id=1556537519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.121, 0, -3.75)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("81_a6mhj")
+
+[node name="MeterPair_002" type="MeshInstance3D" parent="." unique_id=247517284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -8.121)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("82_vx5oc")
+
+[node name="PorchLight" type="MeshInstance3D" parent="." unique_id=1620350200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.034, 2.36, -6.18)
+cast_shadow = 0
+visibility_range_end = 56.0874
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("83_7kh6h")
+
+[node name="PorchLight_001" type="MeshInstance3D" parent="." unique_id=578384909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.034, 2.36, -1.02)
+cast_shadow = 0
+visibility_range_end = 56.0874
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("84_b1mrf")
+
+[node name="PorchLight_002" type="MeshInstance3D" parent="." unique_id=573724579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.77, 2.36, -8.034)
+cast_shadow = 0
+visibility_range_end = 56.0874
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("85_oxfuf")
+
+[node name="Gondola" type="MeshInstance3D" parent="." unique_id=134389084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.1, -2.96)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_001" type="MeshInstance3D" parent="." unique_id=1297304078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.1, -4)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_002" type="MeshInstance3D" parent="." unique_id=447695398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.1, -5.04)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_003" type="MeshInstance3D" parent="." unique_id=1588461146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.1, -2.96)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_004" type="MeshInstance3D" parent="." unique_id=1509007717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.1, -4)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_005" type="MeshInstance3D" parent="." unique_id=77731953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.1, -5.04)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="Gondola_006" type="MeshInstance3D" parent="." unique_id=1560916636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.1, -2.96)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("87_evh4o")
+
+[node name="Gondola_007" type="MeshInstance3D" parent="." unique_id=1961975724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.1, -4)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("88_a6801")
+
+[node name="Gondola_008" type="MeshInstance3D" parent="." unique_id=948407334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.1, -5.04)
+cast_shadow = 0
+visibility_range_end = 115.98679
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("86_rtgw8")
+
+[node name="FloorMat" type="MeshInstance3D" parent="." unique_id=1759735885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0.1, -0.662)
+cast_shadow = 0
+visibility_range_end = 81.80873
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("89_glfvd")
+
+[node name="Clock" type="MeshInstance3D" parent="." unique_id=2126460186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.24, 2.133, -7.766)
+visibility_range_end = 60.35761
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("90_u0x8m")
+
+[node name="Payphone" type="MeshInstance3D" parent="." unique_id=547904846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6205, 1.043, -2.38)
+cast_shadow = 0
+visibility_range_end = 64.67333
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("91_ooh0h")
+
+[node name="WallBay" type="MeshInstance3D" parent="." unique_id=1029136363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.1, -2.39)
+cast_shadow = 0
+visibility_range_end = 135.20651
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("92_dw4ok")
+
+[node name="WallBay_001" type="MeshInstance3D" parent="." unique_id=572238696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.1, -3.37)
+cast_shadow = 0
+visibility_range_end = 135.20651
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("93_t26m6")
+
+[node name="WallBay_002" type="MeshInstance3D" parent="." unique_id=1916979285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.1, -4.35)
+cast_shadow = 0
+visibility_range_end = 135.20651
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("93_t26m6")
+
+[node name="WallBay_003" type="MeshInstance3D" parent="." unique_id=705576756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0.1, -5.33)
+cast_shadow = 0
+visibility_range_end = 135.20651
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("93_t26m6")
+
+[node name="Checkout" type="MeshInstance3D" parent="." unique_id=1069282400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.12, 0.1, -3.94)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("94_wbxrr")
+
+[node name="Chiller" type="Node3D" parent="." unique_id=916821612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0.1, -7.38)
+
+[node name="ChillerHinge" type="MeshInstance3D" parent="Chiller" unique_id=573685880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4495, 0.23, 0.42)
+cast_shadow = 0
+visibility_range_end = 109.77501
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("95_jtt2g")
+
+[node name="ChillerBody" type="MeshInstance3D" parent="Chiller" unique_id=740599093]
+cast_shadow = 0
+visibility_range_end = 134.55875
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("96_1kpo3")
+
+[node name="Chiller_001" type="Node3D" parent="." unique_id=628807486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 0.1, -7.38)
+
+[node name="ChillerHinge_001" type="MeshInstance3D" parent="Chiller_001" unique_id=776338274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4495, 0.23, 0.42)
+cast_shadow = 0
+visibility_range_end = 109.77501
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("95_jtt2g")
+
+[node name="ChillerBody_001" type="MeshInstance3D" parent="Chiller_001" unique_id=303490631]
+cast_shadow = 0
+visibility_range_end = 134.55875
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("96_1kpo3")
+
+[node name="Chiller_002" type="Node3D" parent="." unique_id=1481914710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.37, 0.1, -7.38)
+
+[node name="ChillerHinge_002" type="MeshInstance3D" parent="Chiller_002" unique_id=789266196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4495, 0.23, 0.42)
+cast_shadow = 0
+visibility_range_end = 109.77501
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("95_jtt2g")
+
+[node name="ChillerBody_002" type="MeshInstance3D" parent="Chiller_002" unique_id=2120007023]
+cast_shadow = 0
+visibility_range_end = 134.55875
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("97_mfdt4")
+
+[node name="Chiller_003" type="Node3D" parent="." unique_id=1541113979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.32, 0.1, -7.38)
+
+[node name="ChillerHinge_003" type="MeshInstance3D" parent="Chiller_003" unique_id=802754611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4495, 0.23, 0.42)
+cast_shadow = 0
+visibility_range_end = 109.77501
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("95_jtt2g")
+
+[node name="ChillerBody_003" type="MeshInstance3D" parent="Chiller_003" unique_id=525923547]
+cast_shadow = 0
+visibility_range_end = 134.55875
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("98_ixypj")
+
+[node name="Chiller_004" type="Node3D" parent="." unique_id=130177155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.27, 0.1, -7.38)
+
+[node name="ChillerHinge_004" type="MeshInstance3D" parent="Chiller_004" unique_id=222127803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4495, 0.23, 0.42)
+cast_shadow = 0
+visibility_range_end = 109.77501
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("95_jtt2g")
+
+[node name="ChillerBody_004" type="MeshInstance3D" parent="Chiller_004" unique_id=786003303]
+cast_shadow = 0
+visibility_range_end = 134.55875
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("96_1kpo3")
+
+[node name="CoolerMarquee" type="MeshInstance3D" parent="." unique_id=2016829796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.37, 2.15, -6.949)
+cast_shadow = 0
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("99_nkejo")
+
+[node name="OfficeDesk" type="MeshInstance3D" parent="." unique_id=813480810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.33, 0.1, -3.9)
+cast_shadow = 0
+visibility_range_end = 129.72685
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("100_xunmu")
+
+[node name="Desk_chair" type="MeshInstance3D" parent="." unique_id=2102643363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.316, 0.1, -3.98)
+cast_shadow = 0
+visibility_range_end = 87.116844
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("101_lk04q")
+
+[node name="Files" type="MeshInstance3D" parent="." unique_id=926046608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.28, 0.1, -4.846)
+cast_shadow = 0
+visibility_range_end = 80.42593
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("102_jvdkm")
+
+[node name="Toilet" type="MeshInstance3D" parent="." unique_id=1202065252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.37, 0.1, -1.47)
+cast_shadow = 0
+visibility_range_end = 84.4989
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("103_6ah64")
+
+[node name="Basin" type="MeshInstance3D" parent="." unique_id=1489773160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.906, 0.602, -2.273)
+cast_shadow = 0
+visibility_range_end = 72.88073
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("104_aug4b")
+
+[node name="Mirror" type="MeshInstance3D" parent="." unique_id=1337241742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.906, 1.285, -2.45)
+cast_shadow = 0
+visibility_range_end = 68.66045
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("105_6431t")
+
+[node name="Soap" type="MeshInstance3D" parent="." unique_id=393536831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.406, 1.261, -2.403)
+cast_shadow = 0
+visibility_range_end = 49.043144
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("106_hpwg6")
+
+[node name="Towels" type="MeshInstance3D" parent="." unique_id=911988494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.706, 1.052, -0.686)
+cast_shadow = 0
+visibility_range_end = 54.832695
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("107_x680o")
+
+[node name="Roll" type="MeshInstance3D" parent="." unique_id=1363513344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.197, 0.725, -2.347)
+cast_shadow = 0
+visibility_range_end = 48.194996
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("108_s04dw")
+
+[node name="StockRack" type="MeshInstance3D" parent="." unique_id=2075172277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.819, 0.1, -7.4)
+cast_shadow = 0
+visibility_range_end = 137.40971
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("109_q7xro")
+
+[node name="StockRack_001" type="MeshInstance3D" parent="." unique_id=1184341622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.581, 0.1, -7.4)
+cast_shadow = 0
+visibility_range_end = 137.40971
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("109_q7xro")
+
+[node name="Delivery_dolly" type="MeshInstance3D" parent="." unique_id=1692353519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.342, 0.1, -5.699)
+cast_shadow = 0
+visibility_range_end = 97.282555
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("110_tk15j")
+
+[node name="Broom" type="MeshInstance3D" parent="." unique_id=1253596706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.866, 0.099, -5.391)
+cast_shadow = 0
+visibility_range_end = 99.294174
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("111_1laph")
+
+[node name="MopBucket" type="MeshInstance3D" parent="." unique_id=1851829643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.417, 0.1, -5.615)
+cast_shadow = 0
+visibility_range_end = 106.63629
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("112_epjo5")
+
+[node name="Open" type="MeshInstance3D" parent="." unique_id=865998795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.215, 1.54, -0.153)
+visibility_range_end = 75.91197
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("113_otcx6")
+
+[node name="SevenDays" type="MeshInstance3D" parent="." unique_id=1005170356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.065, 1.275, -0.084)
+visibility_range_end = 60.992264
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("114_60ero")
+
+[node name="PR_Shop_Frame" type="MeshInstance3D" parent="." unique_id=2096705474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.275, 0.72, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("115_ryyuu")
+
+[node name="PR_Shop_Rail" type="MeshInstance3D" parent="." unique_id=449672107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.69375, 0.72, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("116_mjs5s")
+
+[node name="PR_Shop_Glass" type="MeshInstance3D" parent="." unique_id=1874841922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.69375, 0.79, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("117_ypi44")
+
+[node name="PR_West_Frame" type="MeshInstance3D" parent="." unique_id=956378832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.72, -6.945)
+visibility_range_end = 73.068214
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("118_lw6nt")
+
+[node name="PR_West_Rail" type="MeshInstance3D" parent="." unique_id=1396586426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.72, -7.27)
+visibility_range_end = 70.080765
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("119_obwh1")
+
+[node name="PR_West_Glass" type="MeshInstance3D" parent="." unique_id=468454780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.79, -7.27)
+visibility_range_end = 66.01468
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("120_7vg5u")
+
+[node name="PR_East_Frame" type="MeshInstance3D" parent="." unique_id=2030762390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.84, -5.925)
+visibility_range_end = 116.862526
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("121_b5x60")
+
+[node name="PR_East_Rail" type="MeshInstance3D" parent="." unique_id=446406225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.84, -6.28)
+visibility_range_end = 113.78616
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("122_naasd")
+
+[node name="PR_East_Glass" type="MeshInstance3D" parent="." unique_id=1364458150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 0.91, -6.28)
+visibility_range_end = 109.924904
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("123_c284s")
+
+[node name="Corner" type="MeshInstance3D" parent="." unique_id=1961408626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.102, 0)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("124_baaux")
+
+[node name="Downspout" type="MeshInstance3D" parent="." unique_id=1528467909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.78, 0, 0.24)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("125_21t0w")
+
+[node name="StaffJamb" type="MeshInstance3D" parent="." unique_id=916063145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -0.85)
+cast_shadow = 0
+visibility_range_end = 134.37022
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("126_p5nw1")
+
+[node name="StaffJamb_001" type="MeshInstance3D" parent="." unique_id=1504105160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -3.17)
+cast_shadow = 0
+visibility_range_end = 134.37022
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("126_p5nw1")
+
+[node name="StaffJamb_002" type="MeshInstance3D" parent="." unique_id=651605150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.1, -5.73)
+cast_shadow = 0
+visibility_range_end = 134.37022
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("126_p5nw1")
+
+[node name="ExteriorJamb" type="MeshInstance3D" parent="." unique_id=1446714030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.86, 0.1, -5.68)
+visibility_range_end = 136.93253
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("127_sg2ss")
+
+[node name="ExteriorJamb_001" type="MeshInstance3D" parent="." unique_id=58867318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.86, 0.1, -0.52)
+visibility_range_end = 136.93253
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("127_sg2ss")
+
+[node name="RearJamb" type="MeshInstance3D" parent="." unique_id=1563764215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.1, -7.88)
+visibility_range_end = 139.47221
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("128_6jj86")
+
+[node name="RearLintelSeal" type="MeshInstance3D" parent="." unique_id=1394750938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 2.187, -7.88)
+visibility_range_end = 78.202736
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("129_r15vi")
+
+[node name="PR_Gable" type="MeshInstance3D" parent="." unique_id=2111503357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.96, -2.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("130_i6uxw")
+
+[node name="PR_SlopeDeck" type="MeshInstance3D" parent="." unique_id=1168913831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.2256, -1.88)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("131_55pif")
+
+[node name="PR_FrontClosure" type="MeshInstance3D" parent="." unique_id=1934787233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.96, -0.1)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("132_hsevt")
+
+[node name="PR_RearClosure" type="MeshInstance3D" parent="." unique_id=2015381796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.96, -7.9)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("133_grxgq")
+
+[node name="Cornice" type="MeshInstance3D" parent="." unique_id=1281468446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("134_d5px5")
+
+[node name="Gutter" type="MeshInstance3D" parent="." unique_id=1949212904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.94, 0.24)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("135_jpyvh")
+
+[node name="Rake" type="MeshInstance3D" parent="." unique_id=1256145063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.24, 3.218, -1.88)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("136_hfikk")
+
+[node name="Foxtail" type="MeshInstance3D" parent="." unique_id=1461420405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.32, 0.004, -0.52)
+visibility_range_end = 500.0
+visibility_range_end_margin = 24.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("137_lypwn")
+
+[node name="HingePlates_STAFF_ONLY" type="MeshInstance3D" parent="." unique_id=675300537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 0.079, -7.901)
+visibility_range_end = 105.93904
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("138_5eqmt")
+
+[node name="Hinge_STAFF_ONLY" type="MeshInstance3D" parent="." unique_id=626710288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.296, 0.079, -7.845)
+visibility_range_end = 131.3742
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("139_k6ld1")
+
+[node name="HingePlates_STAFF_ONLY_001" type="MeshInstance3D" parent="." unique_id=1937514709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.881, 0.079, -6.18)
+visibility_range_end = 105.93701
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("140_tput5")
+
+[node name="Hinge_STAFF_ONLY_001" type="MeshInstance3D" parent="." unique_id=1071546143]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.825, 0.079, -5.684)
+visibility_range_end = 130.46591
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("141_02yhp")
+
+[node name="HingePlates_STAFF_ONLY_002" type="MeshInstance3D" parent="." unique_id=2056991923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.839, 0.079, -1.02)
+visibility_range_end = 105.93701
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("140_tput5")
+
+[node name="Hinge_STAFF_ONLY_002" type="MeshInstance3D" parent="." unique_id=250189882]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.895, 0.079, -0.524)
+visibility_range_end = 130.46591
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("142_pafwh")
+
+[node name="HingePlates_OFFICE" type="MeshInstance3D" parent="." unique_id=858358474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.103, -3.62)
+cast_shadow = 0
+visibility_range_end = 105.662445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("143_4a1aa")
+
+[node name="Hinge_OFFICE" type="MeshInstance3D" parent="." unique_id=2000850042]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7085, 0.103, -3.174)
+cast_shadow = 0
+visibility_range_end = 128.73473
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("144_flhns")
+
+[node name="HingePlates_STOCK" type="MeshInstance3D" parent="." unique_id=190874607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.103, -6.18)
+cast_shadow = 0
+visibility_range_end = 105.662445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("143_4a1aa")
+
+[node name="Hinge_STOCK" type="MeshInstance3D" parent="." unique_id=2126629182]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7085, 0.103, -5.734)
+cast_shadow = 0
+visibility_range_end = 128.73473
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("145_kwj8m")
+
+[node name="HingePlates_RESTROOM" type="MeshInstance3D" parent="." unique_id=319187071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.103, -1.3)
+cast_shadow = 0
+visibility_range_end = 105.662445
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("143_4a1aa")
+
+[node name="Hinge_RESTROOM" type="MeshInstance3D" parent="." unique_id=6151240]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.7085, 0.103, -0.854)
+cast_shadow = 0
+visibility_range_end = 128.73473
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("146_dcft1")
+
+[node name="Freezer" type="MeshInstance3D" parent="." unique_id=1900042147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.621, 0.1, -7.408)
+cast_shadow = 0
+visibility_range_end = 112.76527
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("147_4fcy7")
+
+[node name="CommunityBoard" type="MeshInstance3D" parent="." unique_id=1438823439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.33, 1.25, -7.78)
+visibility_range_end = 98.93352
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("148_b5g0v")
+
+[node name="Window_notice_0" type="MeshInstance3D" parent="." unique_id=947045672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 1.47, -0.0863)
+visibility_range_end = 62.667545
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("149_bbykf")
+
+[node name="Window_notice_1" type="MeshInstance3D" parent="." unique_id=1549461154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.18, 1.187, -0.0863)
+visibility_range_end = 58.69263
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("150_ar6vk")
+
+[node name="Window_notice_2" type="MeshInstance3D" parent="." unique_id=157871865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.265, 1.557, -0.0863)
+visibility_range_end = 61.680046
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("151_3nuan")
+
+[node name="Window_notice_3" type="MeshInstance3D" parent="." unique_id=616130833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.329, 1.393, -0.0863)
+visibility_range_end = 63.596687
+visibility_range_end_margin = 6.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("152_wh8dx")

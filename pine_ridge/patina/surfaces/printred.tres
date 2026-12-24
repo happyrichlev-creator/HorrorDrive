@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "printred"
+albedo_color = Color(0.5703231, 0.18974829, 0.11774104, 1)
+roughness = 0.7
+texture_filter = 5

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "cold_glass_clear"
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.32086813, 0.45895782, 0.46610656, 0.169)
+metallic = 0.66
+roughness = 0.138
+texture_filter = 5

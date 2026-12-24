@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_spruce.res" id="1_dtu1k"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_n.res" id="2_r0a26"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_r47_30.res" id="3_5bd5q"]
+
+[resource]
+resource_name = "spruce"
+albedo_texture = ExtResource("1_dtu1k")
+metallic = 0.23
+roughness_texture = ExtResource("3_5bd5q")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_r0a26")
+texture_filter = 5

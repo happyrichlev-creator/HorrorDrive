@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_moss.res" id="1_70hgv"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/old_linoleum_flooring_01_n.res" id="2_jdcp3"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/old_linoleum_flooring_01_r47_30.res" id="3_yqe83"]
+
+[resource]
+resource_name = "moss"
+albedo_texture = ExtResource("1_70hgv")
+roughness_texture = ExtResource("3_yqe83")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_jdcp3")
+texture_filter = 5

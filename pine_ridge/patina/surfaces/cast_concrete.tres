@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_u61jw"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_6dv0i"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_concrete.res" id="3_8sf16"]
+
+[resource]
+resource_name = "cast_concrete"
+render_priority = 0
+shader = ExtResource("1_u61jw")
+shader_parameter/noise_volume = ExtResource("2_6dv0i")
+shader_parameter/swatch_texture = ExtResource("3_8sf16")
+shader_parameter/dark_color = Vector3(0.3662527, 0.32314324, 0.2581829)
+shader_parameter/light_color = Vector3(0.5583405, 0.48514998, 0.38642952)
+shader_parameter/tone = Vector4(1, 0.3, 0.36, 0.91)
+shader_parameter/win_lo = Vector3(0.07, 0.07, 0.07)
+shader_parameter/win_hi = Vector3(0.31, 0.31, 0.31)
+shader_parameter/swatch_scale = Vector3(0.31, 0.31, 0.31)
+shader_parameter/swatch_mix = 0.25
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.53, 0.38)
+shader_parameter/relief = Vector3(0.8, 1, 0.000527)

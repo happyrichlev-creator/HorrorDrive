@@ -2,16 +2,22 @@ class_name LevelInteractions
 extends RefCounted
 ## Hooks the existing objects of a level up to the interaction system at runtime,
 ## so the scene files stay untouched:
-##   - Pine Ridge doors (hinge meshes + "DoorN" blockers in PineRidge/Solids)
+##   - Pine Ridge doors (hinge meshes + "Door..." blockers in PineRidge/Solids);
+##     the staff-only doors are locked
 ##   - the chiller glass doors
-##   - the two fuel dispensers (REFUEL, fills the car's real fuel level)
+##   - the two fuel dispensers, the lanes beside them that park the car, and the
+##     car's fuel door (fills the car's real fuel level)
 ##   - the drivable car (ENTER VEHICLE; the car's own controller does the entering)
 ## Objects placed in a scene as Interactable nodes need nothing from here.
 
 const DOOR_HINGES := [
 	"EntryHinge_L", "EntryHinge_R", "Hinge_OFFICE", "Hinge_RESTROOM", "Hinge_STOCK",
-	"Hinge_STAFF_ONLY", "Hinge_STAFF_ONLY_001", "Hinge_STAFF_ONLY_002",
 ]
+const LOCKED_HINGES := ["Hinge_STAFF_ONLY", "Hinge_STAFF_ONLY_001", "Hinge_STAFF_ONLY_002"]
+## The lanes either side of the pump islands, from the pump across the island (site
+## space), and how far along them the car may stop before the kerb.
+const FUEL_LANES := [-2.25, 2.25]
+const FUEL_LANE_LIMIT := Vector2(-6.0, 12.0)
 
 
 static func setup(scene: Node) -> void:
@@ -43,7 +49,7 @@ static func _setup_car(car: Node3D) -> void:
 	cs.transform = body.transform
 	area.add_child(cs)
 	area.available_check = func() -> bool:
-		return not bool(car.get("driving")) and not bool(car.get("_busy")) and car.call("_player_at_door") != null
+		return not bool(car.get("driving")) and not bool(car.get("_busy")) and not bool(car.get("fuel_locked")) and car.call("_player_at_door") != null
 	area.interacted.connect(func(by: Node) -> void:
 		if by is CharacterBody3D:
 			car.call("_enter_car", by))
@@ -76,6 +82,15 @@ static func _setup_pine_ridge(site: Node3D, holder: Node, car: Node3D) -> void:
 		holder.add_child(door)
 		door.setup(hinge, leaf, true, closed, blocker)
 
+	for hinge_name in LOCKED_HINGES:
+		var hinge := model.get_node_or_null(hinge_name) as MeshInstance3D
+		if hinge == null:
+			continue
+		var door := LockedDoor.new()
+		door.name = "Door_" + hinge_name
+		holder.add_child(door)
+		door.setup(hinge, hinge.get_aabb())
+
 	for c in model.get_children():
 		if String(c.name).begins_with("Chiller"):
 			var hinge := _child_starting(c, "ChillerHinge") as MeshInstance3D
@@ -90,12 +105,22 @@ static func _setup_pine_ridge(site: Node3D, holder: Node, car: Node3D) -> void:
 			holder.add_child(door)
 			door.setup(hinge, leaf, false, _outward_quarter_turn(hinge, leaf))
 
+	var fuel_door := car.get_node_or_null("FuelDoor") as FuelDoor if car else null
 	for c in model.get_children():
 		if String(c.name).begins_with("Dispenser") and c is Node3D:
 			var pump := FuelPump.new()
 			pump.name = "Pump_" + String(c.name)
 			holder.add_child(pump)
 			pump.setup(c, _local_bounds(c), car)
+			if fuel_door == null:
+				continue
+			fuel_door.pumps.append(pump)
+			for offset in FUEL_LANES:
+				var bay := FuelBay.new()
+				bay.name = "FuelBay_%s_%s" % [c.name, "N" if offset < 0.0 else "S"]
+				var p: Vector3 = (c as Node3D).position
+				bay.setup(site, pump, car, Vector3(p.x, 0.0, p.z + offset), FUEL_LANE_LIMIT)
+				site.add_child(bay)
 
 
 static func _child_starting(n: Node, prefix: String) -> Node:

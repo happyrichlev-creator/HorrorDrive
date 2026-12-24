@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://vehicles/car/scripts/car_controller.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://vehicles/car/Car.tscn" id="2_model"]
@@ -22,6 +22,7 @@
 [ext_resource type="Material" path="res://vehicles/car/materials/UCB_Interior_Trim_Dash.tres" id="20_trim"]
 [ext_resource type="Script" path="res://vehicles/car/dashboard/ClusterDetails.gd" id="21_details"]
 [ext_resource type="Script" path="res://vehicles/car/crash/crash_sensor.gd" id="22_crash"]
+[ext_resource type="PackedScene" path="res://vehicles/car/FuelDoor.tscn" id="23_fueldoor"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_cluster_panel"]
 material = ExtResource("20_trim")
@@ -90,6 +91,8 @@ script = ExtResource("22_crash")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CrashSensor"]
 shape = SubResource("BoxShape3D_crash")
+
+[node name="FuelDoor" parent="." instance=ExtResource("23_fueldoor")]
 
 [node name="HUDLayer" type="CanvasLayer" parent="."]
 layer = 90

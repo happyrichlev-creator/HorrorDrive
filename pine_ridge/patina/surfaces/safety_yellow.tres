@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_enamel.gdshader" id="1_f0kuw"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_elnlk"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_yellowsteel.res" id="3_w0qv4"]
+
+[resource]
+resource_name = "safety_yellow"
+render_priority = 0
+shader = ExtResource("1_f0kuw")
+shader_parameter/noise_volume = ExtResource("2_elnlk")
+shader_parameter/swatch_texture = ExtResource("3_w0qv4")
+shader_parameter/base_color = Vector3(0.7835379, 0.40197787, 0.035601314)
+shader_parameter/shade_color = Vector3(0.5520115, 0.2581829, 0.015208514)
+shader_parameter/win_lo = Vector3(0.14, 0.14, 0.14)
+shader_parameter/win_hi = Vector3(0.86, 0.86, 0.86)
+shader_parameter/swatch_mix = 0.17
+shader_parameter/wear = 0.225
+shader_parameter/edge_width = 0.015
+shader_parameter/foot = 0.146
+shader_parameter/streak = 0.0
+shader_parameter/stone = 0.0
+shader_parameter/bolts = 0.0

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_7vayy"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_j4tf7"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_galvanized.res" id="3_44bpm"]
+
+[resource]
+resource_name = "dull_galvanized_steel"
+render_priority = 0
+shader = ExtResource("1_7vayy")
+shader_parameter/noise_volume = ExtResource("2_j4tf7")
+shader_parameter/swatch_texture = ExtResource("3_44bpm")
+shader_parameter/dark_color = Vector3(0.21952623, 0.2050787, 0.18116423)
+shader_parameter/light_color = Vector3(0.42869058, 0.3967553, 0.33245158)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.16
+shader_parameter/metal = 0.76
+shader_parameter/rough = Vector2(0.32, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

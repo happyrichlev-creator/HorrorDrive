@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_enamel.gdshader" id="1_7otla"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_2keok"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_yellowsteel.res" id="3_erm5k"]
+
+[resource]
+resource_name = "yellow_on_concrete"
+render_priority = 0
+shader = ExtResource("1_7otla")
+shader_parameter/noise_volume = ExtResource("2_2keok")
+shader_parameter/swatch_texture = ExtResource("3_erm5k")
+shader_parameter/base_color = Vector3(0.79129803, 0.42869058, 0.06480328)
+shader_parameter/shade_color = Vector3(0.5028866, 0.27889434, 0.057805434)
+shader_parameter/win_lo = Vector3(0.14, 0.14, 0.14)
+shader_parameter/win_hi = Vector3(0.86, 0.86, 0.86)
+shader_parameter/swatch_mix = 0.17
+shader_parameter/wear = 0.217
+shader_parameter/edge_width = 0.017
+shader_parameter/foot = 0.041
+shader_parameter/streak = 0.0
+shader_parameter/stone = 1.0
+shader_parameter/bolts = 0.0

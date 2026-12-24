@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_wpmjo"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_swdrv"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_rubber.res" id="3_u2pbm"]
+
+[resource]
+resource_name = "canopy_felt"
+render_priority = 0
+shader = ExtResource("1_wpmjo")
+shader_parameter/noise_volume = ExtResource("2_swdrv")
+shader_parameter/swatch_texture = ExtResource("3_u2pbm")
+shader_parameter/dark_color = Vector3(0.034339808, 0.03071344, 0.028426038)
+shader_parameter/light_color = Vector3(0.084376216, 0.07818743, 0.06480328)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.14
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.65, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

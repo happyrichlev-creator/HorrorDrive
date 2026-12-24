@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_wrqrh"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_fgsp5"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_roof.res" id="3_cuarf"]
+
+[resource]
+resource_name = "mineral_shingles"
+render_priority = 0
+shader = ExtResource("1_wrqrh")
+shader_parameter/noise_volume = ExtResource("2_fgsp5")
+shader_parameter/swatch_texture = ExtResource("3_cuarf")
+shader_parameter/dark_color = Vector3(0.04231141, 0.038204364, 0.034339808)
+shader_parameter/light_color = Vector3(0.1221388, 0.10461649, 0.084376216)
+shader_parameter/tone = Vector4(1, 0.3, 0.36, 0.91)
+shader_parameter/win_lo = Vector3(0.21, 0.57, 0.57)
+shader_parameter/win_hi = Vector3(0.49, 0.69, 0.69)
+shader_parameter/swatch_scale = Vector3(0.46, 0.46, 0.46)
+shader_parameter/swatch_mix = 0.047
+shader_parameter/metal = 0.0
+shader_parameter/rough = Vector2(0.53, 0.38)
+shader_parameter/relief = Vector3(0.8, 1, 0.000527)

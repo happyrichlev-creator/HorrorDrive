@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_apron.gdshader" id="1_6sk17"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/apron.res" id="2_6tkyy"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="3_4pvtl"]
+
+[resource]
+resource_name = "apron"
+render_priority = 0
+shader = ExtResource("1_6sk17")
+shader_parameter/noise_volume = ExtResource("3_4pvtl")
+shader_parameter/apron_texture = ExtResource("2_6tkyy")
+shader_parameter/origin = Vector3(413, 20.66, -999.2)

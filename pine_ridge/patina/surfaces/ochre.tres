@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_ochre.res" id="1_fvabs"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_n.res" id="2_mtdpj"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/green_metal_rust_r47_20.res" id="3_qdnul"]
+
+[resource]
+resource_name = "ochre"
+albedo_texture = ExtResource("1_fvabs")
+metallic = 0.19
+roughness_texture = ExtResource("3_qdnul")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_mtdpj")
+texture_filter = 5

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/patina/station_surface.gdshader" id="1_qourq"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="2_5ng8j"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/sw_rubber.res" id="3_604if"]
+
+[resource]
+resource_name = "blackened_steel"
+render_priority = 0
+shader = ExtResource("1_qourq")
+shader_parameter/noise_volume = ExtResource("2_5ng8j")
+shader_parameter/swatch_texture = ExtResource("3_604if")
+shader_parameter/dark_color = Vector3(0.033104762, 0.029556833, 0.02415763)
+shader_parameter/light_color = Vector3(0.088655606, 0.07818743, 0.06480328)
+shader_parameter/tone = Vector4(0.4, 1, 0.38, 0.99)
+shader_parameter/win_lo = Vector3(0.12, 0.12, 0.12)
+shader_parameter/win_hi = Vector3(0.88, 0.88, 0.88)
+shader_parameter/swatch_scale = Vector3(0.92, 0.92, 0.92)
+shader_parameter/swatch_mix = 0.12
+shader_parameter/metal = 0.52
+shader_parameter/rough = Vector2(0.38, 0.24)
+shader_parameter/relief = Vector3(1, 0.22, 6.72e-05)

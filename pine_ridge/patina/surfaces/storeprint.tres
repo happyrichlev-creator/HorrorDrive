@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/goods.res" id="1_ab32d"]
+
+[resource]
+resource_name = "storeprint"
+albedo_texture = ExtResource("1_ab32d")
+roughness = 0.38
+texture_filter = 5

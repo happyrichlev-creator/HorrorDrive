@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "frost"
+albedo_color = Color(0.8532224, 0.8580836, 0.8283503, 1)
+metallic = 0.15
+roughness = 0.282
+texture_filter = 5

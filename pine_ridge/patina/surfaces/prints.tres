@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/prints.res" id="1_fyac8"]
+
+[resource]
+resource_name = "prints"
+albedo_texture = ExtResource("1_fyac8")
+roughness = 0.55
+texture_filter = 5

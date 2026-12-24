@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/pr96_cloth.res" id="1_1ek28"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_rough_01_n.res" id="2_qaopb"]
+[ext_resource type="Texture2D" path="res://pine_ridge/patina/textures/white_plaster_rough_01_r47_50.res" id="3_pdlcw"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_1ek28")
+roughness_texture = ExtResource("3_pdlcw")
+normal_enabled = true
+normal_scale = 0.46
+normal_texture = ExtResource("2_qaopb")
+texture_filter = 5

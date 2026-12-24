@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "ink"
+albedo_color = Color(0.025840001, 0.025840001, 0.025840001, 1)
+roughness = 0.8
+texture_filter = 5

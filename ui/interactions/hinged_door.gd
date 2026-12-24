@@ -17,6 +17,7 @@ var is_open := false
 var swing_time := 0.55
 var sound_db := -8.0
 var sound_pitch := 1.0
+var can_be_blocked := true          ## Refuse to close on the player or the car.
 
 var _area: Interactable
 var _tween: Tween
@@ -63,6 +64,11 @@ func setup(p_hinge: Node3D, p_leaf: AABB, start_open: bool, other_angle: float, 
 	hinge.add_child(_sound)
 
 
+## Whether the player can work this door directly.
+func set_interactive(on: bool) -> void:
+	_area.enabled = on
+
+
 func _can_toggle() -> bool:
 	return _tween == null or not _tween.is_running()
 
@@ -70,7 +76,7 @@ func _can_toggle() -> bool:
 func toggle() -> void:
 	if not _can_toggle():
 		return
-	if is_open and _blocked_when_closed():
+	if can_be_blocked and is_open and _blocked_when_closed():
 		return
 	is_open = not is_open
 	_sound.stream = OPEN_SOUND if is_open else CLOSE_SOUND
