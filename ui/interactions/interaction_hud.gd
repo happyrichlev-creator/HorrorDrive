@@ -33,6 +33,9 @@ const FOOT_DELAY := 1.5      ## On foot this long before the hints appear.
 const FOOT_LEARN := 4.0      ## ...and they leave after this much walking,
 const FOOT_MAX := 14.0       ## or after this long in any case.
 var _foot_box: VBoxContainer
+var _side: HBoxContainer          ## A key that works without aiming at anything (restroom.gd).
+var _side_owner: Object
+var _side_action: StringName
 var _foot_keys: Array[Label] = []
 var _foot_tutorial := false
 var _foot_time := 0.0
@@ -118,6 +121,43 @@ func _build() -> void:
 	_foot_row([&"sprint"], "RUN")
 	_foot_row([&"interact"], "INTERACT")
 	_foot_row([&""], "PAUSE")   # ESC is fixed, not in the remappable list.
+
+
+## Shows "[KEY] TEXT" under the prompt for a key that needs no target; an empty text takes it away.
+func set_side_hint(who: Object, action: StringName, text: String) -> void:
+	if text.is_empty():
+		if who == _side_owner:
+			_side_owner = null
+		return
+	if _side == null:
+		_side = HBoxContainer.new()
+		_side.name = "SideHint"
+		_side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_side.alignment = BoxContainer.ALIGNMENT_CENTER
+		_side.add_theme_constant_override("separation", 10)
+		_side.anchor_right = 1.0
+		_side.anchor_top = 0.84
+		_side.anchor_bottom = 0.84
+		_side.offset_top = -14
+		_side.offset_bottom = 14
+		_side.modulate.a = 0.0
+		_side.add_child(_key.duplicate())
+		_side.add_child(_label.duplicate())
+		(_side.get_child(0) as Label).visible = true
+		(_side.get_child(1) as Label).add_theme_color_override("font_color", Color(0.87, 0.83, 0.74, 0.8))
+		_root.add_child(_side)
+	_side_owner = who
+	_side_action = action
+	(_side.get_child(1) as Label).text = text
+
+
+func _update_side_hint(delta: float) -> void:
+	if _side == null:
+		return
+	var on := _active and is_instance_valid(_side_owner)
+	if on:
+		(_side.get_child(0) as Label).text = KeyGlyphs.for_action(_side_action)
+	_side.modulate.a = move_toward(_side.modulate.a, 1.0 if on else 0.0, delta / 0.2)
 
 
 func _foot_row(actions: Array[StringName], text: String) -> void:
@@ -209,6 +249,7 @@ func _process(delta: float) -> void:
 		_dot_focus = f
 		_dot.queue_redraw()
 	_update_foot_hints(delta)
+	_update_side_hint(delta)
 	# Prompt text can change while looking at the same thing (open -> close door,
 	# refuelling) and the key can be rebound in Settings.
 	if target != null and _prompt_text(target) != _shown_text:
@@ -262,7 +303,7 @@ func _find_target() -> Interactable:
 		return null
 
 	# Blocked by a wall (or anything solid) in front of it?
-	var q_body := PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF & ~Interactable.LAYER, exclude)
+	var q_body := PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF & ~(Interactable.LAYER | PeeStream.DETAIL), exclude)
 	q_body.collide_with_areas = false
 	var hit_body := space.intersect_ray(q_body)
 	if not hit_body.is_empty():

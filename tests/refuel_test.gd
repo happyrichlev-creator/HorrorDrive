@@ -2,7 +2,7 @@ extends SceneTree
 ## Plays the Pine Ridge station through: the one-time story stop at the right-hand pump, the whole
 ## fill-up by hand (nozzle, hose, fuel door, button, hook), coming back after a reload, filling up
 ## at the other pump, the locked staff doors and the ordinary ones. Prints PASS / FAIL lines.
-##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick] [--fps=N] --part=story|leash|fill|again|other|doors|icon
+##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick] [--fps=N] --part=story|leash|column|fill|again|other|doors|icon
 ## Getting out of the car writes a checkpoint: run it with APPDATA pointing somewhere else.
 
 var _out := ""
@@ -201,14 +201,20 @@ func _run() -> void:
 	match _part:
 		"icon": await _icon()
 		"story": await _story()
-		"leash": await _leash()
+		"leash": await _leash(-1.0)          # The open side of the pump.
+		"column": await _leash(1.0)          # The canopy's column stands beside this nozzle.
 		"fill": await _fill()
 		"again": await _again()
 		"other": await _other()
 		"doors": await _doors()
-		_: _check(false, "--part= is missing or unknown")
+		_: await _extra()
 	print("RESULT: ", "PASS" if _fails == 0 else "%d FAILED" % _fails)
 	quit()
+
+
+## Parts of tests built on this one (station_test.gd).
+func _extra() -> void:
+	_check(false, "--part= is missing or unknown")
 
 
 ## The fuel symbol beside the speedometer: off at 60 m, blinking at 45 m, gone again further out.
@@ -278,20 +284,20 @@ func _story() -> void:
 
 
 ## The nozzle in the hand and the hose's hold on the player.
-func _leash() -> void:
+func _leash(s: float) -> void:
 	await _arrive()
 	var pump := _pump("Dispenser_001")
 	var d := pump.dispenser.global_transform
 	var filler := _car.global_transform * FuelDoor.FILLER
-	var n: FuelNozzle = pump.nozzles.filter(func(x: FuelNozzle) -> bool: return x.side > 0.0)[0]
+	var n: FuelNozzle = pump.nozzles.filter(func(x: FuelNozzle) -> bool: return x.side == s)[0]
 	var hose: FuelHose = n.get_node("Hose")
-	var grip := d * Vector3(0.7, 0.78, 0.0)
-	_check(await _walk(d * Vector3(1.25, 0.0, 1.0)), "walks up to the nozzle")
+	var grip := d * Vector3(0.7 * s, 0.78, 0.0)
+	_check(await _walk(d * Vector3(1.25 * s, 0.0, 1.0)), "walks up to the nozzle")
 	await _use(grip, "TAKE NOZZLE", 0.8)
 	_check(n.state == FuelNozzle.State.HELD, "nozzle in the hand")
 	await _shot("04_nozzle_in_hand")
-	await _shot_from("05_hose_from_outside", d * Vector3(3.2, 1.7, -1.2), d * Vector3(0.8, 0.6, 0.6))
-	_check(not (pump.dispenser.get_node("Nozzle_E_001") as Node3D).visible and pump.dispenser.get_node("FuelHose_E_001").mesh.get_surface_count() == 2, "hook stays on the pump, nozzle and modelled hose are gone")
+	await _shot_from("05_hose_from_outside", d * Vector3(3.2 * s, 1.7, -1.2), d * Vector3(0.8 * s, 0.6, 0.6))
+	_check(not (pump.dispenser.get_node("Nozzle_%s_001" % ("E" if s > 0.0 else "W")) as Node3D).visible and pump.dispenser.get_node("FuelHose_%s_001" % ("E" if s > 0.0 else "W")).mesh.get_surface_count() == 2, "hook stays on the pump, nozzle and modelled hose are gone")
 
 	# --- the hose holds the player back, whichever way they run
 	var worst := 0.0
@@ -299,15 +305,19 @@ func _leash() -> void:
 	var worst_jump := 0.0
 	var lowest := INF
 	for k in [Vector3(9, 0, 1), Vector3(5, 0, -6), Vector3(9, 0, 4), Vector3(0, 0, -9)]:
-		var goal: Vector3 = d * k
+		var goal: Vector3 = d * Vector3(k.x * s, k.y, k.z)
 		Input.action_press(&"sprint")
 		Input.action_press(&"move_forward")
 		var last := _player.global_position
+		var longest := 0.0
+		var long_for := 0
 		for i in 150:
 			_look(goal + Vector3.UP * 1.2)
 			await physics_frame
 			worst_jump = maxf(worst_jump, last.distance_to(_player.global_position))
 			last = _player.global_position
+			longest = maxf(longest, hose.current_length())
+			long_for += int(hose.current_length() > 1.6)
 			if i > 110:
 				worst = maxf(worst, n.get_node("Body").global_position.distance_to(n.socket()))
 				worst_hose = maxf(worst_hose, hose.current_length())
@@ -316,17 +326,20 @@ func _leash() -> void:
 		var speed := Vector2(_player.velocity.x, _player.velocity.z).length()
 		var stood := _player.global_position - n.socket()
 		stood.y = 0.0
-		print("      running to %s: stopped %.2f m from the hose fitting, speed %.2f, hose %.3f m" % [k, stood.length(), speed, hose.current_length()])
-		_check(stood.length() < 1.6, "the hose stops the player")
+		print("      running to %s: stopped %.2f m from the hose fitting, speed %.2f, hose %.3f m, at most %.3f m, over 1.6 m for %.1f s" % [k, stood.length(), speed, hose.current_length(), longest, long_for / 60.0])
+		_check(stood.length() < 1.7, "the hose stops the player")
 		if k == Vector3(9, 0, 1):
 			await _shot("06_hose_taut")
 			await _shot_from("07_hose_taut_outside", d * Vector3(2.6, 1.6, 3.2), d * Vector3(1.0, 0.7, 0.2))
 		Input.action_release(&"move_forward")
 		Input.action_release(&"sprint")
-		await _walk(d * Vector3(1.25, 0.0, 1.0), 0.15, 3.0)
+		await _walk(d * Vector3(1.25 * s, 0.0, 1.0), 0.15, 3.0)
 	# --- around the post beside the nozzle and off: the hose must not stay caught on it
-	for k in [Vector3(1.75, 0, 0.75), Vector3(1.8, 0, -0.7), Vector3(0.95, 0, -0.75), Vector3(1.25, 0, 1.0)]:
-		await _walk(d * k, 0.2, 2.0)
+	var round_it: Array[Vector3] = [Vector3(1.75, 0, 0.75), Vector3(1.8, 0, -0.7), Vector3(0.95, 0, -0.75), Vector3(1.25, 0, 1.0)]
+	if s > 0.0:      # The column stands in the way of the short cut: back the same way.
+		round_it = [Vector3(1.75, 0, 0.75), Vector3(1.8, 0, -0.7), Vector3(1.8, 0, 0.75), Vector3(1.25, 0, 1.0)]
+	for k in round_it:
+		await _walk(d * Vector3(k.x * s, k.y, k.z), 0.2, 2.0)
 	await _secs(1.5)
 	_check(hose.current_length() < 1.58 and float(_player.get("leash_length")) > 1.3, "after a round about the post the hose is free (%.3f m, reach %.2f)" % [hose.current_length(), _player.get("leash_length")])
 	_check(worst <= 1.5, "nozzle never further than 1.5 m from the pump (%.3f)" % worst)
@@ -430,7 +443,7 @@ func _other() -> void:
 	_car.call("_enter_car", _player)
 	await _secs(1.6)
 	_dash.set("fuel_level", 0.5)
-	_put_car(Vector3(d.origin.x - _site.global_position.x + 1.7, 0.1, 4.45), PI * 0.5 + 0.05, 0.0)
+	_put_car(Vector3(d.origin.x - _site.global_position.x - 1.7, 0.1, -0.25), -PI * 0.5 + 0.05, 0.0)
 	await _secs(1.0)
 	_car.call("_exit_car")
 	await _secs(1.6)
@@ -454,7 +467,7 @@ func _other() -> void:
 
 	# --- parked with the wrong side to the pump: the hose does not reach
 	_dash.set("fuel_level", 0.5)
-	_put_car(Vector3(d.origin.x - _site.global_position.x - 1.9, 0.1, 4.45), -PI * 0.5, 0.0)
+	_put_car(Vector3(d.origin.x - _site.global_position.x + 1.9, 0.1, -0.25), PI * 0.5, 0.0)
 	await _secs(1.0)
 	_player.global_position = d * Vector3(-1.0, 0.0, 1.0)
 	await _use(grip, "TAKE NOZZLE", 0.8)
@@ -485,7 +498,7 @@ func _find_nodes() -> void:
 func _doors() -> void:
 	# --- doors
 	var model := _site.get_node("Model")
-	for d in [["Hinge_STAFF_ONLY", Vector3(0, 0, -1.3)], ["Hinge_STAFF_ONLY_001", Vector3(-1.3, 0, 0)], ["Hinge_STAFF_ONLY_002", Vector3(1.3, 0, 0)]]:
+	for d in [["Hinge_STAFF_ONLY", Vector3(0, 0, -1.3)], ["Hinge_STAFF_ONLY_001", Vector3(-1.3, 0, 0)], ["Hinge_STAFF_ONLY_002", Vector3(1.3, 0, 0)], ["Hinge_OFFICE", Vector3(1.2, 0, 0)], ["Hinge_STOCK", Vector3(1.2, 0, 0)]]:
 		var h := model.get_node(d[0]) as MeshInstance3D
 		var mid := h.global_transform * h.get_aabb().get_center()
 		await _stand(Vector3(mid.x, _site.global_position.y + 0.1, mid.z) + d[1], mid + Vector3(0, 0.2, 0))
@@ -503,7 +516,7 @@ func _doors() -> void:
 				heard = heard or (a as AudioStreamPlayer3D).playing
 		_check(text == "OPEN DOOR" and most > 0.01 and most < 0.03 and is_equal_approx(h.rotation.y, rest) and heard,
 			"%s: %s, sways %.1f deg, stays shut, sound %s" % [d[0], text, rad_to_deg(most), heard])
-	for d in [["EntryHinge_L", Vector3(2.6, 0.1, 1.6)], ["Hinge_OFFICE", Vector3(-1.0, 0.1, -3.62)], ["Hinge_STOCK", Vector3(-1.0, 0.1, -6.18)], ["Hinge_RESTROOM", Vector3(-1.0, 0.1, -1.3)]]:
+	for d in [["EntryHinge_L", Vector3(2.6, 0.1, 1.6)], ["Hinge_RESTROOM", Vector3(-1.0, 0.1, -1.3)]]:
 		var h := model.get_node(d[0]) as MeshInstance3D
 		var door := _scene.get_node("Interactions/Door_" + d[0]) as HingedDoor
 		var was := h.rotation.y

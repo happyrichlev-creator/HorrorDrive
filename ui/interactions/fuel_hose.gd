@@ -15,6 +15,8 @@ const STIFF := 0.35                ## Resistance to sharp kinks.
 const FITTING := 0.45              ## How firmly the fittings hold the hose's direction.
 const STILL := 0.0004              ## Slower than this (m per tick) counts as lying still.
 const SLIPS_AFTER := 0.6           ## Caught around a post and stretched this long (s), it slides off over the top.
+const SLIPS_CLEAR := 0.12          ## The same with nothing between the two fittings: it only has to come round a corner.
+const SLIP_TIME := 0.45            ## At least this long.
 const FREE_ENDS := 2               ## Points next to either end that ignore obstacles (they sit in the fittings).
 
 var length := 1.5
@@ -28,6 +30,7 @@ var _solved_end := Vector3.ZERO
 var _rest := 0
 var _dirty := false
 var _tight := 0.0                  # Seconds the hose has been overstretched, caught on something.
+var _slip_left := 0.0
 var _slipping := false             # Sliding off whatever it was caught on; only the ground counts meanwhile.
 
 
@@ -87,6 +90,21 @@ func current_length() -> float:
 	return sum
 
 
+## Nothing solid on the straight line between the two fittings.
+func is_way_clear() -> bool:
+	var way := _end.origin - _start.origin
+	var ray := PhysicsRayQueryParameters3D.create(_start.origin + way * 0.12, _end.origin - way * 0.05, 0xFFFFFFFF, exclude)
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+
+## Lets go of whatever it is caught on.
+func slip_off() -> void:
+	_slipping = true
+	_slip_left = SLIP_TIME
+	_tight = 0.0
+	_wake()
+
+
 func points() -> PackedVector3Array:
 	return _p
 
@@ -107,9 +125,10 @@ func _physics_process(delta: float) -> void:
 	_solve(true)
 	var over := current_length() / length - 1.0
 	_tight = _tight + delta if over > 0.035 else 0.0
-	if _tight > SLIPS_AFTER:
-		_slipping = true
-	elif over < 0.015:
+	_slip_left -= delta
+	if _tight > SLIPS_AFTER or (_tight > SLIPS_CLEAR and is_way_clear()):
+		slip_off()
+	elif over < 0.015 and _slip_left <= 0.0:
 		_slipping = false
 	var fastest := 0.0
 	for i in range(1, POINTS - 1):

@@ -31,6 +31,7 @@ var _goal := Callable()                                # -> Transform3D, world s
 var _from := Transform3D()
 var _k := 1.0
 var _swing := Basis()
+var _short_for := 0.0                                  # Seconds the reach has been cut like that.
 var _reach := HOSE_LENGTH                              # Less while the hose is caught around a post.
 
 
@@ -229,6 +230,11 @@ func _physics_process(delta: float) -> void:
 	elif over < 0.02:
 		_reach = minf(_reach + 0.5 * delta, HOSE_LENGTH)
 	_holder.set("leash_length", _reach)
+	# Wound round a post with the way back free: it comes loose instead of keeping the player short.
+	_short_for = _short_for + delta if _reach < HOSE_LENGTH * 0.92 else 0.0
+	if _short_for > 0.8 and _hose.is_way_clear():
+		_short_for = 0.0
+		_hose.slip_off()
 
 
 func click(pitch: float) -> void:

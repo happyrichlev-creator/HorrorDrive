@@ -49,7 +49,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	_save.story[DONE] = true
 	_save.story[PENDING] = true
-	await car.call("stop_at_pump", marks(), pump.dispenser.global_transform * Vector3(0.67, 0.8, 0.0))
+	await car.call("stop_at_pump", marks(), pump.dispenser.global_transform * Vector3(0.1, 0.9, 0.2))
 	if not bool(car.get("fuel_locked")):
 		_save.story.erase(PENDING)      # There was no room to get out.
 

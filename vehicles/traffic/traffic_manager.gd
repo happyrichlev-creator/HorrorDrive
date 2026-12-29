@@ -52,6 +52,10 @@ extends Node
 ## Physics ticks between AI updates outside full_rate_radius.
 @export_range(1, 10) var far_think_interval: int = 3
 @export_range(1, 20) var max_spawns_per_frame: int = 2
+## Lanes that end inside the map: a car held up on their last stretch is taken away after a while.
+@export var dead_end_lanes: PackedStringArray = PackedStringArray(["Highway_fwd"])
+@export var dead_end_stretch: float = 190.0
+@export var dead_end_time: float = 5.0
 ## Idle pooled cars kept for reuse.
 @export var pool_keep: int = 6
 
@@ -95,7 +99,7 @@ func _process(delta: float) -> void:
 		return
 	if enable_camera_doppler and _camera.doppler_tracking == Camera3D.DOPPLER_TRACKING_DISABLED:
 		_camera.doppler_tracking = Camera3D.DOPPLER_TRACKING_PHYSICS_STEP
-	_update_cars()
+	_update_cars(delta)
 	_spawn_cars()
 	_update_bus(delta)
 
@@ -251,7 +255,7 @@ func _collect_stops() -> void:
 
 # ---------------------------------------------------------------- LOD / despawn
 
-func _update_cars() -> void:
+func _update_cars(delta: float) -> void:
 	var cam: Vector3 = _camera.global_position
 	for car in active_cars.duplicate():
 		if not is_instance_valid(car):
@@ -261,7 +265,10 @@ func _update_cars() -> void:
 		if d > despawn_radius:
 			recycle(car)
 			continue
-		if car.reached_end and (d > 180.0 or not _camera.is_position_in_frustum(car.global_position)):
+		if car.reached_end and not car.wrecked:   # The road ends here: gone, seen or not.
+			recycle(car)
+			continue
+		if _held_up_at_end(car, delta):
 			recycle(car)
 			continue
 		var hys: float = 1.1 if car.mode == TrafficAI.Mode.PHYSICS else 1.0
@@ -270,6 +277,16 @@ func _update_cars() -> void:
 		car.set_audible(d < hearing_radius)
 		car.set_detail(d < detail_radius)
 		car.set_shadows(d < shadow_radius)
+
+
+## Standing or crawling for dead_end_time seconds near the end of a road that leads nowhere.
+func _held_up_at_end(car: TrafficAI, delta: float) -> bool:
+	if car.wrecked or car.lane == null or not dead_end_lanes.has(String(car.lane.name)) \
+			or car.lane_offset < car.lane.length - dead_end_stretch or car.forward_speed() > 1.5:
+		car.held_up = 0.0
+		return false
+	car.held_up += delta
+	return car.held_up >= dead_end_time
 
 
 ## Returns a car to the pool (also used by TrafficAI when it can't be reset).

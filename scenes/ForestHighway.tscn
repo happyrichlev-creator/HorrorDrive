@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://bjv1geqwngoqi"]
 
+[ext_resource type="PackedScene" path="res://pine_ridge/open_apron/Yard.tscn" id="OA_yard"]
+[ext_resource type="Script" path="res://pine_ridge/canopy_lamps.gd" id="PR_lamps"]
 [ext_resource type="PackedScene" path="res://pine_ridge/open_apron/Links.tscn" id="OA_links"]
 [ext_resource type="Shader" uid="uid://d3e5d6ntk4r6b" path="res://shaders/sky_hdri.gdshader" id="1_8knxm"]
 [ext_resource type="Texture2D" uid="uid://0i5qw7kyrg6s" path="res://textures/sky/kloofendal_48d_partly_cloudy_puresky_4k.hdr" id="2_eao7g"]
@@ -2837,26 +2839,6 @@ distance_fade_begin = 42.0
 distance_fade_length = 18.0
 omni_range = 2.25
 
-[node name="ShopLight9" type="OmniLight3D" parent="PineRidge/Practicals" unique_id=1493125944]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 3.92, 6.4)
-light_color = Color(1, 0.93, 0.78, 1)
-light_energy = 1.25
-light_bake_mode = 1
-distance_fade_enabled = true
-distance_fade_begin = 85.0
-distance_fade_length = 18.0
-omni_range = 5.65
-
-[node name="ShopLight10" type="OmniLight3D" parent="PineRidge/Practicals" unique_id=1513686822]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87, 3.92, 6.4)
-light_color = Color(1, 0.93, 0.78, 1)
-light_energy = 1.25
-light_bake_mode = 1
-distance_fade_enabled = true
-distance_fade_begin = 85.0
-distance_fade_length = 18.0
-omni_range = 5.65
-
 [node name="Cooler0" type="OmniLight3D" parent="PineRidge/Practicals" unique_id=305056356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.21, -6.956)
 light_color = Color(0.78, 0.895, 1, 1)
@@ -2901,6 +2883,12 @@ distance_fade_enabled = true
 distance_fade_begin = 42.0
 distance_fade_length = 18.0
 omni_range = 1.14
+
+[node name="Yard" parent="PineRidge" instance=ExtResource("OA_yard")]
+
+[node name="CanopyLamps" type="Node3D" parent="PineRidge"]
+position = Vector3(-2.62, 0.035, -4.3)
+script = ExtResource("PR_lamps")
 
 [node name="Approaches" type="StaticBody3D" parent="PineRidge" unique_id=1317142852]
 

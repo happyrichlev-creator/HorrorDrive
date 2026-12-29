@@ -69,6 +69,10 @@ func set_interactive(on: bool) -> void:
 	_area.enabled = on
 
 
+func is_moving() -> bool:
+	return not _can_toggle()
+
+
 func _can_toggle() -> bool:
 	return _tween == null or not _tween.is_running()
 

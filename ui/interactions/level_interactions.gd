@@ -4,15 +4,18 @@ extends RefCounted
 ## so the scene files stay untouched:
 ##   - Pine Ridge doors (hinge meshes + "Door..." blockers in PineRidge/Solids);
 ##     the staff-only doors are locked
-##   - the chiller glass doors
+##   - the chiller glass doors, the lids of the bins, the restroom's taps, toilet and pee key
 ##   - the two fuel dispensers with their nozzles and buttons, the car's fuel door,
 ##     and the one-time story stop at the right-hand pump
 ##   - the drivable car (ENTER VEHICLE; the car's own controller does the entering)
 ## Objects placed in a scene as Interactable nodes need nothing from here.
 
 const DOOR_HINGES := [
-	"EntryHinge_L", "EntryHinge_R", "Hinge_OFFICE", "Hinge_RESTROOM", "Hinge_STOCK",
+	"EntryHinge_L", "EntryHinge_R", "Hinge_RESTROOM",
 ]
+## Modelled standing open, but nobody gets in there: shut and locked when the level starts.
+const SHUT_HINGES := ["Hinge_OFFICE", "Hinge_STOCK"]
+const BIN_SOUND := preload("res://ui/audio/restroom/lid_metal.res")
 const LOCKED_HINGES := ["Hinge_STAFF_ONLY", "Hinge_STAFF_ONLY_001", "Hinge_STAFF_ONLY_002"]
 
 
@@ -78,6 +81,33 @@ static func _setup_pine_ridge(site: Node3D, holder: Node, car: Node3D) -> void:
 		holder.add_child(door)
 		door.setup(hinge, leaf, true, closed, blocker)
 
+	for hinge_name in SHUT_HINGES:
+		var hinge := model.get_node_or_null(hinge_name) as MeshInstance3D
+		if hinge == null:
+			continue
+		var leaf := hinge.get_aabb()
+		var blocker := _nearest_shape(door_shapes, hinge.global_transform * leaf.get_center())
+		hinge.rotation.y = _free_quarter_turn(hinge, leaf, solids, door_shapes)
+		if blocker and blocker.shape is BoxShape3D:
+			var was := (blocker.shape as BoxShape3D).size
+			var box := BoxShape3D.new()
+			box.size = Vector3(leaf.size.x, leaf.size.y, minf(was.x, was.z))
+			blocker.shape = box
+			var t := hinge.global_transform.orthonormalized()
+			blocker.global_transform = Transform3D(t.basis, t * leaf.get_center())
+		var door := LockedDoor.new()
+		door.name = "Door_" + hinge_name
+		holder.add_child(door)
+		door.setup(hinge, leaf)
+
+	_setup_bins(model, holder)
+	var restroom_door := holder.get_node_or_null("Door_Hinge_RESTROOM") as HingedDoor
+	if restroom_door and model.has_node("Toilet/Lid") and model.has_node("Basin/HotLever"):
+		var room := Restroom.new()
+		room.name = "Restroom"
+		holder.add_child(room)
+		room.setup(model, solids, restroom_door, site.get_parent().get_node_or_null("Player") as CharacterBody3D)
+
 	for hinge_name in LOCKED_HINGES:
 		var hinge := model.get_node_or_null(hinge_name) as MeshInstance3D
 		if hinge == null:
@@ -116,6 +146,26 @@ static func _setup_pine_ridge(site: Node3D, holder: Node, car: Node3D) -> void:
 				stop.name = "FuelStop"
 				stop.setup(site, pump, car)
 				holder.add_child(stop)
+
+
+## The two lids of the dumpster (hinged on the shop's side) and the hood of the bin by the entrance.
+static func _setup_bins(model: Node, holder: Node) -> void:
+	for b in [
+		["Dumpster", "LidA", Vector3.BACK, -84.0, AABB(Vector3(-0.68, 0.15, -1.09), Vector3(1.36, 1.35, 1.085)), 0.85, -3.0, 1.0],
+		["Dumpster", "LidB", Vector3.BACK, -84.0, AABB(Vector3(-0.68, 0.15, 0.005), Vector3(1.36, 1.35, 1.085)), 0.85, -3.0, 0.96],
+		["Refuse", "Hood", Vector3.RIGHT, -62.0, AABB(Vector3(-0.29, 0.1, -0.3), Vector3(0.58, 0.96, 0.6)), 0.5, -9.0, 1.7],
+	]:
+		var bin := model.get_node_or_null(b[0]) as Node3D
+		var part := bin.get_node_or_null(b[1]) as Node3D if bin else null
+		if part == null:
+			continue
+		var lid := TurningPart.new()
+		lid.name = "%s_%s" % [b[0], b[1]]
+		holder.add_child(lid)
+		lid.setup(part, b[2], b[3], bin, b[4], 2.6)
+		lid.set_texts("OPEN LID", "CLOSE LID")
+		lid.set_sounds(null, BIN_SOUND, b[6], b[7])
+		lid.swing_time = b[5]
 
 
 static func _child_starting(n: Node, prefix: String) -> Node:

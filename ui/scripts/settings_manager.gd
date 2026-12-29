@@ -17,6 +17,7 @@ const ACTIONS := [
 	["move_right", "Move Right", "foot", KEY_D],
 	["sprint", "Run", "foot", KEY_SHIFT],
 	["interact", "Interact / Enter / Exit Vehicle", "both", KEY_E],
+	["pee", "Use the Toilet", "foot", KEY_P],
 	["car_accelerate", "Accelerate", "car", KEY_W],
 	["car_brake", "Brake / Reverse", "car", KEY_S],
 	["car_steer_left", "Steer Left", "car", KEY_A],

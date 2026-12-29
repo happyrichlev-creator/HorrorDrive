@@ -68,6 +68,7 @@ var braking: float = 0.0    ## 0..1, for audio.
 var engine_rpm: float = 800.0
 var gear: int = 1
 var reached_end: bool = false
+var held_up: float = 0.0    ## Seconds it has stood near the end of the road (TrafficManager).
 ## Hit by the player in a fatal crash: the AI is off, the car stays where it stops.
 var wrecked: bool = false
 ## Set by TrafficManager each tick: gap (m) to the car ahead in this lane and its speed.
@@ -211,6 +212,7 @@ func place(on_lane: TrafficLane, offset: float, speed: float, as_ghost: bool) ->
 		lane.cars.append(self)
 	lane_offset = clampf(offset, 0.0, lane.length)
 	reached_end = false
+	held_up = 0.0
 	_stuck_timer = 0.0
 	_flip_timer = 0.0
 	_off_lane_timer = 0.0
