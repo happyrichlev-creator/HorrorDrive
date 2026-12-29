@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://pine_ridge/open_apron/apron.gdshader" id="1_6sk17"]
+[ext_resource type="Texture2D" path="res://pine_ridge/open_apron/fractures.res" id="2_6tkyy"]
+[ext_resource type="ImageTexture3D" path="res://pine_ridge/patina/textures/noise_volume.res" id="3_4pvtl"]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_Asphalt_BaseColor.png" id="stones"]
+[ext_resource type="Texture2D" path="res://textures/terrain/Gravel_albedo_height.png" id="gravel"]
+
+[ext_resource type="Texture2D" path="res://textures/terrain/Gravel_normal_rough.png" id="gravel_nr"]
+
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_BaseColor.png" id="trim"]
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_Normal.png" id="trim_nr"]
+[ext_resource type="Texture2D" path="res://assets/norwood_road_kit/textures/T_RoadTrim_ORM.png" id="orm"]
+[resource]
+resource_name = "apron"
+render_priority = 0
+shader = ExtResource("1_6sk17")
+shader_parameter/noise_volume = ExtResource("3_4pvtl")
+shader_parameter/apron_texture = ExtResource("2_6tkyy")
+shader_parameter/origin = Vector3(413, 20.66, -999.2)
+shader_parameter/asphalt_stone = ExtResource("stones")
+shader_parameter/lake_gravel = ExtResource("gravel")
+shader_parameter/gravel_normal = ExtResource("gravel_nr")
+shader_parameter/trim = ExtResource("trim")
+shader_parameter/trim_nr = ExtResource("trim_nr")
+shader_parameter/road_orm = ExtResource("orm")
