@@ -23,6 +23,13 @@ var _head_base_y: float = 0.0
 var stunned := false      ## Knocked down by a car: no walking, no looking around.
 var _fall_tween: Tween
 
+## Holding something on a hose or a cord (fuel_nozzle.gd): the hand gets no further than
+## leash_length from leash_from. 0 = nothing in the hand.
+const LEASH_PULL := 3.0            ## How fast a turn that overstretches it pulls the player back, m/s.
+var leash_length := 0.0
+var leash_from := Vector3.ZERO     ## World space.
+var leash_hand := Vector3.ZERO     ## The hand, camera space.
+
 
 func _ready() -> void:
 	camera.fov = fov
@@ -67,12 +74,45 @@ func _physics_process(delta: float) -> void:
 	var speed := run_speed if running else walk_speed
 	var direction := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
 
-	var target := direction * speed
+	var target := _held_back(direction * speed)
 	velocity.x = lerpf(velocity.x, target.x, acceleration * delta)
 	velocity.z = lerpf(velocity.z, target.z, acceleration * delta)
 
 	move_and_slide()
+	_pull_back(delta)
 	_update_head_bob(delta, running)
+
+
+## From the leash's origin to the hand, on the flat, and how far that may be.
+func _leash_reach() -> Vector3:
+	return camera.global_transform * leash_hand - leash_from
+
+
+func _leash_limit(reach: Vector3) -> float:
+	return sqrt(maxf(leash_length * leash_length - reach.y * reach.y, 0.01))
+
+
+## Steps away from the pump get shorter as the hose runs out, until there are none.
+func _held_back(wish: Vector3) -> Vector3:
+	if leash_length <= 0.0:
+		return wish
+	var reach := _leash_reach()
+	var flat := Vector3(reach.x, 0.0, reach.z)
+	var away := flat.normalized()
+	var out := wish.dot(away)
+	if out <= 0.0:
+		return wish
+	return wish - away * out * smoothstep(0.75, 0.98, flat.length() / _leash_limit(reach))
+
+
+func _pull_back(delta: float) -> void:
+	if leash_length <= 0.0:
+		return
+	var reach := _leash_reach()
+	var flat := Vector3(reach.x, 0.0, reach.z)
+	var over := flat.length() - _leash_limit(reach)
+	if over > 0.0:
+		move_and_collide(-flat.normalized() * minf(over, LEASH_PULL * delta))
 
 
 ## A slow car hit the player: pushed aside, falls on the side, lies, gets up. Returns the tween.

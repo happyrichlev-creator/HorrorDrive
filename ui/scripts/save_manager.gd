@@ -10,6 +10,10 @@ const DEFAULT_LEVEL := "res://scenes/ForestHighway.tscn"
 
 signal saved(checkpoint_name: String)
 
+## What has already happened in this playthrough (key -> value), e.g. FuelStop.DONE.
+## Saved with the checkpoint and restored with it; a new game starts empty.
+var story := {}
+
 
 func has_valid_save() -> bool:
 	var cfg := _read()
@@ -51,6 +55,7 @@ func save_checkpoint(level_root: Node, checkpoint_name := "start") -> void:
 		var dash := car.get_node_or_null("DashboardController")
 		if dash and "fuel_level" in dash:
 			cfg.set_value("car", "fuel", float(dash.get("fuel_level")))
+	cfg.set_value("story", "flags", story)
 	if cfg.save(SAVE_PATH) == OK:
 		saved.emit(checkpoint_name)
 		if checkpoint_name != "start":
@@ -102,6 +107,7 @@ func delete_save() -> void:
 
 func start_new_game() -> void:
 	delete_save()
+	story = {}
 	SceneTransition.scene_ready.connect(_on_new_game_ready, CONNECT_ONE_SHOT)
 	SceneTransition.change_scene(DEFAULT_LEVEL)
 
@@ -126,6 +132,7 @@ func restart_checkpoint() -> void:
 	if has_valid_save():
 		continue_game()
 		return
+	story = {}
 	var scene := get_tree().current_scene
 	var path := scene.scene_file_path if scene else DEFAULT_LEVEL
 	SceneTransition.change_scene(path if not path.is_empty() else DEFAULT_LEVEL)
@@ -133,6 +140,8 @@ func restart_checkpoint() -> void:
 
 ## Runs on the fresh instance before it enters the tree.
 func _apply_save(scene: Node, cfg: ConfigFile) -> void:
+	var flags: Variant = cfg.get_value("story", "flags", {})   # Older saves have none.
+	story = (flags as Dictionary).duplicate() if flags is Dictionary else {}
 	var player := scene.get_node_or_null("Player") as Node3D
 	if player:
 		player.transform = cfg.get_value("player", "transform")

@@ -5,8 +5,8 @@ extends RefCounted
 ##   - Pine Ridge doors (hinge meshes + "Door..." blockers in PineRidge/Solids);
 ##     the staff-only doors are locked
 ##   - the chiller glass doors
-##   - the two fuel dispensers, the lanes beside them that park the car, and the
-##     car's fuel door (fills the car's real fuel level)
+##   - the two fuel dispensers with their nozzles and buttons, the car's fuel door,
+##     and the one-time story stop at the right-hand pump
 ##   - the drivable car (ENTER VEHICLE; the car's own controller does the entering)
 ## Objects placed in a scene as Interactable nodes need nothing from here.
 
@@ -14,10 +14,6 @@ const DOOR_HINGES := [
 	"EntryHinge_L", "EntryHinge_R", "Hinge_OFFICE", "Hinge_RESTROOM", "Hinge_STOCK",
 ]
 const LOCKED_HINGES := ["Hinge_STAFF_ONLY", "Hinge_STAFF_ONLY_001", "Hinge_STAFF_ONLY_002"]
-## The lanes either side of the pump islands, from the pump across the island (site
-## space), and how far along them the car may stop before the kerb.
-const FUEL_LANES := [-2.25, 2.25]
-const FUEL_LANE_LIMIT := Vector2(-6.0, 12.0)
 
 
 static func setup(scene: Node) -> void:
@@ -115,12 +111,11 @@ static func _setup_pine_ridge(site: Node3D, holder: Node, car: Node3D) -> void:
 			if fuel_door == null:
 				continue
 			fuel_door.pumps.append(pump)
-			for offset in FUEL_LANES:
-				var bay := FuelBay.new()
-				bay.name = "FuelBay_%s_%s" % [c.name, "N" if offset < 0.0 else "S"]
-				var p: Vector3 = (c as Node3D).position
-				bay.setup(site, pump, car, Vector3(p.x, 0.0, p.z + offset), FUEL_LANE_LIMIT)
-				site.add_child(bay)
+			if c.name == FuelStop.PUMP:
+				var stop := FuelStop.new()
+				stop.name = "FuelStop"
+				stop.setup(site, pump, car)
+				holder.add_child(stop)
 
 
 static func _child_starting(n: Node, prefix: String) -> Node:

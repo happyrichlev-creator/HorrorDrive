@@ -1,12 +1,14 @@
 extends SceneTree
-## Plays the Pine Ridge station through: parks at a pump, fills up from the fuel door, tries the
-## locked staff doors and the ordinary ones. Prints PASS / FAIL lines.
-##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick] [--part=fill|rest|icon]
+## Plays the Pine Ridge station through: the one-time story stop at the right-hand pump, the whole
+## fill-up by hand (nozzle, hose, fuel door, button, hook), coming back after a reload, filling up
+## at the other pump, the locked staff doors and the ordinary ones. Prints PASS / FAIL lines.
+##   godot --path <project> --audio-driver Dummy -s res://tests/refuel_test.gd -- [--out=<folder>] [--quick] [--fps=N] --part=story|leash|fill|again|other|doors|icon
 ## Getting out of the car writes a checkpoint: run it with APPDATA pointing somewhere else.
 
 var _out := ""
 var _quick := false
-var _part := ""            ## "fill": one whole refuel; "rest": other lanes and the doors; "icon": the fuel symbol; empty: all.
+var _part := ""            ## Which part to run; each starts from a fresh level, so they can run side by side.
+var _fps := 0
 var _fails := 0
 var _scene: Node
 var _site: Node3D
@@ -24,6 +26,8 @@ func _initialize() -> void:
 			DirAccess.make_dir_recursive_absolute(_out)
 		elif a.begins_with("--part="):
 			_part = a.get_slice("=", 1)
+		elif a.begins_with("--fps="):     # A slow machine: the frame rate is held down to this.
+			_fps = int(a.get_slice("=", 1))
 		elif a == "--quick":
 			_quick = true
 	_run.call_deferred()
@@ -95,68 +99,87 @@ func _prompt() -> String:
 	return t.prompt_text() if t else "-"
 
 
-func _drive_in(at: Vector3, yaw: float, fuel: float, speed: float) -> void:
-	if not bool(_car.get("driving")):
-		_car.call("_enter_car", _player)
-		await _secs(1.6)
-	# Out of every lane first, so none of them still counts the car as inside.
-	_car.global_transform = Transform3D(Basis(Vector3.UP, 0.0), _site.global_position + Vector3(-9.0, 0.05, 11.5))
-	_car.linear_velocity = Vector3.ZERO
-	for i in 6:
-		await physics_frame
-	_dash.set("fuel_level", fuel)
+func _pump(name: String) -> FuelPump:
+	for p in _door.pumps:
+		if p.dispenser.name == name:
+			return p
+	return null
+
+
+func _put_car(at: Vector3, yaw: float, speed: float) -> void:
 	_car.global_transform = Transform3D(Basis(Vector3.UP, yaw), _site.global_position + at)
-	_car.set("ignition_on", true)
 	_car.linear_velocity = _car.global_basis.z * speed
 	_car.angular_velocity = Vector3.ZERO
 
 
-## Drives into a lane and checks that the car ends up on the marks with the driver outside.
-func _park_case(name: String, at: Vector3, yaw: float, speed: float, want: Vector3) -> void:
-	await _drive_in(at, yaw, 0.35, speed)
-	Input.action_press(&"car_accelerate")
-	var t := 0.0
-	while not bool(_car.get("_parking")) and t < 6.0:
-		await physics_frame
-		t += 1.0 / 60.0
-	var took_over := bool(_car.get("_parking"))
-	_check(took_over, "%s: the lane takes the car over (at %s)" % [name, (_car.global_position - _site.global_position).snapped(Vector3.ONE * 0.1)])
-	var last := _car.global_position
-	var jump := 0.0
-	var rolled := 0.0
-	var turned := 0.0
-	var spin: float = _car.get("_wheels")[2].spin
-	t = 0.0
-	while (bool(_car.get("_parking")) or bool(_car.get("_busy"))) and t < 16.0:
-		await physics_frame
-		t += 1.0 / 60.0
-		jump = maxf(jump, _car.global_position.distance_to(last))
-		if _car.freeze:
-			rolled += _car.global_position.distance_to(last)
-			turned += absf(float(_car.get("_wheels")[2].spin) - spin) * 0.303
-		spin = _car.get("_wheels")[2].spin
-		last = _car.global_position
-	Input.action_release(&"car_accelerate")
-	var off := _car.global_position - _site.global_position - want
-	_check(off.length() < 0.06, "%s: on the marks, off by %.3f m, %.1f s, largest step %.2f m" % [name, off.length(), t, jump])
-	_check(absf(_car.global_basis.z.x) > 0.999, "%s: parallel to the island (%.4f)" % [name, _car.global_basis.z.x])
-	_check(not bool(_car.get("driving")) and not bool(_car.get("ignition_on")), "%s: driver out, ignition off" % name)
-	_check(bool(_car.get("fuel_locked")), "%s: car locked" % name)
-	print("      glided %.2f m, wheels rolled %.2f m" % [rolled, turned])
-	var here := _player.global_position
+## Drives onto the forecourt from the road; returns whether the story took the car.
+func _drive_on(seconds: float) -> bool:
+	_put_car(Vector3(6.0, 0.3, 20.0), PI, 0.0)
 	await _secs(0.5)
-	_check(_car.global_position.distance_to(last) < 0.03 and _player.global_position.distance_to(here) < 0.3, "%s: car and player stay put" % name)
+	_car.set("ignition_on", true)
+	_put_car(Vector3(6.0, 0.3, 14.0), PI, 7.0)
+	var t := 0.0
+	while t < seconds:
+		await physics_frame
+		t += 1.0 / 60.0
+		if bool(_car.get("_parking")):
+			return true
+		var p := _car.global_position - _site.global_position
+		Input.action_press(&"car_brake" if p.z < 9.0 else &"car_accelerate")
+		if p.z < 9.0:
+			Input.action_release(&"car_accelerate")
+	Input.action_release(&"car_brake")
+	Input.action_release(&"car_accelerate")
+	return false
 
 
-func _go_to_flap() -> void:
-	await _stand(_car.global_transform * Vector3(1.62, 0.05, -2.0), _car.global_transform * FuelDoor.FILLER)
+func _look(at: Vector3) -> void:
+	var d := at - (_player.get_node("Head") as Node3D).global_position
+	_player.rotation = Vector3(0.0, atan2(-d.x, -d.z), 0.0)
+	(_player.get_node("Head") as Node3D).rotation.x = atan2(d.y, Vector2(d.x, d.z).length())
 
+
+## Walks with the movement keys, the way a player does. False if it does not get there.
+func _walk(to: Vector3, near := 0.12, seconds := 5.0) -> bool:
+	var t := 0.0
+	while t < seconds:
+		var way := to - _player.global_position
+		way.y = 0.0
+		if way.length() < near:
+			break
+		_look(_player.global_position + way.normalized() * 3.0 + Vector3.UP * 1.3)
+		Input.action_press(&"move_forward")
+		await physics_frame
+		t += 1.0 / 60.0
+	Input.action_release(&"move_forward")
+	await _secs(0.25)
+	return t < seconds
+
+
+## Looks at a point and gives the HUD a moment; returns the prompt.
+func _aim(at: Vector3) -> String:
+	for i in 14:
+		_look(at)
+		await physics_frame
+	return _prompt()
+
+
+func _use(at: Vector3, want: String, wait: float) -> void:
+	var got := await _aim(at)
+	# On a slow machine a long frame can end the wait before the nozzle has finished moving.
+	var late := 0
+	while got != want and late < 6:
+		late += 1
+		print("      waiting for %s: got %s, nozzle moving: %s, player at %s" % [want, got, _door.nozzle.moving if _door.nozzle else false, (_player.global_position - _site.global_position).snapped(Vector3.ONE * 0.01)])
+		got = await _aim(at)
+	_check(got == want, "prompt \"%s\" (got \"%s\")" % [want, got])
+	await _press()
+	await _secs(wait)
 
 func _run() -> void:
 	change_scene_to_file("res://scenes/ForestHighway.tscn")
 	for i in 90:
 		await physics_frame
-	_scene = current_scene
 	root.get_node("TrafficManager").process_mode = Node.PROCESS_MODE_DISABLED
 	var s := root.get_node("Settings")
 	s.values.graphics.vsync = false
@@ -164,23 +187,26 @@ func _run() -> void:
 	s.values.graphics.display_mode = "windowed"
 	s.values.graphics.resolution = "1280x720"
 	s.apply_all()
-	_site = _scene.get_node("PineRidge")
-	_car = _scene.get_node("Car")
-	_player = _scene.get_node("Player")
+	if _fps > 0:
+		Engine.max_fps = _fps
+		await _secs(1.5)
+		print("      running at %d FPS" % Engine.get_frames_per_second())
 	_hud = root.get_node("InteractionHUD")
-	_dash = _car.get_node("DashboardController")
-	_door = _car.get_node("FuelDoor")
-	_check(_door.pumps.size() == 2 and _site.find_children("FuelBay_*", "", false, false).size() == 4, "two pumps, four lanes")
+	_find_nodes()
+	_check(_door.pumps.size() == 2 and _door.pumps.all(func(p: FuelPump) -> bool: return p.nozzles.size() == 2), "two pumps, two nozzles each")
 	if _quick:
 		for p in _door.pumps:
 			p.fill_time = 4.0
 
-	if _part in ["", "icon"]:
-		await _icon()
-	if _part in ["", "fill"]:
-		await _fill()
-	if _part in ["", "rest"]:
-		await _rest()
+	match _part:
+		"icon": await _icon()
+		"story": await _story()
+		"leash": await _leash()
+		"fill": await _fill()
+		"again": await _again()
+		"other": await _other()
+		"doors": await _doors()
+		_: _check(false, "--part= is missing or unknown")
 	print("RESULT: ", "PASS" if _fails == 0 else "%d FAILED" % _fails)
 	quit()
 
@@ -219,114 +245,244 @@ func _icon() -> void:
 	_car.freeze = false
 
 
-func _fill() -> void:
-	# --- the main run: lane south of the first pump, coming in crooked
-	await _park_case("south lane", Vector3(-6.5, 0.05, 8.9), PI * 0.5 + 0.12, 6.0, Vector3(6.32, 0.0, 7.95))
-	await _shot("01_out_of_the_car")
-	await _shot_from("02_parked", _site.global_position + Vector3(-1.0, 3.2, 14.0), _car.global_position)
-	await _stand(_car.global_transform * Vector3(1.45, 0.05, -0.1), _car.global_transform * Vector3(0.6, 0.9, -0.1))
-	_check(_prompt() == "-", "no ENTER VEHICLE while locked (prompt: %s)" % _prompt())
-	await _press()
-	await _secs(1.5)
-	_check(not bool(_car.get("driving")), "E at the driver's door does nothing")
+func _story() -> void:
+	var sm := root.get_node("SaveManager")
+	var pump := _pump("Dispenser_001")
+	var d := pump.dispenser.global_transform
+	_check(d.origin.x > _pump("Dispenser").dispenser.global_position.x and d.origin.x > (_site.get_node("Model/EntrySurround") as Node3D).global_position.x, "the story pump is right of the entrance")
 
-	await _go_to_flap()
-	await _shot("03_at_the_flap")
-	_check(_prompt() == "USE", "prompt at the fuel door: %s" % _prompt())
-	await _press()
-	await _secs(0.35)
-	await _shot("04_flap_open")
-	await _secs(0.5)
-	await _shot("05_nozzle_in_hand")
-	await _secs(0.65)
-	await _shot("06_going_in")
-	var t := 0.0
-	while not bool(_door.pumps[0].get("_filling")) and t < 4.0:
-		await physics_frame
-		t += 1.0 / 60.0
-	_check(bool(_door.pumps[0].get("_filling")), "the pump runs")
-	var began := Time.get_ticks_msec()
-	await _secs(0.3)
-	await _shot("07_filling")
-	var c := _car.global_transform
-	await _shot_from("08_nozzle_close", c * Vector3(1.75, 1.15, -2.7), c * Vector3(0.85, 0.65, -1.9))
-	await _shot_from("09_hose", c * Vector3(3.2, 1.9, -4.6), c * Vector3(1.0, 0.4, -1.4))
-	for i in 5:
-		await physics_frame
-	_check(_prompt() == "REFUELING", "prompt while filling: %s" % _prompt())
-	var before: float = _dash.get("fuel_level")
-	var display: Node3D = _door.pumps[0].get("_display")
-	var early: String = display.total_text()
-	var at := _door.pumps[0].dispenser.global_transform
-	await _shot_from("17_display_running", at * Vector3(0.1, 1.25, 1.1), at * Vector3(0.08, 0.8, 0.25))
-	await _stand(_site.global_position + Vector3(1.0, 0.15, -1.9), _site.global_position + Vector3(1.0, 1.4, -6.0))
-	await _secs(1.0)
-	await _shot("10_in_the_shop")
-	_check(float(_dash.get("fuel_level")) > before and bool(_door.pumps[0].get("_filling")), "keeps filling with the player %.1f m away" % _player.global_position.distance_to(_door.pumps[0].dispenser.global_position))
-	t = 0.0
-	while bool(_door.pumps[0].get("_filling")) and t < 90.0:
-		await physics_frame
-		t += 1.0 / 60.0
-	var due := (1.0 - float(_door.pumps[0].get("_start_level"))) * FuelPump.TANK_GALLONS
-	_check(display.total_text() != early and absf(float(display.gallons_text()) - due) < 0.06 and absf(float(display.total_text()) - due * FuelPump.PRICE) < 0.006,
-		"display: %s then $%s for %s gallons" % [early, display.total_text(), display.gallons_text()])
-	await _secs(0.5)
-	var rang := false
-	for a in _door.pumps[0].dispenser.get_children():
-		rang = rang or (a is AudioStreamPlayer3D and a.playing and a.stream == FuelPump.REGISTER_SOUND)
-	_check(rang, "the cash register rings")
-	await _shot_from("18_display_done", at * Vector3(0.1, 1.5, 2.6), at * Vector3(0.0, 0.8, 0.25))
-	_check(is_equal_approx(float(_dash.get("fuel_level")), 1.0), "tank full after %.1f s" % ((Time.get_ticks_msec() - began) / 1000.0))
-	await _secs(3.0)
-	var flap: Node3D = _door.get_node("Hinge")
-	_check(absf(flap.rotation.y) < 0.01, "flap shut again")
-	_check((_door.pumps[0].dispenser.get_node("Nozzle_E") as Node3D).visible and (_door.pumps[0].dispenser.get_node("Nozzle_W") as Node3D).visible, "nozzles back on the pump")
-	_check(not bool(_car.get("fuel_locked")), "car unlocked")
-	await _stand(_car.global_transform * Vector3(1.45, 0.05, -0.1), _car.global_transform * Vector3(0.6, 0.9, -0.1))
-	_check(_prompt() == "ENTER VEHICLE", "prompt at the car: %s" % _prompt())
-	await _press()
-	await _secs(1.8)
-	_check(bool(_car.get("driving")), "the player can get in again")
-	_car.set("ignition_on", true)
-	Input.action_press(&"car_accelerate")
-	await _secs(1.5)
+	# --- the story stop
+	_car.call("_enter_car", _player)
+	await _secs(1.6)
+	_dash.set("fuel_level", 0.4)
+	_check(await _drive_on(6.0), "first time on the forecourt: the story takes the car")
+	Input.action_release(&"car_brake")
 	Input.action_release(&"car_accelerate")
-	_check(not bool(_car.get("_parking")) and _car.global_position.distance_to(c.origin) > 1.0, "drives off, not caught again with a full tank")
+	await _secs(2.6)
+	_check(not bool(_car.get("_busy")) and not bool(_car.get("driving")) and bool(_car.get("fuel_locked")), "driver out, car locked")
+	var filler := _car.global_transform * FuelDoor.FILLER
+	var off := d.affine_inverse() * filler
+	_check(absf(off.x) < 0.03, "fuel door level with the middle of the pump, off by %.3f m" % off.x)
+	_check(_car.global_basis.x.dot(-d.basis.z) > 0.9995, "fuel door faces the pump squarely (%.5f)" % _car.global_basis.x.dot(-d.basis.z))
+	print("      fuel door %.2f m from the middle of the pump, car y %.3f" % [off.z, _car.global_position.y - _site.global_position.y])
+	await _shot("01_out_of_the_car")
+	await _shot_from("02_parked", d * Vector3(4.6, 2.6, 6.6), d * Vector3(0.6, 0.5, 1.4))
+	await _shot_from("03_from_above", d * Vector3(0.9, 3.6, 1.6), d * Vector3(0.8, 0.0, 1.2))
+	await _secs(1.0)
+	var cfg := ConfigFile.new()
+	sm.call("save_checkpoint", _scene, "car_exit")
+	cfg.load("user://savegame.cfg")
+	_check(cfg.get_value("story", "flags", {}) == {"fuel_stop_done": true, "fuel_stop_pending": true}, "the save remembers the stop")
+	_check(await _aim(_car.global_transform * Vector3(0.6, 0.9, -0.1)) == "-", "no ENTER VEHICLE while locked")
+	_check(await _aim(filler) == "-", "nothing to do at the fuel door without the nozzle")
 
 
-func _rest() -> void:
-	var c: Transform3D
-	var t := 0.0
-	# --- the other lanes and directions
-	for p in _door.pumps:
-		p.fill_time = 3.0
-	for k in [["north lane", Vector3(15.5, 0.05, 2.9), -PI * 0.5 - 0.1, 4.0, Vector3(10.42, 0.0, 3.45), "11"],
-			["wrong side", Vector3(-6.0, 0.05, 3.6), PI * 0.5, 5.0, Vector3(6.32, 0.0, 3.45), "12"],
-			["second pump", Vector3(4.6, 0.05, 13.2), PI * 0.5 + 0.55, 5.0, Vector3(12.0, 0.0, 7.95), "13"]]:
-		await _park_case(k[0], k[1], k[2], k[3], k[4])
-		await _go_to_flap()
-		_check(_prompt() == "USE", "%s: prompt %s" % [k[0], _prompt()])
-		await _press()
-		await _secs(2.6)
-		c = _car.global_transform
-		await _shot_from(k[5] + "_" + String(k[0]).replace(" ", "_"), c * Vector3(3.4, 2.4, -5.4), c * Vector3(0.0, 0.4, -1.4))
-		t = 0.0
-		while bool(_car.get("fuel_locked")) and t < 12.0:
+## The nozzle in the hand and the hose's hold on the player.
+func _leash() -> void:
+	await _arrive()
+	var pump := _pump("Dispenser_001")
+	var d := pump.dispenser.global_transform
+	var filler := _car.global_transform * FuelDoor.FILLER
+	var n: FuelNozzle = pump.nozzles.filter(func(x: FuelNozzle) -> bool: return x.side > 0.0)[0]
+	var hose: FuelHose = n.get_node("Hose")
+	var grip := d * Vector3(0.7, 0.78, 0.0)
+	_check(await _walk(d * Vector3(1.25, 0.0, 1.0)), "walks up to the nozzle")
+	await _use(grip, "TAKE NOZZLE", 0.8)
+	_check(n.state == FuelNozzle.State.HELD, "nozzle in the hand")
+	await _shot("04_nozzle_in_hand")
+	await _shot_from("05_hose_from_outside", d * Vector3(3.2, 1.7, -1.2), d * Vector3(0.8, 0.6, 0.6))
+	_check(not (pump.dispenser.get_node("Nozzle_E_001") as Node3D).visible and pump.dispenser.get_node("FuelHose_E_001").mesh.get_surface_count() == 2, "hook stays on the pump, nozzle and modelled hose are gone")
+
+	# --- the hose holds the player back, whichever way they run
+	var worst := 0.0
+	var worst_hose := 0.0
+	var worst_jump := 0.0
+	var lowest := INF
+	for k in [Vector3(9, 0, 1), Vector3(5, 0, -6), Vector3(9, 0, 4), Vector3(0, 0, -9)]:
+		var goal: Vector3 = d * k
+		Input.action_press(&"sprint")
+		Input.action_press(&"move_forward")
+		var last := _player.global_position
+		for i in 150:
+			_look(goal + Vector3.UP * 1.2)
 			await physics_frame
-			t += 1.0 / 60.0
-		_check(not bool(_car.get("fuel_locked")) and float(_dash.get("fuel_level")) > 0.999, "%s: filled and released" % k[0])
+			worst_jump = maxf(worst_jump, last.distance_to(_player.global_position))
+			last = _player.global_position
+			if i > 110:
+				worst = maxf(worst, n.get_node("Body").global_position.distance_to(n.socket()))
+				worst_hose = maxf(worst_hose, hose.current_length())
+			for p in hose.points():
+				lowest = minf(lowest, p.y - _site.global_position.y)
+		var speed := Vector2(_player.velocity.x, _player.velocity.z).length()
+		var stood := _player.global_position - n.socket()
+		stood.y = 0.0
+		print("      running to %s: stopped %.2f m from the hose fitting, speed %.2f, hose %.3f m" % [k, stood.length(), speed, hose.current_length()])
+		_check(stood.length() < 1.6, "the hose stops the player")
+		if k == Vector3(9, 0, 1):
+			await _shot("06_hose_taut")
+			await _shot_from("07_hose_taut_outside", d * Vector3(2.6, 1.6, 3.2), d * Vector3(1.0, 0.7, 0.2))
+		Input.action_release(&"move_forward")
+		Input.action_release(&"sprint")
+		await _walk(d * Vector3(1.25, 0.0, 1.0), 0.15, 3.0)
+	# --- around the post beside the nozzle and off: the hose must not stay caught on it
+	for k in [Vector3(1.75, 0, 0.75), Vector3(1.8, 0, -0.7), Vector3(0.95, 0, -0.75), Vector3(1.25, 0, 1.0)]:
+		await _walk(d * k, 0.2, 2.0)
+	await _secs(1.5)
+	_check(hose.current_length() < 1.58 and float(_player.get("leash_length")) > 1.3, "after a round about the post the hose is free (%.3f m, reach %.2f)" % [hose.current_length(), _player.get("leash_length")])
+	_check(worst <= 1.5, "nozzle never further than 1.5 m from the pump (%.3f)" % worst)
+	_check(worst_hose < 1.62, "hose keeps its length (%.3f m at most)" % worst_hose)
+	_check(lowest > -0.03, "hose stays above the ground (%.3f)" % lowest)
+	_check(worst_jump < 0.12, "no jerks (largest step %.3f m)" % worst_jump)
 
-	# --- too fast: just passing through
-	await _drive_in(Vector3(-5.0, 0.05, 8.6), PI * 0.5, 0.35, 14.0)
+
+## The whole fill-up: fuel door, nozzle in, button, half a minute, nozzle out, back on the hook.
+func _fill() -> void:
+	await _arrive()
+	var pump := _pump("Dispenser_001")
+	var d := pump.dispenser.global_transform
+	var filler := _car.global_transform * FuelDoor.FILLER
+	var n: FuelNozzle = pump.nozzles.filter(func(x: FuelNozzle) -> bool: return x.side > 0.0)[0]
+	var hose: FuelHose = n.get_node("Hose")
+	var grip := d * Vector3(0.7, 0.78, 0.0)
+	await _walk(d * Vector3(1.25, 0.0, 1.0))
+	await _use(grip, "TAKE NOZZLE", 0.8)
+	_check(await _walk(_car.global_transform * Vector3(1.5, 0.0, -1.5), 0.15), "walks to the fuel door with the nozzle")
+	_check(await _aim(d * Vector3(0.0, 0.55, 0.27)) == "-", "no START PUMP with the nozzle still in the hand")
+	await _use(filler, "OPEN FUEL DOOR", 0.6)
+	await _shot("08_flap_open")
+	var getting := await _aim(filler)
+	_check(getting == "INSERT NOZZLE", "prompt \"INSERT NOZZLE\" (got \"%s\")" % getting)
+	await _press()
+	await _secs(0.4)
+	await _shot("09_going_in")
+	await _secs(1.0)
+	_check(n.state == FuelNozzle.State.IN_CAR and not pump.is_filling(), "nozzle in the car, the pump waits for the button")
+	await _shot("10_inserted")
+	var c := _car.global_transform
+	await _shot_from("11_nozzle_close", c * Vector3(1.75, 1.15, -2.9), c * Vector3(0.95, 0.6, -1.9))
+	await _shot_from("12_hose_hanging", d * Vector3(2.7, 1.5, 1.6), d * Vector3(0.2, 0.4, 0.8))
+	_check(_player.get("leash_length") == 0.0, "the player is free again")
+	var got := await _aim(d * Vector3(0.0, 0.55, 0.27))
+	await _shot("13_buttons")
+	_check(got == "START PUMP", "prompt \"START PUMP\" (got \"%s\")" % got)
+	var before: float = _dash.get("fuel_level")
+	await _press()
 	await _secs(0.5)
-	_check(not bool(_car.get("_parking")), "50 km/h through the lane is left alone")
-	_dash.set("fuel_level", 1.0)
-	_car.global_transform = Transform3D(Basis(Vector3.UP, 0.0), _site.global_position + Vector3(-7.0, 0.1, 9.5))
-	_car.linear_velocity = Vector3.ZERO
+	_check(pump.is_filling(), "the button starts the pump")
+	await _shot("14_running")
+	_check(await _aim(filler) == "REFUELING", "prompt while filling: %s" % _prompt())
+	await _press()
+	var t := 0.8
+	while pump.is_filling() and t < 60.0:
+		await physics_frame
+		t += 1.0 / 60.0
+	_check(is_equal_approx(float(_dash.get("fuel_level")), 1.0) and before < 0.5 and absf(t - pump.fill_time) < 1.0, "tank full after %.1f s" % t)
+	_check(bool(_car.get("fuel_locked")) and n.state == FuelNozzle.State.IN_CAR, "the nozzle stays in until it is taken out")
+	await _secs(1.0)
+	_check(hose._rest > 40, "the hose has come to rest")
+
+	# --- nozzle out, back on the hook
+	await _walk(_car.global_transform * Vector3(1.5, 0.0, -1.5), 0.15)
+	await _use(filler, "TAKE OUT NOZZLE", 1.3)
+	_check(n.state == FuelNozzle.State.HELD and absf((_door.get_node("Hinge") as Node3D).rotation.y) < 0.01, "nozzle in the hand again, fuel door shut")
+	_check(await _aim(filler) == "-", "a full tank takes no nozzle")
+	_check(bool(_car.get("fuel_locked")), "car locked until the nozzle hangs")
+	await _walk(d * Vector3(1.25, 0.0, 1.0), 0.15)
+	await _use(grip, "HANG UP NOZZLE", 0.9)
+	_check(n.state == FuelNozzle.State.HUNG and (pump.dispenser.get_node("Nozzle_E_001") as Node3D).visible and pump.dispenser.get_node("FuelHose_E_001").mesh.get_surface_count() == 3 and not hose.visible, "nozzle and hose back on the pump")
+	_check(not bool(_car.get("fuel_locked")) and _player.get("leash_length") == 0.0, "car unlocked")
+	await _shot("15_hung_up")
+	_check(await _aim(grip) == "-", "nothing more to take with a full tank")
+
+
+## Driving off and coming back with room in the tank, then the same after loading a save.
+func _again() -> void:
+	await _arrive()
+	var sm := root.get_node("SaveManager")
+	sm.story.erase(FuelStop.PENDING)      # As after a fill-up.
+	_car.set("fuel_locked", false)
+	await _walk(_car.global_transform * Vector3(1.45, 0.05, -0.1), 0.2)
+	await _use(_car.global_transform * Vector3(0.6, 0.9, -0.1), "ENTER VEHICLE", 1.8)
+	_check(bool(_car.get("driving")), "the player can get in again")
+	_dash.set("fuel_level", 0.4)
+	_check(not await _drive_on(5.0) and bool(_car.get("driving")), "second time: nobody takes the car")
+
+	# --- the same after loading a checkpoint written after the fill-up
+	sm.call("save_checkpoint", _scene, "car_exit")
+	sm.story = {}
+	sm.call("restart_checkpoint")
+	await _secs(6.0)
+	_find_nodes()
+	for i in 60:
+		await physics_frame
+	_check(sm.story == {"fuel_stop_done": true} and not bool(_car.get("fuel_locked")), "loaded: the stop is done, car free (%s)" % sm.story)
+	_car.call("_enter_car", _player)
+	await _secs(1.6)
+	_check(not await _drive_on(5.0) and bool(_car.get("driving")), "after loading: nobody takes the car")
+
+
+## Filling up on one's own at the other pump.
+func _other() -> void:
+	var pump := _pump("Dispenser")
+	pump.fill_time = 3.0
+	var d := pump.dispenser.global_transform
+	root.get_node("SaveManager").story = {FuelStop.DONE: true}
+	_car.call("_enter_car", _player)
+	await _secs(1.6)
+	_dash.set("fuel_level", 0.5)
+	_put_car(Vector3(d.origin.x - _site.global_position.x + 1.7, 0.1, 4.45), PI * 0.5 + 0.05, 0.0)
 	await _secs(1.0)
 	_car.call("_exit_car")
 	await _secs(1.6)
+	var filler := _car.global_transform * FuelDoor.FILLER
+	var n: FuelNozzle = pump.nozzles.filter(func(x: FuelNozzle) -> bool: return x.side < 0.0)[0]
+	var grip := d * Vector3(-0.7, 0.78, 0.0)
+	await _stand(d * Vector3(-1.0, -0.1, 1.0), grip)
+	await _use(grip, "TAKE NOZZLE", 0.8)
+	await _shot("16_other_side_in_hand")
+	await _use(grip, "HANG UP NOZZLE", 0.8)
+	_check(not bool(_car.get("fuel_locked")), "changed one's mind: car free")
+	await _use(grip, "TAKE NOZZLE", 0.8)
+	await _stand(d * Vector3(-0.5, -0.1, 1.0), filler)
+	await _use(filler, "OPEN FUEL DOOR", 0.6)
+	await _use(filler, "INSERT NOZZLE", 1.3)
+	await _shot("17_other_side_inserted")
+	await _use(d * Vector3(-0.2475, 0.55, 0.27), "START PUMP", 4.0)
+	await _use(filler, "TAKE OUT NOZZLE", 1.3)
+	await _use(grip, "HANG UP NOZZLE", 0.9)
+	_check(not bool(_car.get("fuel_locked")) and float(_dash.get("fuel_level")) > 0.99, "filled up at the other pump")
 
+	# --- parked with the wrong side to the pump: the hose does not reach
+	_dash.set("fuel_level", 0.5)
+	_put_car(Vector3(d.origin.x - _site.global_position.x - 1.9, 0.1, 4.45), -PI * 0.5, 0.0)
+	await _secs(1.0)
+	_player.global_position = d * Vector3(-1.0, 0.0, 1.0)
+	await _use(grip, "TAKE NOZZLE", 0.8)
+	_check(not n.reaches(_door.inserted(0.0).origin), "wrong side: the hose does not reach")
+	await _use(grip, "HANG UP NOZZLE", 0.8)
+
+
+## To the state after the story stop.
+func _arrive() -> void:
+	_car.call("_enter_car", _player)
+	await _secs(1.6)
+	_dash.set("fuel_level", 0.4)
+	_check(await _drive_on(6.0), "the story takes the car")
+	Input.action_release(&"car_brake")
+	Input.action_release(&"car_accelerate")
+	await _secs(2.8)
+
+
+func _find_nodes() -> void:
+	_scene = current_scene
+	_site = _scene.get_node("PineRidge")
+	_car = _scene.get_node("Car")
+	_player = _scene.get_node("Player")
+	_dash = _car.get_node("DashboardController")
+	_door = _car.get_node("FuelDoor")
+
+
+func _doors() -> void:
 	# --- doors
 	var model := _site.get_node("Model")
 	for d in [["Hinge_STAFF_ONLY", Vector3(0, 0, -1.3)], ["Hinge_STAFF_ONLY_001", Vector3(-1.3, 0, 0)], ["Hinge_STAFF_ONLY_002", Vector3(1.3, 0, 0)]]:

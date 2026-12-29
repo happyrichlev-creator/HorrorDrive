@@ -94,7 +94,7 @@ func _update_station(delta: float) -> void:
 		for p in door.pumps:
 			if is_instance_valid(p):
 				nearest = minf(nearest, p.distance_to_car())
-				full = p.tank_level() > FuelBay.FULL
+				full = p.tank_level() > FuelPump.FULL
 	# A few metres of slack, so it does not flicker right on the line.
 	near_station = nearest <= station_range + (4.0 if near_station else 0.0)
 	_served = near_station and (_served or bool(car.get("fuel_locked")))
