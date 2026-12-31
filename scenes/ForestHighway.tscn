@@ -29,6 +29,7 @@
 [ext_resource type="Script" path="res://pine_ridge/open_apron/footprint.gd" id="PR_mask"]
 [ext_resource type="Script" uid="uid://dnjcbm1jyrgfc" path="res://pine_ridge/junction.gd" id="PR_site"]
 [ext_resource type="PackedScene" path="res://terrain/forest_highway_roadside.scn" id="roadside_1"]
+[ext_resource type="PackedScene" path="res://scenes/LevelDesign.tscn" id="level_design_1"]
 [ext_resource type="Script" uid="uid://74mvctl7yipd" path="res://scripts/falling_leaves.gd" id="wind_leaves_1"]
 [ext_resource type="Script" uid="uid://c1d4fupp34g4g" path="res://scripts/world_ambience.gd" id="world_ambience_1"]
 [ext_resource type="PackedScene" path="res://pine_ridge/open_apron/Model.tscn" id="PR_model"]
@@ -2993,6 +2994,8 @@ car = NodePath("../Car")
 player = NodePath("../Player")
 
 [node name="Roadside" parent="." unique_id=1536660703 instance=ExtResource("roadside_1")]
+
+[node name="LevelDesign" parent="." unique_id=1204417733 instance=ExtResource("level_design_1")]
 
 [node name="WorldAmbience" type="Node3D" parent="." unique_id=333399989]
 script = ExtResource("world_ambience_1")

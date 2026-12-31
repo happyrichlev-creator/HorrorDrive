@@ -210,7 +210,10 @@ func _shore_points() -> void:
 	var borders := get_node_or_null("../Roadside/InvisibleBorders")
 	if borders == null:
 		return
-	var line: PackedVector3Array = borders.get("lake")
+	var line: PackedVector3Array = borders.get("lake").duplicate()
+	var creek := get_node_or_null("../LevelDesign/Borders")      # the creek in the forest, as quiet as the lake
+	if creek:
+		line.append_array(creek.get("lake"))
 	var left := 0.0
 	for i in range(0, line.size() - 1, 2):
 		var a := line[i]

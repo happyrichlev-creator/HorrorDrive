@@ -151,6 +151,8 @@ func surface_below() -> String:
 			var c := col as CollisionObject3D
 			shape = String((c.shape_owner_get_owner(c.shape_find_owner(hit.shape)) as Node).name)
 		return "floor" if shape.contains("Floor") or shape.contains("Step") else "asphalt"
+	if path.contains("LevelDesign"):
+		return "floor"       # the planks of the bridge, fallen logs
 	if (hit.position as Vector3).y < WATER_LEVEL - WATER_DEPTH and not path.contains("RoadManager"):
 		return "water"
 	if path.contains("RoadManager/Highway"):
