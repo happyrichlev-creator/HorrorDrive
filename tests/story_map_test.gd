@@ -123,9 +123,32 @@ func _places() -> void:
 						trail += 1
 			if p.x > -190.0 and p.x < 420.0 and p.y < -1560.0 and p.y > -1790.0 and _under_cliff(p):
 				shore += 1
+	_feet(kinds)
 	_check("cliff shore", shore == 0, "%d trees" % shore)
 	_check("cabin yard", yard == 0, "%d trees" % yard)
 	_check("trails", trail == 0, "%d trees on a trail" % trail)
+
+
+## No tree stands with its foot in the air, no fence begins on the gravel.
+func _feet(kinds: Dictionary) -> void:
+	var up := 0
+	var worst := 0.0
+	for k: String in kinds:
+		if not (k.begins_with("Pine") or k.begins_with("Tree")):
+			continue
+		var b: PackedFloat32Array = kinds[k].buf
+		for i in range(0, b.size(), 12):
+			var p := Vector2(b[i + 3], b[i + 11])
+			if not Rect2(Plan.RECT).grow(-2.0).has_point(p) or p.y < -1660.0:
+				continue
+			var s := Vector3(b[i], b[i + 4], b[i + 8]).length()
+			for a in 6:
+				var gap := b[i + 7] - _h(p + Vector2.from_angle(a * TAU / 6.0) * 0.38 * s)
+				worst = maxf(worst, gap)
+				if gap > 0.02:
+					up += 1
+					break
+	_check("tree feet", up == 0, "%d trees in the air, highest %.2f m" % [up, worst])
 
 
 func _under_cliff(p: Vector2) -> bool:
@@ -284,6 +307,17 @@ func _trails(list: Array) -> void:
 	Input.action_release(&"sprint")
 
 
+## Metres from the nearest strand of barbed wire, in plan view.
+func _to_wire(at: Vector3) -> float:
+	var best := INF
+	for mi: MeshInstance3D in _s.get_node("LevelDesign/Props/BarbedWire").get_children():
+		if mi.position.distance_to(at) > 40.0:
+			continue
+		for v: Vector3 in mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			best = minf(best, Vector2(v.x + mi.position.x - at.x, v.z + mi.position.z - at.z).length())
+	return best
+
+
 ## The real player runs at the borders from inside.
 func _push() -> void:
 	Input.action_press(&"move_forward")
@@ -295,5 +329,8 @@ func _push() -> void:
 		await _wait(10)
 		var out := await _go(e[2], 12.0)
 		_check("push " + String(e[0]), not out, "ends at %s" % _p.global_position)
+		if String(e[0]).begins_with("wire"):
+			var gap := _to_wire(_p.global_position)
+			_check("stopped by the " + String(e[0]), gap < 0.45, "%.2f m from the wire" % gap)
 	Input.action_release(&"move_forward")
 	Input.action_release(&"sprint")

@@ -8,9 +8,11 @@ const LAYER := 1 << 7
 const CELL := 128.0
 const ROAD_THICK := 1.0
 const LAKE_THICK := 0.5
+const WIRE_THICK := 0.06
 
 @export var road := PackedVector3Array()      ## pairs of points
 @export var lake := PackedVector3Array()      ## pairs of points at the water level
+@export var wire := PackedVector3Array()      ## pairs of points on the ground right under barbed wire: as thin and as high as the wire
 
 var _rids: Array[RID] = []
 var _bodies := {}
@@ -22,6 +24,8 @@ func _ready() -> void:
 		_wall(road[i], road[i + 1], 14.0, 0.0, ROAD_THICK, space)
 	for i in range(0, lake.size() - 1, 2):
 		_wall(lake[i], lake[i + 1], 6.0, 1.0, LAKE_THICK, space)
+	for i in range(0, wire.size() - 1, 2):
+		_wall(wire[i], wire[i + 1], 1.6, 0.65, WIRE_THICK, space)
 	for n in ["Car", "Player"]:
 		var body := get_node_or_null("../../" + n) as CollisionObject3D
 		if body:

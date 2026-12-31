@@ -97,12 +97,24 @@ func _run() -> void:
 		tm.call("recycle", c)
 	AudioServer.add_bus_effect(0, _rec)
 	_rec.format = AudioStreamWAV.FORMAT_16_BITS
+	_spots_to(&"Quiet")
 	await _zones()
+	_spots_to(&"Outdoor")
 	await _steps()
 	await _cabin()
 	_timetable()
 	print("RESULT %s (%d failed)" % ["PASS" if _fails == 0 else "FAIL", _fails])
 	quit(0 if _fails == 0 else 1)
+
+
+## Birds and gusts come by chance and would spoil the comparison of the steady sounds.
+func _spots_to(bus: StringName) -> void:
+	if AudioServer.get_bus_index(&"Quiet") < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, &"Quiet")
+		AudioServer.set_bus_mute(AudioServer.bus_count - 1, true)
+	for v in _amb.find_children("Spot*", "AudioStreamPlayer3D", true, false):
+		(v as AudioStreamPlayer3D).bus = bus
 
 
 func _zones() -> void:

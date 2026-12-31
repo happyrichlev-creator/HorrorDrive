@@ -15,5 +15,5 @@ func _ready() -> void:
 func _apply() -> void:
 	if not is_node_ready():
 		return
-	($Leaf as Node3D).rotation.y = 0.0 if closed else deg_to_rad(-105.0)
+	($Leaf as Node3D).rotation.y = 0.0 if closed else deg_to_rad(100.0)
 	($Body/Shape as CollisionShape3D).set_deferred(&"disabled", not closed)

@@ -35,6 +35,8 @@ const SPOTS := {
 const SPOT_VOICES := 2
 const SPOT_GAP := 2.5             # seconds between two starts, at least
 
+## The whole outdoor sound: beds, water and spots together.
+@export var loudness_db := -7.0
 @export var wind_db := -14.0
 @export var trees_db := -19.0
 @export var forest_db := -15.0
@@ -142,6 +144,7 @@ func _setup_bus() -> void:
 		_lowpass.db = AudioEffectFilter.FILTER_12DB
 		AudioServer.add_bus_effect(_bus, _lowpass)
 	_lowpass.cutoff_hz = 20000.0
+	AudioServer.set_bus_volume_db(_bus, loudness_db)
 
 
 static func looped(path: String) -> AudioStream:

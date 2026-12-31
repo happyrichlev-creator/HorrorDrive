@@ -6,7 +6,8 @@ extends SceneTree
 ## writes scenes/LevelDesign.tscn with terrain/story_map/*. ForestHighway.tscn itself is not touched.
 ## Safe to run again: the first run keeps the untouched ground in terrain/story_map/ground_before.res.
 ## Not with --headless (the dummy renderer loses MultiMesh transforms).
-##   godot --path <project> -s res://scripts/tools/build_story_map.gd
+##   godot --path <project> -s res://scripts/tools/build_story_map.gd [-- --keep-ground]
+## --keep-ground leaves the terrain files alone and only makes plants, things and borders again.
 
 const Plan = preload("res://scripts/tools/story_map_plan.gd")
 const Roads = preload("res://scripts/tools/build_forest_highway_road.gd")
@@ -55,6 +56,10 @@ var _grid := {}                      # trees by 3 m cell, to keep them apart
 var _trunks := PackedVector3Array()
 var _rocks := PackedVector3Array()
 var _rock_r := PackedFloat32Array()
+var _posts: Array = []               # per wire line: per point [position, kind or "", tree transform]
+var _wire_walls := PackedVector3Array()
+var _wire_gaps := PackedVector3Array()      # plain walls where no wire can hang (creek, lake)
+var _slices := {}
 
 
 func _initialize() -> void:
@@ -81,7 +86,8 @@ func _process(_d: float) -> bool:
 		Vector2(-178, -1640), Vector2(-172, -1575)])]
 	_distances()
 	_keep_ground()
-	_terrain()
+	if not ("--keep-ground" in OS.get_cmdline_user_args()):
+		_terrain()
 	_scatter()
 	_plants()
 	_level()
@@ -277,20 +283,31 @@ func _in_rect(p: Vector2) -> bool:
 	return Rect2(Plan.RECT).grow(-1.0).has_point(p)
 
 
+## How high a trunk may stand so that no part of its foot shows above a slope.
+func _seat(p: Vector2, s: float) -> float:
+	var y := _h(p)
+	var low := y
+	for a in 8:
+		var q := _h(p + Vector2.from_angle(a * TAU / 8.0) * 0.45 * s)
+		if q > -900.0:
+			low = minf(low, q)
+	return maxf(low, y - 1.0) - 0.12
+
+
 func _put(kind: String, p: Vector2, s: float, sink := 0.05, tilt := 0.0) -> Transform3D:
 	var b := Basis(Vector3.UP, _rng.randf() * TAU)
 	if tilt > 0.0:
 		var n: Vector3 = _data.get_normal(Vector3(p.x, 0, p.y))
 		if not is_nan(n.x):
 			b = Basis(Quaternion(Vector3.UP, Vector3.UP.lerp(n, tilt).normalized())) * b
-	var t := Transform3D(b.scaled(Vector3.ONE * s), Vector3(p.x, _h(p) - sink * s, p.y))
+	var t := Transform3D(b.scaled(Vector3.ONE * s), Vector3(p.x, _seat(p, s) if kind in TREES else _h(p) - sink * s, p.y))
 	if not _new.has(kind):
 		_new[kind] = []
 	_new[kind].append(t)
 	return t
 
 
-func _tree(kind: String, p: Vector2, smin := 0.8, smax := 1.25, solid := true) -> void:
+func _tree(kind: String, p: Vector2, smin := 0.8, smax := 1.25, solid := true) -> Transform3D:
 	var t := _put(kind, p, _rng.randf_range(smin, smax), 0.12)
 	var key := Vector2i(floori(p.x / 3.0), floori(p.y / 3.0))
 	if not _grid.has(key):
@@ -298,6 +315,7 @@ func _tree(kind: String, p: Vector2, smin := 0.8, smax := 1.25, solid := true) -
 	_grid[key].append(p)
 	if solid:
 		_trunks.append(t.origin)
+	return t
 
 
 func _room(p: Vector2, r: float) -> bool:
@@ -340,10 +358,14 @@ func _scatter() -> void:
 	# trees the wire is nailed to
 	for line in wires:
 		var out := _wire_line(line)
-		for i in out.size():
-			if _dg[_i(out[i])] < 8.0 or _h(out[i]) < Plan.WATER + 0.6 or _dc[_i(out[i])] < 3.5:
+		var posts: Array = []
+		for p in out:
+			if _no_wire(p):
+				posts.append([p, "", Transform3D.IDENTITY])
 				continue
-			_tree(_pick([["Pine_01_ScotsTall", 3], ["Tree_01_Birch", 2]]), out[i], 0.9, 1.15)
+			var kind := _pick([["Pine_01_ScotsTall", 3], ["Tree_01_Birch", 2]])
+			posts.append([p, kind, _tree(kind, p, 0.9, 1.15)])
+		_posts.append(posts)
 	# landmark: big rocks and the fallen tree in the deep forest
 	for r: Array in [[-459.5, -1482.0, 2.3], [-455.8, -1484.2, 1.7], [-462.6, -1479.0, 1.4], [-453.0, -1481.6, 1.1], [-460.5, -1485.4, 1.3]]:
 		_rock("Rock_01_BoulderLarge", Vector2(r[0], r[1]), r[2])
@@ -388,7 +410,7 @@ func _cell(c: Vector2) -> void:
 	if _rng.randf() < dens:
 		var p := _jit(c, 1.9)
 		var pk := _i(p)
-		if _h(p) > Plan.WATER + 0.7 and _dc[pk] > 3.6 and _dt[pk] > 2.3 and _dg[pk] > 13.0 and _room(p, 3.0) and _ok_yard(p):
+		if _h(p) > Plan.WATER + 0.7 and _dc[pk] > 5.8 and _dt[pk] > 2.9 and _dg[pk] > 13.0 and _room(p, 3.0) and _ok_yard(p):
 			var broad := _big.get_noise_2d(p.x + 400.0, p.y) > 0.15
 			var list := [["Pine_02_SpruceDense", 5], ["Pine_05_FirSpire", 4], ["Pine_04_SpruceCompact", 3], ["Pine_01_ScotsTall", 3],
 				["Pine_03_FirSparse", 2], ["Tree_01_Birch", 5.0 if broad else 0.8], ["Tree_02_BroadGreen", 2.0 if broad else 0.2],
@@ -497,7 +519,10 @@ func _plants() -> void:
 				shore += 1
 				gone[Vector2i(roundi(p.x), roundi(p.y))] = true
 				continue
-			all.append(buf.slice(i, i + 12))
+			var one := buf.slice(i, i + 12)
+			if tree:
+				one[7] = minf(one[7], _seat(p, Vector3(one[0], one[4], one[8]).length()))
+			all.append(one)
 		for t: Transform3D in _new.get(kind, []):
 			if not (tree and _cliff_shore(Vector2(t.origin.x, t.origin.z))):
 				all.append(_floats(t))
@@ -602,7 +627,7 @@ func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3) -> vo
 		st.add_vertex(v)
 
 
-func _strand(st: SurfaceTool, a: Vector3, b: Vector3, r: float) -> void:
+func _strand(st: SurfaceTool, a: Vector3, b: Vector3, r: float, barbs := true) -> void:
 	var d := (b - a).normalized()
 	var s := d.cross(Vector3.UP).normalized()
 	var u := s.cross(d)
@@ -612,6 +637,8 @@ func _strand(st: SurfaceTool, a: Vector3, b: Vector3, r: float) -> void:
 		for v: Array in [[a, n0], [b, n0], [b, n1], [a, n0], [b, n1], [a, n1]]:
 			st.set_normal(v[1])
 			st.add_vertex(v[0] + v[1] * r)
+	if not barbs:
+		return
 	# a barb every now and then
 	var l := a.distance_to(b)
 	var o := _rng.randf() * 0.2
@@ -624,48 +651,117 @@ func _strand(st: SurfaceTool, a: Vector3, b: Vector3, r: float) -> void:
 		o += 0.2
 
 
-## Four rusty strands from tree to tree, sagging, each piece of about 45 m a mesh of its own.
+func _no_wire(p: Vector2) -> bool:
+	return _dg[_i(p)] < 8.0 or _h(p) < Plan.WATER + 0.6 or _dc[_i(p)] < 4.5
+
+
+## The trunk of a tree at a height (mesh space): [centre x, centre z, radius].
+func _slice(kind: String, y: float) -> Vector3:
+	var key := "%s %.1f" % [kind, y]
+	if _slices.has(key):
+		return _slices[key]
+	var mesh: Mesh = (load(PLANTS) as Resource).get("hero")[kind]
+	var pts: Array[Vector2] = []
+	for s in mesh.get_surface_count():
+		if not mesh.surface_get_material(s).resource_path.contains("Bark"):
+			continue
+		var a := mesh.surface_get_arrays(s)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		for i in range(0, ix.size(), 3):
+			for e in 3:
+				var p := v[ix[i + e]]
+				var q := v[ix[i + (e + 1) % 3]]
+				if (p.y - y) * (q.y - y) < 0.0:
+					var c := p.lerp(q, (y - p.y) / (q.y - p.y))
+					if Vector2(c.x, c.z).length() < 0.6:
+						pts.append(Vector2(c.x, c.z))
+	var mid := Vector2.ZERO
+	for p in pts:
+		mid += p / maxf(pts.size(), 1.0)
+	var far: Array[float] = []
+	for p in pts:
+		far.append(p.distance_to(mid))
+	far.sort()
+	var out := Vector3(mid.x, mid.y, far[int(far.size() * 0.9)] if not far.is_empty() else 0.2)
+	_slices[key] = out
+	return out
+
+
+## Four rusty strands from tree to tree, wound round every trunk, sagging in between. The border stands exactly in the
+## wire: that is where the player is stopped.
 func _wire(parent: Node3D, own: Node) -> void:
 	var rust := StandardMaterial3D.new()
 	rust.albedo_color = Color(0.62, 0.42, 0.3)
 	rust.metallic = 0.35
 	rust.roughness = 0.85
 	rust.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var heights: Array[float] = [0.38, 0.72, 1.06, 1.38]
 	var count := 0
-	var wires: Array[PackedVector2Array] = _lines.wire
-	for line in wires:
-		var at := _wire_line(line)
+	for li in _posts.size():
+		var posts: Array = _posts[li]
+		var line: PackedVector2Array = _lines.wire[li]
 		var side := 1.0 if line[line.size() - 1].x < -200.0 else -1.0
+		var pins: Array = []              # per post: four points where the strands touch the bark
+		var feet: Array[Vector3] = []     # per post: the border's corner on the ground
+		var loops: Array = []             # per post: [centre, radius] of each strand's loop
+		for i in posts.size():
+			var p: Vector2 = posts[i][0]
+			var t := ((posts[mini(i + 1, posts.size() - 1)][0] as Vector2) - (posts[maxi(i - 1, 0)][0] as Vector2)).normalized()
+			var into := Vector3(t.y, 0, -t.x) * -side
+			var four: Array[Vector3] = []
+			var round_: Array = []
+			var foot := _at(p)
+			if posts[i][1] != "":
+				var tree: Transform3D = posts[i][2]
+				var s := tree.basis.get_scale().x
+				var sum := Vector3.ZERO
+				for h in heights:
+					var y := _h(p) + h + _rng.randf_range(-0.05, 0.05)
+					var my := (y - tree.origin.y) / s
+					var cut := _slice(posts[i][1], snappedf(my, 0.1))
+					var c := tree * Vector3(cut.x, my, cut.y)
+					var pin := c + into * (cut.z * s + 0.012)
+					four.append(pin)
+					round_.append([c, cut.z * s + 0.012])
+					sum += pin / heights.size()
+				foot = Vector3(sum.x, _h(Vector2(sum.x, sum.z)), sum.z)
+			pins.append(four)
+			loops.append(round_)
+			feet.append(foot)
+		_wire_gaps.append_array(PackedVector3Array([_at(line[0]), feet[0]]))
 		var i := 0
-		while i < at.size() - 1:
+		while i < posts.size() - 1:
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			var last := mini(i + 8, at.size() - 1)
-			var mid := (at[i] + at[last]) * 0.5
-			var org := Vector3(mid.x, _h(mid), mid.y)
+			var last := mini(i + 8, posts.size() - 1)
+			var org := (feet[i] + feet[last]) * 0.5
 			var any := false
 			while i < last:
-				var a := at[i]
-				var b := at[i + 1]
-				var skip := false
-				for q: Vector2 in [a, b, (a + b) * 0.5]:
-					skip = skip or _dg[_i(q)] < 8.0 or _h(q) < Plan.WATER + 0.6 or _dc[_i(q)] < 3.5
+				var mid: Vector2 = ((posts[i][0] as Vector2) + (posts[i + 1][0] as Vector2)) * 0.5
+				var pair := PackedVector3Array([feet[i], feet[i + 1]])
 				i += 1
-				if skip:
+				if pins[i - 1].is_empty() or pins[i].is_empty() or _no_wire(mid):
+					_wire_gaps.append_array(pair)
 					continue
+				_wire_walls.append_array(pair)
 				any = true
-				var t := (b - a).normalized()
-				var into := Vector2(t.y, -t.x) * -side * 0.13          # nailed to the bark on the walker's side
-				for y: float in [0.38, 0.72, 1.06, 1.38]:
-					var p0 := Vector3(a.x + into.x, _h(a) + y + _rng.randf_range(-0.05, 0.05), a.y + into.y) - org
-					var p1 := Vector3(b.x + into.x, _h(b) + y + _rng.randf_range(-0.05, 0.05), b.y + into.y) - org
-					var sag := _rng.randf_range(0.04, 0.16)
+				for k in heights.size():
+					var p0: Vector3 = pins[i - 1][k] - org
+					var p1: Vector3 = pins[i][k] - org
+					var sag := _rng.randf_range(0.04, 0.14)
 					var from := p0
-					for s in range(1, 7):
-						var f := s / 6.0
+					for q in range(1, 7):
+						var f := q / 6.0
 						var to := p0.lerp(p1, f) + Vector3.DOWN * sag * 4.0 * f * (1.0 - f)
 						_strand(st, from, to, 0.0075)
 						from = to
+					for post: int in ([i - 1, i] if i - 1 == 0 or pins[maxi(i - 2, 0)].is_empty() else [i]):
+						var c: Vector3 = loops[post][k][0] - org
+						var r: float = loops[post][k][1]
+						for a in 14:
+							_strand(st, c + Vector3(cos(a * TAU / 14.0) * r, 0.012 * sin(a * TAU / 14.0), sin(a * TAU / 14.0) * r),
+								c + Vector3(cos((a + 1) * TAU / 14.0) * r, 0.012 * sin((a + 1) * TAU / 14.0), sin((a + 1) * TAU / 14.0) * r), 0.0075, false)
 			if not any:
 				continue
 			st.set_material(rust)
@@ -678,7 +774,7 @@ func _wire(parent: Node3D, own: Node) -> void:
 			parent.add_child(mi)
 			mi.owner = own
 			count += 1
-	print("wire pieces ", count)
+	print("wire pieces %d, wire border %d parts, plain wall beside it %d parts" % [count, _wire_walls.size() / 2, _wire_gaps.size() / 2])
 
 
 ## A squared beam from a to b with the grain along it.
@@ -930,10 +1026,20 @@ func _fences(parent: Node3D, own: Node) -> void:
 		var line := PackedVector2Array()
 		for p in Plan.beside(Plan.smooth(Plan.TRAILS[run[0]], 1.0), run[3]):
 			line.append(p)
-		_fence(line.slice(int(run[1]), int(run[2])), parts, posts, body, own)
+		var first := int(run[1])
+		while first < line.size() - 1 and (_gravel(line[first]) or _gravel(line[first + 1])):
+			first += 1
+		_fence(line.slice(first, first + int(run[2]) - int(run[1])), parts, posts, body, own)
 	_multi("Fence_01_SplitRail", parts, group, own)
 	_multi("Fence_02_EndPost", posts, group, own)
 	print("fence sections ", parts.size())
+
+
+func _gravel(p: Vector2) -> bool:
+	var at := Vector3(p.x, 0, p.y)
+	var blend: float = _data.get_control_blend(at)
+	var id: int = _data.get_control_overlay_id(at) if blend > 0.5 else _data.get_control_base_id(at)
+	return id == GRAVEL and _dg[_i(p)] < 24.0
 
 
 func _camp(parent: Node3D, own: Node) -> void:
@@ -969,27 +1075,50 @@ func _camp(parent: Node3D, own: Node) -> void:
 
 
 func _gate(parent: Node3D, own: Node) -> void:
+	# across the fenced trail: two posts with short rails to the fences, and a leaf hung on the left post
+	var trail := Plan.smooth(Plan.TRAILS.cabin, 0.5)
+	var i := 0
+	while i < trail.size() - 2 and trail[i].y > Plan.BRIDGE.y - 10.6:
+		i += 1
+	var dir := (trail[i + 1] - trail[i]).normalized()
 	var g := Node3D.new()
 	g.name = "CabinGate"
 	g.set_script(Gate)
-	g.position = _at(Vector2(Plan.BRIDGE.x, Plan.BRIDGE.y - 10.4))
+	g.position = _at(trail[i])
+	g.rotation.y = atan2(-dir.x, -dir.y)
 	parent.add_child(g)
 	g.owner = own
-	var leaf := MeshInstance3D.new()
-	leaf.name = "Leaf"
-	leaf.mesh = load(MESH + "Fence_01_SplitRail.res")
-	leaf.position = Vector3(-2.3, 0, 0)
-	leaf.scale = Vector3(1.5, 1, 1)
-	leaf.rotation.y = deg_to_rad(-105.0)
-	leaf.visibility_range_end = 220.0
-	g.add_child(leaf)
-	leaf.owner = own
+	var wood: Material = load(MAT + "M_Wood_Fence_PBR.tres")
+	var frame := _new_st()
+	for x: float in [-1.0, 1.0]:
+		var low := {}
+		for lat: float in [1.28, 2.6]:
+			var at := Vector3(lat * x, 0, 0).rotated(Vector3.UP, g.rotation.y) + g.position
+			low[lat] = _h(Vector2(at.x, at.z)) - g.position.y
+		_beam(frame, Vector3(1.28 * x, low[1.28] - 0.4, 0), Vector3(1.28 * x, low[1.28] + 1.35, 0), 0.16, 0.16)
+		_beam(frame, Vector3(2.6 * x, low[2.6] - 0.4, 0.06), Vector3(2.6 * x, low[2.6] + 1.2, 0.06), 0.14, 0.14)
+		for y: float in [0.45, 0.92]:
+			_beam(frame, Vector3(1.3 * x, low[1.28] + y, 0), Vector3(2.62 * x, low[2.6] + y, 0), 0.05, 0.12)
+	_mesh_node(frame, wood, "Frame", g, own, 220.0)
+	var fb := _body(g, own, "FrameBody")
+	for x: float in [-1.0, 1.0]:
+		_solid(fb, own, Vector3(1.2 * x, 0.6, 0), Vector3(2.65 * x, 0.6, 0), 0.16, 1.3)
+	var st := _new_st()
+	_beam(st, Vector3(0.05, 0.14, 0), Vector3(0.05, 1.16, 0), 0.1, 0.07)
+	_beam(st, Vector3(2.29, 0.14, 0), Vector3(2.29, 1.16, 0), 0.1, 0.07)
+	for y: float in [0.26, 0.66, 1.06]:
+		_beam(st, Vector3(0.1, y, 0), Vector3(2.24, y, 0), 0.045, 0.11)
+	_beam(st, Vector3(0.12, 0.24, 0.045), Vector3(2.22, 1.08, 0.045), 0.03, 0.1)
+	var leaf := _mesh_node(st, wood, "Leaf", g, own, 220.0)
+	leaf.position = Vector3(-1.17, 0, 0)
+	leaf.rotation.y = deg_to_rad(100.0)
+	_solid(_body(leaf, own, "LeafBody"), own, Vector3(0.0, 0.65, 0), Vector3(2.34, 0.65, 0), 0.1, 1.1)
 	var body := _body(g, own, "Body")
 	body.collision_layer = 1 | Borders.LAYER
 	var cs := CollisionShape3D.new()
 	cs.name = "Shape"
 	var box := BoxShape3D.new()
-	box.size = Vector3(5.4, 6.0, 0.4)
+	box.size = Vector3(5.6, 6.0, 0.3)
 	cs.shape = box
 	cs.position.y = 2.5
 	cs.disabled = true
@@ -1080,7 +1209,10 @@ func _level() -> void:
 	var walls := Node3D.new()
 	walls.name = "Borders"
 	walls.set_script(Borders)
-	walls.set("road", _pairs(_lines.road, NAN))
+	var road := _pairs(_lines.road, NAN)
+	road.append_array(_wire_gaps)
+	walls.set("road", road)
+	walls.set("wire", _wire_walls)
 	walls.set("lake", _pairs(_lines.water, Plan.WATER))
 	lv.add_child(walls)
 	walls.owner = lv

@@ -9,6 +9,7 @@ const SURFACES := ["asphalt", "gravel", "dirt", "grass", "leaves", "floor", "san
 ## Terrain3D texture id -> surface
 const TERRAIN := {0: "grass", 1: "leaves", 2: "dirt", 3: "gravel", 4: "asphalt", 5: "sand", 6: "gravel", 7: "grass"}
 const VOLUME := {"asphalt": -6.0, "gravel": -5.0, "dirt": -6.5, "grass": -6.5, "leaves": -5.5, "floor": -6.0, "sand": -6.5, "water": -5.0, "wade": -4.0}
+const LOUDNESS := -7.0           # all footsteps together, dB
 const BUS := &"Steps"             # sends into SFX, with a touch of room
 const ASPHALT_HALF := 3.8         # highway: asphalt this far from the centre line, gravel beyond
 const WATER_LEVEL := 17.8
@@ -57,6 +58,7 @@ func _setup_bus() -> void:
 		AudioServer.set_bus_name(b, BUS)
 		AudioServer.set_bus_send(b, &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master")
 		AudioServer.add_bus_effect(b, AudioEffectReverb.new())
+	AudioServer.set_bus_volume_db(b, LOUDNESS)
 	_reverb = AudioServer.get_bus_effect(b, 0)
 	_reverb.hipass = 0.25
 	_reverb.damping = 0.7

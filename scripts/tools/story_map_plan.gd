@@ -162,7 +162,7 @@ static func gap(c: Curve3D, p: Vector2) -> float:
 
 
 ## All invisible borders as plain lines: {"road": [lines], "water": [lines], "wire": [lines]}.
-## "wire" are the stretches that also get barbed wire between trees.
+## "wire" are the lines of the barbed wire: there the wire itself is the border (see build_story_map.gd).
 static func borders(highway: Curve3D, gravel: Curve3D) -> Dictionary:
 	var road: Array[PackedVector2Array] = []
 	var water: Array[PackedVector2Array] = []
@@ -178,7 +178,6 @@ static func borders(highway: Curve3D, gravel: Curve3D) -> Dictionary:
 		if gap(highway, p) > 13.0:
 			west.append(p)
 	var round_west := smooth([west[west.size() - 1]] + WEST_LINE, 6.0)
-	west.append_array(round_west.slice(1))
 	road.append(west)
 	wire.append(round_west)
 	# east side: from the station's border along the gravel road, then into the lake
@@ -186,9 +185,8 @@ static func borders(highway: Curve3D, gravel: Curve3D) -> Dictionary:
 	var from := gravel.get_closest_offset(Vector3(368.0, 21.0, -1024.7)) + 4.0
 	east.append_array(along_road(gravel, from, ROAD_END - 6.0, 9.0, -ROAD_WALL))
 	var round_east := smooth([east[east.size() - 1]] + EAST_LINE, 6.0)
-	east.append_array(round_east.slice(1))
 	road.append(east)
-	wire.append(round_east.slice(0, round_east.size() - 5))
+	wire.append(round_east)
 	# the creek: both edges of the water, open under the bridge
 	var creek := smooth(CREEK, 4.0)
 	for side: float in [1.0, -1.0]:
