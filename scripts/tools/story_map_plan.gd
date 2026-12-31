@@ -37,7 +37,8 @@ const HILLS := [[Vector2(-508, -1452), 30.0, 3.4], [Vector2(-436, -1484), 24.0, 
 	[Vector2(-98, -1392), 22.0, 1.4], [Vector2(-270, -1535), 20.0, 1.5], [Vector2(-300, -1330), 22.0, 1.3],
 	[Vector2(-400, -1505), 18.0, 1.6]]
 ## Places for the hunting towers: [centre, height of the ground, id]
-const TOWERS := [[Vector2(-376, -1380), 22.4, "meadow"], [Vector2(-484, -1408), 22.6, "deep"], [Vector2(-60, -1342), 21.4, "shore"]]
+const TOWERS := [[Vector2(-376, -1380), 22.4, "meadow"], [Vector2(-484, -1408), 22.6, "deep"], [Vector2(-60, -1342), 21.4, "shore"],
+	[Vector2(-360, -1472), 22.2, "middle"]]
 
 # ------------------------------------------------------------------- clearings: [centre, half sizes, turn, id]
 
@@ -47,6 +48,7 @@ const CLEARINGS := [
 	[Vector2(-376, -1380), Vector2(10, 10), 0.0, "tower_meadow"],
 	[Vector2(-484, -1408), Vector2(13, 11), 0.4, "tower_deep"],
 	[Vector2(-60, -1342), Vector2(13, 11), 0.0, "tower_shore"],
+	[Vector2(-360, -1472), Vector2(14, 12), 0.2, "tower_middle"],
 	[Vector2(-168, -1503), Vector2(16, 12), 0.5, "camp"],
 	[Vector2(-201, -1540), Vector2(17, 17), 0.0, "parking"],
 	[Vector2(-375, -1550), Vector2(11, 8), 0.2, "reveal"],
@@ -74,6 +76,7 @@ const TRAILS := {
 	"shore": [Vector2(-186, -1524), Vector2(-172, -1507), Vector2(-152, -1482), Vector2(-120, -1463), Vector2(-80, -1448),
 		Vector2(-42, -1428), Vector2(-22, -1398), Vector2(-24, -1355), Vector2(-34, -1314), Vector2(-56, -1284), Vector2(-74, -1264)],
 	"tower_shore": [Vector2(-24, -1355), Vector2(-42, -1350), Vector2(-56, -1343)],
+	"tower_middle": [Vector2(-288, -1455), Vector2(-306, -1456), Vector2(-328, -1466), Vector2(-346, -1467), Vector2(-356, -1471)],
 	"cabin": [Vector2(-296, -1592), Vector2(-296.5, -1597), Vector2(-301, -1607), Vector2(-312, -1616), Vector2(-328, -1621)],
 }
 const TRAIL_HALF := 1.05
