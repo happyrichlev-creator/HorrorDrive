@@ -61,7 +61,7 @@ func _run() -> void:
 		await _trails(["main", "cabin"])
 		await _push()
 	if what.is_empty() or "walk2" in what:
-		await _trails(["river", "west_loop", "shore", "tower_meadow", "tower_shore", "tower_middle"])
+		await _trails(["river", "west_loop", "tower_meadow", "tower_middle"])
 	print("RESULT %s (%d failed)" % ["PASS" if _fails == 0 else "FAIL", _fails])
 	quit(0 if _fails == 0 else 1)
 

@@ -1022,7 +1022,7 @@ func _fences(parent: Node3D, own: Node) -> void:
 	_fence(Plan.arc(Plan.CABIN, Plan.YARD_R, ends[0], ends[1], 1.0), parts, posts, body, own)
 	# short pieces where the trails leave the parking place and the road, and by the resting place at the creek
 	for run: Array in [["main", 3.0, 21.0, 1.9], ["main", 3.0, 15.0, -1.9],
-			["shore", 24.0, 42.0, -1.9], ["river", 28.0, 52.0, 2.0], ["main", 318.0, 336.0, 1.9]]:
+			["river", 28.0, 52.0, 2.0], ["main", 318.0, 336.0, 1.9]]:
 		var line := PackedVector2Array()
 		for p in Plan.beside(Plan.smooth(Plan.TRAILS[run[0]], 1.0), run[3]):
 			line.append(p)

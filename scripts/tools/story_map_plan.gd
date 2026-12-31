@@ -71,9 +71,6 @@ const TRAILS := {
 	"tower_meadow": [Vector2(-362, -1391), Vector2(-370, -1385), Vector2(-375, -1381)],
 	"west_loop": [Vector2(-430, -1420), Vector2(-456, -1402), Vector2(-484, -1396), Vector2(-512, -1408), Vector2(-534, -1440),
 		Vector2(-530, -1478), Vector2(-520, -1508), Vector2(-490, -1524), Vector2(-456, -1508)],
-	"shore": [Vector2(-186, -1524), Vector2(-172, -1507), Vector2(-152, -1482), Vector2(-120, -1463), Vector2(-80, -1448),
-		Vector2(-42, -1428), Vector2(-22, -1398), Vector2(-24, -1355), Vector2(-34, -1314), Vector2(-56, -1284), Vector2(-74, -1264)],
-	"tower_shore": [Vector2(-24, -1355), Vector2(-42, -1350), Vector2(-56, -1343)],
 	"tower_middle": [Vector2(-288, -1455), Vector2(-306, -1456), Vector2(-328, -1466), Vector2(-346, -1467), Vector2(-356, -1471)],
 	"cabin": [Vector2(-296, -1592), Vector2(-296.5, -1597), Vector2(-301, -1607), Vector2(-312, -1616), Vector2(-328, -1621)],
 }
