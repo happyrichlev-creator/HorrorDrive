@@ -68,8 +68,6 @@ const TRAILS := {
 		Vector2(-464, -1474), Vector2(-456, -1508), Vector2(-424, -1534), Vector2(-378, -1549), Vector2(-338, -1557),
 		Vector2(-303, -1567), Vector2(-296, -1576), Vector2(-296, -1579)],
 	"river": [Vector2(-303, -1567), Vector2(-276, -1566), Vector2(-250, -1565), Vector2(-230, -1555), Vector2(-214, -1545)],
-	"meadow_road": [Vector2(-109, -1300), Vector2(-122, -1298), Vector2(-150, -1306), Vector2(-192, -1331), Vector2(-240, -1354),
-		Vector2(-286, -1376), Vector2(-318, -1394)],
 	"tower_meadow": [Vector2(-362, -1391), Vector2(-370, -1385), Vector2(-375, -1381)],
 	"west_loop": [Vector2(-430, -1420), Vector2(-456, -1402), Vector2(-484, -1396), Vector2(-512, -1408), Vector2(-534, -1440),
 		Vector2(-530, -1478), Vector2(-520, -1508), Vector2(-490, -1524), Vector2(-456, -1508)],
