@@ -33,6 +33,8 @@ const LAYER := 1 << 19
 @export var max_distance: float = 2.4         ## Metres from the camera.
 @export var enabled: bool = true
 @export var action: StringName = &"interact"  ## InputMap action shown in the prompt.
+## Set = the prompt stands on the object, at this point of this node's space, instead of low on the screen.
+@export var prompt_offset := Vector3.INF
 
 var available_check: Callable
 var kind_getter: Callable

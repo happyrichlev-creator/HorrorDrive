@@ -250,6 +250,7 @@ func _process(delta: float) -> void:
 		_dot.queue_redraw()
 	_update_foot_hints(delta)
 	_update_side_hint(delta)
+	_place_prompt()
 	# Prompt text can change while looking at the same thing (open -> close door,
 	# refuelling) and the key can be rebound in Settings.
 	if target != null and _prompt_text(target) != _shown_text:
@@ -266,7 +267,7 @@ func _setup_level(scene: Node) -> void:
 
 func _is_on_foot() -> bool:
 	var tree := get_tree()
-	if tree.paused or _scene == null:
+	if tree.paused or _scene == null or DialogueRunner.active:
 		return false
 	var trans := get_node_or_null("/root/SceneTransition")
 	if trans and bool(trans.get("busy")):
@@ -348,6 +349,22 @@ func _show_prompt(it: Interactable) -> void:
 	_label.text = it.prompt_text()
 	_label.add_theme_color_override("font_color", Color(0.83, 0.60, 0.27, 0.9) if it.is_busy() else Color(0.87, 0.83, 0.74, 0.8))
 	_fade_prompt(1.0, FADE_IN)
+
+
+## On the object itself if it asks for that (people), otherwise low in the middle of the screen.
+func _place_prompt() -> void:
+	if target == null:
+		return                       # Fades out where it was.
+	var at := Vector2(0.5, 0.78)
+	var cam := get_viewport().get_camera_3d()
+	if target.prompt_offset.is_finite() and cam:
+		var p := target.to_global(target.prompt_offset)
+		if not cam.is_position_behind(p):
+			at = (cam.unproject_position(p) / _root.size).clamp(Vector2(0.08, 0.08), Vector2(0.92, 0.92))
+	_prompt.anchor_left = at.x - 0.5
+	_prompt.anchor_right = at.x + 0.5
+	_prompt.anchor_top = at.y
+	_prompt.anchor_bottom = at.y
 
 
 func _hide_prompt() -> void:

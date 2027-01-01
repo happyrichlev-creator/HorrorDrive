@@ -35,6 +35,8 @@
 [ext_resource type="PackedScene" path="res://pine_ridge/open_apron/Model.tscn" id="PR_model"]
 [ext_resource type="PackedScene" path="res://pine_ridge/open_apron/Solids.tscn" id="PR_solids"]
 [ext_resource type="PackedScene" path="res://pine_ridge/patina/Merchandise.tscn" id="PR_goods"]
+[ext_resource type="PackedScene" path="res://assets/characters/Jeffrey/Jeffrey.tscn" id="PR_jeffrey"]
+[ext_resource type="AudioStream" path="res://dialogue/audio/fridge_hum.wav" id="PR_fridge"]
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_307l6"]
 shader = ExtResource("1_8knxm")
 shader_parameter/panorama = ExtResource("2_eao7g")
@@ -2752,6 +2754,18 @@ position = Vector3(-2.62, 0.035, -4.3)
 
 [node name="Merchandise" parent="PineRidge" instance=ExtResource("PR_goods")]
 position = Vector3(-2.62, 0.035, -4.3)
+
+[node name="Jeffrey" parent="PineRidge" instance=ExtResource("PR_jeffrey")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.46, 0.135, -8.6)
+
+[node name="FridgeHum" type="AudioStreamPlayer3D" parent="PineRidge"]
+position = Vector3(-0.25, 0.6, -11.5)
+stream = ExtResource("PR_fridge")
+volume_db = -20.0
+unit_size = 3.0
+autoplay = true
+max_distance = 9.0
+bus = &"SFX"
 
 [node name="Practicals" type="Node3D" parent="PineRidge" unique_id=216309521]
 position = Vector3(-2.62, 0.035, -4.3)

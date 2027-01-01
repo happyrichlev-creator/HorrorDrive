@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/Jeffrey/Jeffrey.glb" id="1_jeff"]
+[ext_resource type="Script" path="res://assets/characters/Jeffrey/jeffrey.gd" id="2_script"]
+[ext_resource type="Resource" path="res://dialogue/jeffrey_station.tres" id="3_talk"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.24
+height = 1.75
+
+[node name="Jeffrey" type="Node3D"]
+script = ExtResource("2_script")
+dialogue = ExtResource("3_talk")
+
+[node name="Model" parent="." instance=ExtResource("1_jeff")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("body")

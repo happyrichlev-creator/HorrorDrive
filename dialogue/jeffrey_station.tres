@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://dialogue/dialogue_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="AudioStream" path="res://ui/audio/sfx_cash_register.wav" id="3_till"]
+
+[sub_resource type="Resource" id="line_01"]
+script = ExtResource("2_line")
+id = &"greeting"
+speaker = &"jeffrey"
+text = "Добрый вечер, сэр. Давненько у нас не было приезжих. Какими судьбами?"
+clip = &"Talking"
+clip_start = 0.5
+
+[sub_resource type="Resource" id="line_02"]
+script = ExtResource("2_line")
+id = &"to_the_lake"
+speaker = &"hero"
+text = "Решил провести пару дней у озера. Нужно запастись едой и заправить машину."
+clip = &"Checkout"
+keep_clip = true
+look = 0.3
+
+[sub_resource type="Resource" id="line_03"]
+script = ExtResource("2_line")
+id = &"careful"
+speaker = &"jeffrey"
+text = "У озера, значит? Будьте осторожны. В последнее время в лесу полно охотников."
+clip = &"Checkout"
+keep_clip = true
+look = 0.3
+
+[sub_resource type="Resource" id="line_04"]
+script = ExtResource("2_line")
+id = &"hunter_too"
+speaker = &"hero"
+text = "Вообще-то я и сам охотник. В этих краях впервые. Слышал, здесь много оленей."
+clip = &"Checkout"
+keep_clip = true
+look = 0.0
+
+[sub_resource type="Resource" id="line_05"]
+script = ExtResource("2_line")
+id = &"not_welcome"
+speaker = &"jeffrey"
+text = "Послушай, парень. Здесь не особо жалуют охотников."
+clip = &"Talking"
+clip_start = 6.6
+
+[sub_resource type="Resource" id="line_06"]
+script = ExtResource("2_line")
+id = &"why"
+speaker = &"hero"
+text = "Почему?"
+
+[sub_resource type="Resource" id="line_07"]
+script = ExtResource("2_line")
+id = &"locals"
+speaker = &"jeffrey"
+text = "Местные с ними не ладят. Уже довольно давно. Не советую тебе распространяться о том, зачем ты сюда приехал."
+clip = &"Talking"
+clip_start = 4.4
+
+[sub_resource type="Resource" id="line_08"]
+script = ExtResource("2_line")
+id = &"how_much"
+speaker = &"hero"
+text = "Ладно. Не хочу неприятностей. Сколько с меня за припасы и бензин?"
+clip = &"Checkout"
+keep_clip = true
+look = 0.3
+
+[sub_resource type="Resource" id="line_09"]
+script = ExtResource("2_line")
+id = &"price"
+speaker = &"jeffrey"
+text = "150$."
+clip = &"Talking"
+clip_start = 3.2
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("2_line")
+id = &"pay"
+speaker = &"hero"
+text = "Держите. Спасибо, хорошего вечера."
+clip = &"Checkout"
+clip_start = 1.0
+keep_clip = true
+look = 0.4
+sound = ExtResource("3_till")
+sound_delay = 0.9
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("2_line")
+id = &"take_care"
+speaker = &"jeffrey"
+text = "И тебе, парень. Береги себя."
+clip = &"Talking"
+clip_start = 4.6
+
+[resource]
+script = ExtResource("1_data")
+id = &"jeffrey_station"
+lines = Array[ExtResource("2_line")]([SubResource("line_01"), SubResource("line_02"), SubResource("line_03"), SubResource("line_04"), SubResource("line_05"), SubResource("line_06"), SubResource("line_07"), SubResource("line_08"), SubResource("line_09"), SubResource("line_10"), SubResource("line_11")])

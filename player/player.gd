@@ -21,6 +21,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _bob_time: float = 0.0
 var _head_base_y: float = 0.0
 var stunned := false      ## Knocked down by a car: no walking, no looking around.
+var held := false         ## Kept in place by a conversation (dialogue_runner.gd turns the camera meanwhile).
 var _fall_tween: Tween
 
 ## Holding something on a hose or a cord (fuel_nozzle.gd): the hand gets no further than
@@ -39,7 +40,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if stunned:
+	if stunned or held:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
@@ -60,6 +61,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = flat.x
 		velocity.z = flat.y
 		move_and_slide()
+		return
+
+	if held:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		_update_head_bob(delta, false)
 		return
 
 	var input := Vector2.ZERO

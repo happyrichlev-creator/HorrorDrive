@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cxw5t3u4ewsap"
+path="res://.godot/imported/dialogue_pixel.fnt-721c1a3e040b7e27c2851aeb5e7c7a55.fontdata"
+
+[deps]
+
+source_file="res://dialogue/font/dialogue_pixel.fnt"
+dest_files=["res://.godot/imported/dialogue_pixel.fnt-721c1a3e040b7e27c2851aeb5e7c7a55.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
